@@ -18,8 +18,8 @@
   },
   "hero": {
     "eyebrow": "A sua mudança tranquila começa connosco",
-    "title": "Mudanças e transportes em Lisboa e em todo o Portugal",
-    "subtitle": "Embalagem, desmontagem, transporte, carga, descarga e montagem. Tratamos de todo o processo, do primeiro contacto à última peça no lugar."
+    "title": "Da casa antiga para a nova. Sem dores de cabeça.",
+    "subtitle": "Embalamos, desmontamos, transportamos, descarregamos e montamos tudo no novo espaço. Uma só equipa, do início ao fim."
   },
   "actions": {
     "estimate": "Avaliação gratuita",
@@ -28,55 +28,61 @@
     "call": "Ligar",
     "getQuote": "Pedir orçamento",
     "callNow": "Ligar agora",
-    "toContacts": "Contactos"
+    "toContacts": "Contactos",
+    "calculate": "Calcular a mudança"
   },
   "price": {
-    "title": "O que está incluído",
-    "includeWork": "Todos os tipos de serviços",
-    "includeEquipment": "Equipamento profissional",
-    "includeTeam": "Funcionários preparados e responsáveis",
+    "title": "É por isto que paga",
     "rowNoLift": "Prédio sem elevador",
     "rowWeekend": "Fins de semana e feriados",
     "zero": "0 €",
-    "note": "O tipo de carrinha não influencia o preço: pequena ou grande, o valor é o mesmo. O valor exato é indicado após a avaliação gratuita.",
+    "note": "O tipo de carrinha não influencia o preço: pequena ou grande, o valor é o mesmo. Antes do início do trabalho, acordamos o valor à hora e a composição da equipa.",
     "rowEstimate": "Avaliação do serviço",
     "estimateFree": "gratuita",
-    "stickerTop": "novos clientes",
-    "stickerValue": "15%",
-    "stickerBottom": "desconto"
+    "text": "O preço depende do número de profissionais envolvidos e do tempo efetivamente trabalhado. Antes de começar, acordamos o valor à hora e a composição da equipa.",
+    "includes": [
+      "Trabalho da equipa",
+      "Equipamento",
+      "Carga e transporte",
+      "Desmontagem, embalagem e montagem"
+    ]
   },
   "services": {
     "title": "Serviços",
-    "all": "Pedir orçamento",
     "homeTitle": "Mudanças de apartamentos e casas",
-    "homeText": "Mudança residencial completa, do primeiro contacto à montagem no novo espaço.",
-    "officeTitle": "Escritórios e lojas",
-    "officeText": "Mudança fora do horário de trabalho, sem parar o negócio.",
+    "homeText": "Organizamos a mudança de casa ou de escritório do início ao fim: embalagem e desmontagem de móveis e outros objetos de decoração, carga, transporte, descarga, montagem de móveis, instalação de eletrodomésticos e montagem de peças de decoração.",
+    "officeTitle": "Escritórios e espaços comerciais",
+    "officeText": "Organizamos a mudança de escritórios, lojas, cafés ou restaurantes de acordo com o seu horário de funcionamento.",
     "deliveryTitle": "Compras e entregas",
-    "deliveryText": "IKEA, AKI, Conforama, Makro, OLX — levantamos, transportamos e subimos.",
+    "deliveryText": "Levantamos compras no IKEA, Leroy Merlin, Conforama, Makro, OLX e noutros locais, transportamos, levamos para dentro e, se for preciso, montamos os móveis novos.",
     "loadingTitle": "Carga e descarga",
-    "loadingText": "Equipa e equipamento, se o transporte já for seu.",
-    "assemblyTitle": "Desmontagem e montagem",
-    "assemblyText": "Móveis, cozinhas e equipamentos — desmontamos e voltamos a montar.",
+    "loadingText": "Se já tem transporte, podemos disponibilizar só a equipa e o equipamento necessário para a carga e a descarga.",
+    "assemblyTitle": "Montagem e desmontagem de móveis",
+    "assemblyText": "Desmontamos os móveis e os equipamentos necessários antes da mudança e montamos tudo no novo espaço.",
     "customTitle": "Não encontrou o seu caso?",
     "customText": "Descreva-o — calculamos e dizemos o preço antes de começar.",
     "customAction": "Escrever no WhatsApp",
     "more": "Saber mais",
-    "subtitle": "Escolha o que precisa — ou peça a mudança completa e não trate de nada.",
+    "subtitle": "Não quer tratar da organização da mudança toda? Deixe-a connosco. Se precisar só de uma parte do trabalho, entramos onde for necessário.",
     "turnkeyTitle": "Mudança chave na mão",
-    "turnkeyText": "Entrega a responsabilidade e nós tratamos de tudo, do início ao fim.",
+    "turnkeyText": "Tratamos de todo o processo. Não tem de coordenar várias pessoas e empresas — uma só equipa trata da mudança por inteiro.",
     "packingTitle": "Embalagem e preparação",
-    "packingText": "Materiais nossos e embalagem peça a peça, incluindo o que é delicado.",
+    "packingText": "Embalamos os seus bens e preparamos móveis e eletrodomésticos para um transporte seguro. Os objetos frágeis recebem atenção especial.",
     "equipmentTitle": "Transporte de equipamentos",
-    "equipmentText": "Máquinas e mobiliário técnico de restaurantes, cafés, lojas e escritórios."
+    "equipmentText": "Transportamos móveis grandes e pesados e equipamento de restaurantes, cafés, escritórios e lojas.",
+    "heading": "Mudança chave na mão — ou apenas o que precisa",
+    "tagline": "Transportes de qualquer complexidade: desde um único eletrodoméstico ou móvel até mudanças chave na mão de casas, escritórios e outros espaços comerciais."
   },
   "cta": {
-    "title": "Calculamos a sua mudança gratuitamente",
-    "text": "No dia e hora que lhe forem convenientes, sem compromisso. Respondemos numa hora.",
-    "button": "Pedir avaliação"
+    "title": "Pronto para nos entregar a mudança?",
+    "paragraphs": [
+      "Diga-nos de onde e para onde se muda e o que é preciso fazer.",
+      "Definimos o volume de trabalho, escolhemos a equipa e explicamos as condições do pagamento à hora."
+    ],
+    "hint": "Respondemos em breve."
   },
   "footer": {
-    "tagline": "Mudanças e multi serviço em Lisboa e em todo o Portugal.",
+    "tagline": "Mudanças, transportes e serviços de carregadores em Lisboa e em todo o Portugal.",
     "language": "Idioma",
     "rights": "Todos os direitos reservados."
   },
@@ -87,13 +93,13 @@
   "form": {
     "label": "Telefone ou WhatsApp",
     "placeholder": "O seu telefone ou WhatsApp",
-    "hint": "Respondemos numa hora. A avaliação não tem compromisso.",
+    "hint": "Respondemos com a maior brevidade. A avaliação do volume de trabalho não tem compromisso.",
     "error": "Deixe um número onde possamos contactá-lo.",
     "waPrefix": "Olá! Gostaria de uma avaliação gratuita da mudança. O meu número:"
   },
   "gallery": {
-    "title": "Os nossos trabalhos",
-    "subtitle": "Mudanças reais em Lisboa: embalagem, carga e montagem no novo espaço. As imagens vão mudando sozinhas.",
+    "title": "É assim uma mudança quando somos nós a tratar dela",
+    "subtitle": "Embalagem, móveis, carga, transporte e montagem — mostramos trabalhos reais da nossa equipa.",
     "all": "Ver todos os trabalhos",
     "alt": {
       "team": "Equipa Car-Go! no local",
@@ -104,19 +110,43 @@
     },
     "close": "Fechar",
     "prev": "Foto anterior",
-    "next": "Próxima foto"
+    "next": "Próxima foto",
+    "captions": {
+      "packing": "Embalagem dos bens",
+      "dismantling": "Desmontagem de móveis",
+      "loading": "Carga",
+      "securing": "Fixação segura da carga",
+      "unloading": "Descarga",
+      "assembly": "Montagem no novo espaço"
+    }
   },
   "about": {
     "title": "Quem vai fazer a sua mudança",
-    "text": "Uma equipa fixa: as mesmas pessoas embalam, transportam e voltam a montar os móveis no novo espaço. Trabalhamos em Lisboa e em todo o Portugal, em quatro idiomas.",
-    "factYears": "Mais de cinco anos de experiência da equipa",
-    "factVans": "Carrinhas próprias e equipamento profissional",
-    "factLanguages": "Português · English · Русский · Українська",
+    "text": "O seu trabalho é feito por uma equipa preparada, que sabe lidar com móveis, embalagem, carga e volumes difíceis.",
     "photosTitle": "Fotografias dos trabalhos",
     "photosText": "Ver a galeria completa",
     "videoTitle": "Vídeos dos trabalhos",
     "videoText": "Estamos a selecionar os vídeos — aparecem aqui em breve.",
-    "videoSoon": "Em breve"
+    "videoSoon": "Em breve",
+    "subtitle": "Não são pessoas quaisquer encontradas num anúncio.",
+    "facts": [
+      {
+        "title": "Cerca de 7 anos de experiência",
+        "text": "Trabalhamos em mudanças e transportes há cerca de 7 anos."
+      },
+      {
+        "title": "Equipa própria",
+        "text": "Ajustamos o número de trabalhadores ao volume e aos prazos da sua mudança."
+      },
+      {
+        "title": "Carrinhas próprias",
+        "text": "Temos carrinhas de várias capacidades e equipamento profissional."
+      },
+      {
+        "title": "4 idiomas",
+        "text": "Português · English · Русский · Українська"
+      }
+    ]
   },
   "works": {
     "metaTitle": "Trabalhos Car-Go! — fotografias de mudanças em Lisboa",
@@ -332,144 +362,156 @@
     "clientsLabel": "clientes satisfeitos"
   },
   "why": {
-    "title": "Porquê a Car-Go!",
+    "title": "Porque nos confiam a mudança",
     "subtitle": "O que recebe quando a mudança fica connosco.",
     "items": [
       {
-        "title": "Equipa com mais de 5 anos de experiência",
-        "text": "Uma equipa fixa: as mesmas pessoas embalam, transportam e voltam a montar."
+        "title": "Equipa experiente",
+        "text": "Há cerca de 7 anos que trabalhamos com mudanças, transportes, móveis e cargas difíceis."
       },
       {
-        "title": "Embalagem de qualidade",
-        "text": "Materiais nossos — caixas, filme aderente, mantas e cintas — para cada tipo de bem."
+        "title": "Embalagem cuidadosa",
+        "text": "Usamos os materiais adequados e damos atenção especial aos objetos frágeis e valiosos."
       },
       {
-        "title": "Transporte firme",
-        "text": "Carrinhas próprias, carga arrumada e amarrada para a viagem."
+        "title": "Transporte seguro",
+        "text": "Distribuímos e fixamos corretamente a carga dentro do veículo."
       },
       {
-        "title": "Peças difíceis e pesadas",
-        "text": "Cofres, pianos, aquários, máquinas de restaurante e mobiliário de grande porte."
+        "title": "Tarefas difíceis também são connosco",
+        "text": "Móveis volumosos, cofres, pianos, aquários, equipamento de restauração e outros objetos pesados ou difíceis de manusear."
       },
       {
-        "title": "Equipa à medida do trabalho",
-        "text": "Mais trabalhadores e mais do que uma carrinha quando o volume assim o pede."
+        "title": "Uma equipa à medida da sua mudança",
+        "text": "O número de trabalhadores depende do volume e do ritmo de trabalho pretendido."
       },
       {
-        "title": "Todo o Portugal",
-        "text": "Base em Lisboa e serviço em todo o país, combinado no orçamento."
+        "title": "Transporte próprio",
+        "text": "Temos carrinhas de várias capacidades e escolhemos a mais adequada."
       },
       {
-        "title": "Serviço completo",
-        "text": "Do primeiro telefonema à montagem no novo espaço, sempre com a nossa equipa."
+        "title": "Mudanças em todo o Portugal",
+        "text": "Não trabalhamos só em Lisboa."
       },
       {
-        "title": "Sem custos extra",
-        "text": "Prédio sem elevador, fim de semana ou feriado não mudam o valor. O tamanho da carrinha também não."
+        "title": "Uma só empresa",
+        "text": "Embalagem, móveis, carga, transporte, descarga e montagem podem ficar a cargo de uma só equipa."
       }
     ]
   },
   "how": {
-    "title": "Como decorre a mudança",
-    "subtitle": "Seis passos, do primeiro contacto à última peça montada.",
+    "title": "Da primeira mensagem à casa nova",
+    "subtitle": "Não precisa de organizar tudo sozinho. Vamos assumindo o trabalho, passo a passo.",
     "steps": [
       {
-        "title": "Contacto",
-        "text": "Conta-nos o que precisa de mudar — por WhatsApp, telefone ou pelo formulário."
+        "title": "Fala-nos da mudança",
+        "text": "Envia-nos as moradas e diz-nos o que é preciso transportar e que trabalhos extra são necessários."
       },
       {
-        "title": "Avaliação",
-        "text": "Vemos o volume, as moradas, os andares, os elevadores e os serviços extra. É gratuita e sem compromisso."
+        "title": "Definimos o volume de trabalho",
+        "text": "Confirmamos o volume de bens, os móveis, os andares, os elevadores, a distância e as tarefas extra."
       },
       {
-        "title": "Preparação",
-        "text": "Embalamos e, quando é preciso, desmontamos móveis e equipamentos."
+        "title": "Acordamos a equipa e o valor",
+        "text": "Escolhemos o número de trabalhadores e o transporte necessários. Antes de começar, acordamos o valor à hora."
       },
       {
-        "title": "Transporte",
-        "text": "Carregamos, fixamos a carga e levamos tudo para a morada nova."
+        "title": "Preparamos",
+        "text": "Se for preciso, embalamos os bens, desmontamos os móveis e preparamos tudo para o transporte."
       },
       {
-        "title": "Entrega",
-        "text": "Descarregamos e colocamos tudo dentro de casa, divisão a divisão."
+        "title": "Transportamos",
+        "text": "Carregamos, fixamos bem a carga, transportamos e descarregamos na nova morada."
       },
       {
-        "title": "Montagem",
-        "text": "Voltamos a montar os móveis e tratamos dos últimos detalhes."
+        "title": "Montamos",
+        "text": "Montamos os móveis e concluímos o trabalho dentro do volume acordado."
       }
     ]
   },
   "promise": {
     "title": "Você entrega-nos a responsabilidade. Nós tratamos do resto.",
-    "text": "Não precisa de organizar a mudança, procurar caixas, alugar carrinha nem coordenar pessoas. Combinamos o dia, chegamos com tudo o que é preciso e devolvemos-lhe a casa pronta.",
     "points": [
-      "Um interlocutor do princípio ao fim",
-      "Materiais, equipamento e equipa incluídos",
-      "Avaliação gratuita no dia e hora que lhe der jeito"
-    ]
+      "Uma só equipa do início ao fim",
+      "Carrinhas e equipamento próprios",
+      "Desmontagem e embalagem de móveis, carga, descarga e montagem, se necessário",
+      "Pagamento à hora pelo trabalho efetivamente realizado"
+    ],
+    "paragraphs": [
+      "Não precisa de procurar separadamente quem embale, carregue, transporte e monte.",
+      "Diga-nos o que é preciso transportar — escolhemos a equipa, o transporte e os trabalhos necessários.",
+      "Antes de começar, acordamos o valor à hora e a composição da equipa."
+    ],
+    "hint": "Respondemos com a maior brevidade."
   },
   "reviews": {
-    "title": "Avaliações dos nossos clientes",
-    "subtitle": "O que dizem as pessoas depois da mudança.",
-    "sampleNote": "Exemplo de apresentação. As avaliações reais entram aqui assim que estiverem confirmadas.",
-    "samples": [
-      {
-        "author": "Ana M.",
-        "city": "Lisboa",
-        "text": "Mudança de um T3 em Alvalade num dia. Embalaram tudo, desmontaram os armários e à noite já estava tudo montado em casa nova."
-      },
-      {
-        "author": "Ricardo S.",
-        "city": "Cascais",
-        "text": "Precisávamos de mudar o café sem fechar. Vieram numa segunda de manhã cedo, levaram as máquinas e às onze estávamos abertos."
-      },
-      {
-        "author": "Olena K.",
-        "city": "Oeiras",
-        "text": "Equipa pontual e cuidadosa. Trataram da loiça e dos quadros melhor do que eu teria tratado."
-      }
-    ]
+    "title": "Os clientes confiam-nos as suas mudanças",
+    "subtitle": "Para nós, uma boa mudança é aquela em que o cliente não tem de se preocupar com cada caixa e cada pormenor.",
+    "items": []
   },
   "areas": {
     "title": "Onde trabalhamos",
-    "subtitle": "Base em Lisboa, serviço em todo o país.",
     "all": "e todo o Portugal",
-    "note": "Fora da região de Lisboa combinamos as condições na avaliação gratuita."
+    "note": "Fora da região de Lisboa combinamos as condições na avaliação gratuita.",
+    "heading": "Lisboa e todo o Portugal",
+    "lead": [
+      "Temos duas equipas ativas: Lisboa e Caldas da Rainha.",
+      "Trabalhamos em Lisboa, nas Caldas da Rainha e noutras cidades de Portugal.",
+      "Podemos organizar mudanças entre cidades e transportes de longa distância."
+    ],
+    "otherCityTitle": "Vai mudar-se para outra cidade?",
+    "otherCityText": "Diga-nos as moradas e o volume de trabalho — escolhemos a equipa e o transporte adequados."
   },
   "faq": {
     "title": "Perguntas frequentes",
     "items": [
       {
         "q": "Quanto custa uma mudança?",
-        "a": "Não temos tabela de preços: cada mudança é diferente. Fazemos uma avaliação gratuita e dizemos o valor antes de começar."
+        "a": "Trabalhamos à hora. O preço depende do número de profissionais envolvidos, do valor à hora e das horas efetivamente trabalhadas."
       },
       {
-        "q": "De que depende o preço?",
-        "a": "Do volume dos bens, das moradas e da distância entre elas, e dos serviços que escolher — embalagem, desmontagem, montagem."
+        "q": "Como calculam o preço?",
+        "a": "Antes de começar, acordamos o valor à hora e a composição da equipa. O volume de trabalho ajuda a definir quantas pessoas e que transporte vão ser precisos."
       },
       {
-        "q": "Fazem desmontagem e montagem?",
-        "a": "Sim. Desmontamos na morada antiga e voltamos a montar na nova, no lugar que indicar."
+        "q": "Posso pedir só o transporte?",
+        "a": "Sim. Se precisar apenas de transporte, carga ou descarga, fazemos só os trabalhos necessários."
+      },
+      {
+        "q": "Posso pedir uma mudança chave na mão?",
+        "a": "Sim. Podemos assumir a responsabilidade por todo o processo: embalagem, desmontagem de móveis, carga, transporte, descarga e montagem."
+      },
+      {
+        "q": "Fazem desmontagem e montagem de móveis?",
+        "a": "Sim. Se for preciso, desmontamos os móveis antes do transporte e voltamos a montá-los no novo espaço."
       },
       {
         "q": "Fazem embalagem?",
-        "a": "Sim, com materiais nossos: caixas, filme aderente, papel e mantas. Pode ser tudo ou apenas o que é mais delicado."
+        "a": "Sim. Podemos embalar a casa toda ou só algumas categorias de bens, por exemplo os objetos frágeis."
       },
       {
-        "q": "Quantas pessoas podem enviar?",
-        "a": "Ajustamos a equipa ao trabalho: mais trabalhadores e mais do que uma carrinha quando o volume o exige."
+        "q": "Quantas pessoas vêm?",
+        "a": "O número de trabalhadores depende do volume de trabalho e do ritmo pretendido para a mudança. Escolhemos a equipa para cada trabalho."
+      },
+      {
+        "q": "Que carrinha usam?",
+        "a": "Temos carrinhas de várias capacidades. Escolhemos o transporte conforme a quantidade de bens e as condições da mudança."
       },
       {
         "q": "Trabalham fora de Lisboa?",
-        "a": "Sim, em todo o Portugal. Fora da região de Lisboa as condições ficam combinadas na avaliação."
+        "a": "Sim. Trabalhamos em todo o Portugal, incluindo mudanças entre cidades. Temos duas equipas ativas, sediadas em Lisboa e nas Caldas da Rainha."
+      },
+      {
+        "q": "É possível fazer a mudança ao fim de semana ou num feriado?",
+        "a": "Sim, trabalhamos aos fins de semana e feriados."
       },
       {
         "q": "Transportam objetos pesados ou frágeis?",
-        "a": "Sim. Temos experiência com peças grandes e delicadas e levamos porta-cargas, cintas e mantas para as mover."
+        "a": "Sim. A equipa tem experiência com móveis volumosos e com objetos pesados, frágeis e fora do comum."
       },
       {
-        "q": "Trabalham aos fins de semana e feriados?",
-        "a": "Sim, aos fins de semana e feriados também. O valor não muda: o dia da semana não influencia o preço."
+        "q": "É possível pedir uma mudança urgente?",
+        "a": "Sim. Aceitamos pedidos urgentes sempre que haja uma equipa disponível."
       }
     ]
   },

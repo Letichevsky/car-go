@@ -51,7 +51,7 @@ export function Hero() {
               и заодно связывает три способа связаться в один блок.
             */}
             <div className="border-border bg-surface shadow-card rounded-card flex max-w-[34rem] flex-col gap-4 border p-5">
-              <LeadForm buttonLabel={t("actions.getQuote")} />
+              <LeadForm buttonLabel={t("actions.calculate")} />
               {/* Три пути к заявке рядом: форма, мессенджер и звонок */}
               <div className="flex flex-col gap-2.5 sm:flex-row">
                 <a
@@ -83,13 +83,13 @@ export function Hero() {
   );
 }
 
-/** Карточка «что входит в цену» — прайс виден без прокрутки, это главное УТП. */
+/** Карточка «за что вы платите» — видна без прокрутки, это главное УТП. */
 function PriceCard() {
   const t = useTranslations();
 
-  const includes = [t("price.includeWork"), t("price.includeEquipment"), t("price.includeTeam")];
+  const includes = t.raw("price.includes") as string[];
 
-  // Цен на сайте нет: стоимость считается индивидуально, поэтому здесь только условия
+  // Ставки на сайте нет — её согласуют до начала работ, поэтому здесь только условия
   const rows = [
     { label: t("price.rowNoLift"), value: t("price.zero"), highlight: true },
     { label: t("price.rowWeekend"), value: t("price.zero"), highlight: true },
@@ -99,30 +99,12 @@ function PriceCard() {
   return (
     <aside
       id="prices"
-      className="rounded-card border-border bg-surface shadow-card relative flex flex-col gap-5 border p-6"
+      className="rounded-card border-border bg-surface shadow-card flex flex-col gap-5 border p-6"
     >
-      {/*
-        Наклейка на углу. Три строки разного кегля: кому — мелко, сколько — крупно,
-        чего — посередине. Все три живут в переводах, так что акцию можно поменять
-        или снять целиком, не трогая разметку.
-        ⚠️ Скидка новым клиентам — обещание, которое должен подтвердить заказчик
-        (§12 журнала).
-      */}
-      <span className="sticker bg-action text-on-action absolute -top-5 -right-3 flex size-24 rotate-[9deg] flex-col items-center justify-center px-3 text-center leading-none font-bold uppercase lg:-top-6 lg:-right-6 lg:size-28">
-        {/* Межстрочные интервалы заданы явно: строки должны стоять кучно,
-            а у крупного кегля собственный интерлиньяж развёл бы их */}
-        <span className="text-[0.5rem] leading-[1.15] tracking-[0.08em] lg:text-[0.5625rem]">
-          {t("price.stickerTop")}
-        </span>
-        <span className="text-2xl leading-[0.95] tracking-tight lg:text-[1.75rem]">
-          {t("price.stickerValue")}
-        </span>
-        <span className="text-[0.625rem] leading-none tracking-[0.06em] lg:text-[0.6875rem]">
-          {t("price.stickerBottom")}
-        </span>
-      </span>
-
-      <h2 className="text-lg font-bold">{t("price.title")}</h2>
+      <div className="flex flex-col gap-2">
+        <h2 className="text-lg font-bold">{t("price.title")}</h2>
+        <p className="text-text-secondary text-[0.9375rem] leading-relaxed">{t("price.text")}</p>
+      </div>
 
       <ul className="flex flex-col gap-3">
         {includes.map((item) => (

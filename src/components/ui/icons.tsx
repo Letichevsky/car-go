@@ -219,11 +219,11 @@ export function RouteIcon(props: IconProps) {
   );
 }
 
-export function TagIcon(props: IconProps) {
+export function ShieldIcon(props: IconProps) {
   return (
     <svg {...base} strokeWidth={1.8} {...props}>
-      <path d="M12.6 3H21v8.4l-9.3 9.3a1.5 1.5 0 0 1-2.1 0l-6.3-6.3a1.5 1.5 0 0 1 0-2.1z" />
-      <circle cx="17" cy="7" r="1.4" />
+      <path d="M12 3 5 5.8v5.4c0 4.3 2.9 8.1 7 9.8 4.1-1.7 7-5.5 7-9.8V5.8z" />
+      <path d="m9 12 2 2 4-4" />
     </svg>
   );
 }

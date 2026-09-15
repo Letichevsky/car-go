@@ -5,7 +5,7 @@ import {
   CheckIcon,
   PinIcon,
   RouteIcon,
-  TagIcon,
+  ShieldIcon,
   TruckIcon,
   UsersIcon,
   WeightIcon,
@@ -16,10 +16,20 @@ import { Reveal } from "@/components/ui/Reveal";
  * Восемь причин.
  *
  * Порядок иконок совпадает с порядком `why.items` в переводах — если менять
- * список, менять надо оба места. Последний пункт про отсутствие доплат выделен:
- * это самая сильная выгода из всех, и в плоском списке она терялась.
+ * список, менять надо оба места. Последняя карточка выделена акцентом: так было
+ * сделано под «без доплат», после правок заказчика от 2026-09-14 там «один
+ * подрядчик» — выделение оставлено как было.
  */
-const icons = [AwardIcon, BoxIcon, TruckIcon, WeightIcon, UsersIcon, PinIcon, RouteIcon, TagIcon];
+const icons = [
+  AwardIcon,
+  BoxIcon,
+  ShieldIcon,
+  WeightIcon,
+  UsersIcon,
+  TruckIcon,
+  PinIcon,
+  RouteIcon,
+];
 const ACCENT = icons.length - 1;
 
 export function WhyUs() {

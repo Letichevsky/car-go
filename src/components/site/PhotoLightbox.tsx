@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import { photos as allPhotos, srcSet } from "@/lib/photos";
+import { captionOf } from "@/data/photoCaptions";
 import { ChevronRightIcon, CloseIcon } from "@/components/ui/icons";
 
 type LightboxProps = {
@@ -25,6 +26,7 @@ export function PhotoLightbox({ index, onClose, onChange }: LightboxProps) {
 
   const photo = allPhotos[index];
   const webp = photo.variants.filter((variant) => variant.format === "webp");
+  const caption = captionOf(photo.slug);
 
   const go = useCallback(
     (step: number) => onChange((index + step + allPhotos.length) % allPhotos.length),
@@ -96,11 +98,26 @@ export function PhotoLightbox({ index, onClose, onChange }: LightboxProps) {
             className="max-h-[78vh] w-auto max-w-full object-contain"
           />
         </picture>
-        {/* Только счётчик: описание кадра живёт в alt, дублировать его подписью незачем */}
-        <figcaption className="flex items-baseline gap-1.5 rounded-full bg-white/10 px-4 py-1.5 backdrop-blur">
-          <span className="text-lg font-bold text-white tabular-nums lg:text-xl">{index + 1}</span>
-          <span className="text-sm font-semibold text-white/55 tabular-nums lg:text-base">
-            / {allPhotos.length}
+        {/*
+          Подпись — этап переезда на кадре. В едущей ленте подписей нет, только здесь.
+          Командным снимкам ни один этап не подходит: у них остаётся один счётчик.
+        */}
+        <figcaption className="flex items-center gap-3 rounded-full bg-white/10 px-4 py-1.5 backdrop-blur">
+          {caption ? (
+            <>
+              <span className="text-sm font-semibold text-white lg:text-base">
+                {t(`captions.${caption}`)}
+              </span>
+              <span aria-hidden className="h-4 w-px bg-white/25" />
+            </>
+          ) : null}
+          <span className="flex items-baseline gap-1.5">
+            <span className="text-lg font-bold text-white tabular-nums lg:text-xl">
+              {index + 1}
+            </span>
+            <span className="text-sm font-semibold text-white/55 tabular-nums lg:text-base">
+              / {allPhotos.length}
+            </span>
           </span>
         </figcaption>
       </figure>

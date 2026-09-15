@@ -30,8 +30,19 @@ const tones: Record<Tone, { field: string; button: string; hint: string; error: 
  * Заявка уходит в WhatsApp с подставленным номером клиента: бэкенда пока нет,
  * а переписка в мессенджере — то, чем Паша реально пользуется.
  * Когда появится API и телеграм-бот, поменяется только эта функция.
+ *
+ * Подпись под формой общая (`form.hint`), но блок может передать свою.
  */
-export function LeadForm({ tone = "default", buttonLabel }: { tone?: Tone; buttonLabel: string }) {
+export function LeadForm({
+  tone = "default",
+  buttonLabel,
+  hint,
+}: {
+  tone?: Tone;
+  buttonLabel: string;
+  /** Своя подпись под формой вместо общей */
+  hint?: string;
+}) {
   const t = useTranslations("form");
   const styles = tones[tone];
   const fieldId = useId();
@@ -83,7 +94,9 @@ export function LeadForm({ tone = "default", buttonLabel }: { tone?: Tone; butto
           {buttonLabel}
         </button>
       </div>
-      <p className={invalid ? styles.error : styles.hint}>{invalid ? t("error") : t("hint")}</p>
+      <p className={invalid ? styles.error : styles.hint}>
+        {invalid ? t("error") : (hint ?? t("hint"))}
+      </p>
     </form>
   );
 }

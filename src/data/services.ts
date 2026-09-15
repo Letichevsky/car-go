@@ -25,6 +25,8 @@ function slugs(pt: string, intl: string): Record<Locale, string> {
   return { pt, en: intl, ru: intl, uk: intl };
 }
 
+// Порядок — как в правках заказчика от 2026-09-14: по нему идут карточки на главной,
+// меню в шапке, мобильное меню, подвал и «другие услуги» на страницах услуг.
 export const services: Service[] = [
   {
     key: "home",
@@ -37,11 +39,6 @@ export const services: Service[] = [
     photos: "team",
   },
   {
-    key: "office",
-    slugs: slugs("mudancas-escritorios", "office-moves"),
-    photos: "process",
-  },
-  {
     key: "packing",
     slugs: slugs("embalagem", "packing"),
     photos: "packing",
@@ -52,19 +49,24 @@ export const services: Service[] = [
     photos: "assembly",
   },
   {
+    key: "loading",
+    slugs: slugs("cargas-e-descargas", "loading"),
+    photos: "process",
+  },
+  {
     key: "equipment",
     slugs: slugs("transporte-equipamentos", "equipment-transport"),
+    photos: "process",
+  },
+  {
+    key: "office",
+    slugs: slugs("mudancas-escritorios", "office-moves"),
     photos: "process",
   },
   {
     key: "delivery",
     slugs: slugs("entregas-e-compras", "delivery"),
     photos: "result",
-  },
-  {
-    key: "loading",
-    slugs: slugs("cargas-e-descargas", "loading"),
-    photos: "process",
   },
 ];
 

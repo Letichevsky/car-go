@@ -27,11 +27,15 @@ export function Services() {
     >
       <Reveal from="up">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-          <div className="flex flex-col gap-2">
-            <h2 className="text-[1.75rem] font-bold tracking-[-0.035em] lg:text-4xl">
-              {t("services.title")}
+          <div className="flex max-w-[44rem] flex-col gap-2">
+            {/* У секции свой заголовок: короткое `services.title` остаётся подписью колонки в подвале */}
+            <h2 className="text-[1.75rem] font-bold tracking-[-0.035em] text-balance lg:text-4xl">
+              {t("services.heading")}
             </h2>
-            <p className="text-text-muted max-w-[38rem] text-[0.9375rem] leading-relaxed">
+            <p className="text-text-secondary text-[0.9375rem] leading-relaxed">
+              {t("services.tagline")}
+            </p>
+            <p className="text-text-muted text-[0.9375rem] leading-relaxed">
               {t("services.subtitle")}
             </p>
           </div>
@@ -39,7 +43,7 @@ export function Services() {
             href={contactsPath(locale)}
             className="text-info hover:text-info-hover inline-flex items-center gap-2 text-[0.9375rem] font-semibold transition duration-200"
           >
-            {t("services.all")}
+            {t("actions.calculate")}
             <ArrowRightIcon className="size-[1.0625rem]" />
           </Link>
         </div>

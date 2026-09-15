@@ -11,24 +11,30 @@ import { Reveal } from "@/components/ui/Reveal";
 export function About() {
   const t = useTranslations();
 
-  const facts = [t("about.factYears"), t("about.factVans"), t("about.factLanguages")];
+  const facts = t.raw("about.facts") as { title: string; text: string }[];
 
   return (
     <section id="about" className="mx-auto w-full max-w-7xl px-5 pb-14 lg:px-14 lg:pb-16">
       <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
         <Reveal from="left">
           <div className="flex flex-col gap-5">
-            <h2 className="text-[1.75rem] font-bold tracking-[-0.035em] lg:text-4xl">
-              {t("about.title")}
-            </h2>
+            <div className="flex flex-col gap-2">
+              <h2 className="text-[1.75rem] font-bold tracking-[-0.035em] lg:text-4xl">
+                {t("about.title")}
+              </h2>
+              <p className="text-[1.0625rem] font-semibold">{t("about.subtitle")}</p>
+            </div>
             <p className="text-text-secondary text-[1.0625rem] leading-relaxed">
               {t("about.text")}
             </p>
-            <ul className="flex flex-col gap-2.5">
+            <ul className="flex flex-col gap-3.5">
               {facts.map((fact) => (
-                <li key={fact} className="text-text-muted flex items-start gap-3 text-[0.9375rem]">
+                <li key={fact.title} className="flex items-start gap-3">
                   <span aria-hidden className="bg-info mt-2 block size-1.5 shrink-0 rounded-full" />
-                  {fact}
+                  <span className="flex flex-col gap-0.5 text-[0.9375rem]">
+                    <span className="font-semibold">{fact.title}</span>
+                    <span className="text-text-muted">{fact.text}</span>
+                  </span>
                 </li>
               ))}
             </ul>

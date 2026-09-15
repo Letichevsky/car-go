@@ -1,0 +1,152 @@
+/**
+ * Подписи к кадрам в открытом просмотре — шесть этапов из правок заказчика
+ * от 2026-09-14. В едущей ленте кадры без подписей, подпись появляется только
+ * в просмотре.
+ *
+ * Кадры разложены вручную, по тому, что на них видно. Командным снимкам
+ * ни один этап не подходит — у них подписи нет. Разметка живёт отдельно
+ * от photos.json: тот пересобирается скриптом `npm run photos` и стёр бы её.
+ */
+export type PhotoCaption =
+  "packing" | "dismantling" | "loading" | "securing" | "unloading" | "assembly";
+
+const captions: PhotoCaption[] = [
+  "packing",
+  "dismantling",
+  "loading",
+  "securing",
+  "unloading",
+  "assembly",
+];
+
+const slugsByCaption: Record<PhotoCaption, string[]> = {
+  packing: [
+    "img-2243",
+    "img-2263",
+    "img-2281",
+    "img-2286",
+    "img-2287",
+    "img-2293",
+    "img-2294",
+    "img-2297",
+    "img-2298",
+    "img-2320",
+    "img-2321",
+    "img-2322",
+    "img-2324",
+    "img-2328",
+    "img-2330",
+    "img-2361",
+    "img-2362",
+    "img-2363",
+    "img-2367",
+    "img-2391",
+    "img-2392",
+    "img-2414",
+    "img-2434",
+    "img-2461",
+  ],
+  dismantling: ["img-2234", "img-2395", "img-2444", "img-2460"],
+  loading: [
+    "img-2239",
+    "img-2264",
+    "img-2265",
+    "img-2269",
+    "img-2280",
+    "img-2289",
+    "img-2292",
+    "img-2302",
+    "img-2316",
+    "img-2318",
+    "img-2323",
+    "img-2326",
+    "img-2393",
+    "img-2396",
+    "img-2420",
+    "img-2422",
+    "img-2435",
+    "img-2437",
+    "img-2438",
+    "img-2456",
+    "img-2462",
+  ],
+  securing: [
+    "img-2268",
+    "img-2299",
+    "img-2300",
+    "img-2303",
+    "img-2325",
+    "img-2370",
+    "img-2376",
+    "img-2377",
+    "img-2380",
+    "img-2381",
+    "img-2411",
+    "img-2412",
+    "img-2415",
+    "img-2416",
+    "img-2417",
+    "img-2418",
+    "img-2419",
+    "img-2421",
+  ],
+  unloading: [
+    "img-2346",
+    "img-2366",
+    "img-2423",
+    "img-2429",
+    "img-2441",
+    "img-2442",
+    "img-2451",
+    "img-2452",
+    "img-2453",
+    "img-2454",
+    "img-2455",
+  ],
+  assembly: [
+    "img-2241",
+    "img-2284",
+    "img-2304",
+    "img-2305",
+    "img-2306",
+    "img-2307",
+    "img-2308",
+    "img-2309",
+    "img-2310",
+    "img-2311",
+    "img-2312",
+    "img-2313",
+    "img-2314",
+    "img-2329",
+    "img-2386",
+    "img-2389",
+    "img-2390",
+    "img-2398",
+    "img-2399",
+    "img-2401",
+    "img-2402",
+    "img-2405",
+    "img-2424",
+    "img-2425",
+    "img-2426",
+    "img-2427",
+    "img-2428",
+    "img-2430",
+    "img-2440",
+    "img-2440-2",
+    "img-2443",
+    "img-2445",
+    "img-2446",
+    "img-2446-2",
+    "img-2448",
+    "img-2450",
+  ],
+};
+
+const captionBySlug = new Map<string, PhotoCaption>(
+  captions.flatMap((caption) => slugsByCaption[caption].map((slug) => [slug, caption] as const)),
+);
+
+export function captionOf(slug: string): PhotoCaption | undefined {
+  return captionBySlug.get(slug);
+}

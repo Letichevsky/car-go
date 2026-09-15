@@ -2,22 +2,21 @@ import { useTranslations } from "next-intl";
 import { StarIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 
-type Sample = { author: string; city: string; text: string };
+type Review = { author: string; city: string; text: string };
 
 /**
- * Отзывы. Реальных пока нет: заказчик ещё не сказал, что можно публиковать
- * и есть ли профиль Google Business (§12 журнала). Поэтому карточки помечены
- * как пример оформления — увидеть вёрстку можно, спутать с настоящими нельзя.
+ * Отзывы — только настоящие: имя, город и текст (правки заказчика от 2026-09-14).
+ * Примеры оформления с сайта убраны. Пока реальных отзывов нет, список пустой
+ * и секция не выводится вовсе.
  *
- * Когда отзывы появятся, они придут из CMS, а плашка-предупреждение уйдёт вместе
- * с `samples`. Разметки Review в schema.org здесь намеренно нет: размечать
- * выдуманные отзывы — прямое нарушение правил Google.
+ * Когда отзывы появятся, они придут из CMS. Разметки Review в schema.org здесь
+ * намеренно нет: отзывы с собственного сайта компании Google в звёзды выдачи не берёт.
  */
 export function Reviews() {
   const t = useTranslations("reviews");
-  const samples = t.raw("samples") as Sample[];
+  const items = t.raw("items") as Review[];
 
-  if (samples.length === 0) return null;
+  if (items.length === 0) return null;
 
   return (
     <section
@@ -35,8 +34,8 @@ export function Reviews() {
       </Reveal>
 
       <div className="grid gap-4 md:grid-cols-3">
-        {samples.map((review, index) => (
-          <Reveal key={review.author} from="up" delay={index * 80}>
+        {items.map((review, index) => (
+          <Reveal key={`${index}-${review.author}`} from="up" delay={index * 80}>
             <figure className="border-border rounded-card flex h-full flex-col gap-4 border p-6">
               <span className="text-chevron flex gap-0.5" aria-hidden>
                 {Array.from({ length: 5 }).map((_, star) => (
@@ -51,10 +50,6 @@ export function Reviews() {
           </Reveal>
         ))}
       </div>
-
-      <p className="border-border-strong text-text-muted rounded-card mt-4 border border-dashed px-4 py-3 text-[0.8125rem] leading-relaxed">
-        {t("sampleNote")}
-      </p>
     </section>
   );
 }

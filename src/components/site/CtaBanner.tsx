@@ -5,9 +5,13 @@ import { PhoneText } from "@/components/ui/PhoneText";
 import { Reveal } from "@/components/ui/Reveal";
 import { contacts } from "@/lib/contacts";
 
-/** Красная плашка — единственное место, где действие занимает весь блок. */
+/**
+ * Красная плашка — единственное место, где действие занимает весь блок.
+ * Та же плашка стоит внизу страниц услуг, поэтому её тексты общие для всех страниц.
+ */
 export function CtaBanner() {
   const t = useTranslations();
+  const paragraphs = t.raw("cta.paragraphs") as string[];
 
   return (
     <section
@@ -21,11 +25,15 @@ export function CtaBanner() {
             <h2 className="text-[1.75rem] leading-tight font-bold tracking-[-0.03em] lg:text-3xl">
               {t("cta.title")}
             </h2>
-            <p className="text-on-action/85 text-base">{t("cta.text")}</p>
+            {paragraphs.map((paragraph) => (
+              <p key={paragraph} className="text-on-action/85 text-base">
+                {paragraph}
+              </p>
+            ))}
           </div>
 
           <div className="flex w-full flex-col gap-3 lg:w-[32rem]">
-            <LeadForm tone="onAction" buttonLabel={t("cta.button")} />
+            <LeadForm tone="onAction" buttonLabel={t("actions.calculate")} hint={t("cta.hint")} />
             <div className="flex flex-col gap-2.5 sm:flex-row">
               <a
                 href={contacts.whatsappHref}
