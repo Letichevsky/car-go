@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { MoonIcon, SunIcon } from "@/components/ui/icons";
 
@@ -52,4 +52,32 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       {isDark ? <SunIcon className="size-5" /> : <MoonIcon className="size-5" />}
     </button>
   );
+}
+
+/** На сервере layout-эффектов нет, а в браузере тему надо поставить до отрисовки. */
+const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+/**
+ * Применяет сохранённую тему, если инлайн-скрипт из макета не отработал.
+ *
+ * Так бывает на странице 404: её содержимое Next рисует уже в браузере,
+ * а <script> при такой отрисовке не исполняется. Без этого человек с выбранной
+ * светлой темой увидел бы тёмную страницу — и наоборот.
+ */
+export function ThemeFromStorage() {
+  useBeforePaint(() => {
+    if (document.documentElement.dataset.theme) return;
+
+    try {
+      const stored = localStorage.getItem("theme");
+      if (stored !== "dark" && stored !== "light") return;
+
+      document.documentElement.dataset.theme = stored;
+      window.dispatchEvent(new Event(THEME_EVENT));
+    } catch {
+      // хранилище закрыто — остаётся системная тема
+    }
+  }, []);
+
+  return null;
 }

@@ -12,10 +12,17 @@ import { gtmId } from "@/lib/analytics";
  * Локальная разработка и превью остаются чистыми.
  */
 
+/**
+ * Отметка «дефолты уже стоят». Нужна загрузчику GTM: на странице 404 Next рисует
+ * содержимое в браузере, а <script> при такой отрисовке не исполняется — тогда
+ * дефолты ставит сам загрузчик, иначе теги успели бы сработать без ограничений.
+ */
+const READY_FLAG = "__cargoConsentReady";
+
 /** Дефолты согласия. Идут в <head> до любых тегов. */
 const consentScript = `
 window.dataLayer=window.dataLayer||[];
-function gtag(){dataLayer.push(arguments)}
+window.gtag=window.gtag||function(){dataLayer.push(arguments)};
 gtag('consent','default',{
  ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',
  analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',
@@ -24,6 +31,7 @@ gtag('set','ads_data_redaction',true);
 gtag('set','url_passthrough',true);
 try{if(localStorage.getItem('cargo-consent')==='granted'){gtag('consent','update',{
  ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'})}}catch(e){}
+window.${READY_FLAG}=true;
 `
   .replace(/\n/g, "")
   .trim();
@@ -47,7 +55,7 @@ export function GoogleTagManager() {
         id="gtm"
         strategy="afterInteractive"
         dangerouslySetInnerHTML={{
-          __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f)})(window,document,'script','dataLayer','${gtmId}')`,
+          __html: `if(!window.${READY_FLAG}){${consentScript}};(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f)})(window,document,'script','dataLayer','${gtmId}')`,
         }}
       />
       <noscript>
