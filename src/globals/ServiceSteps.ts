@@ -10,7 +10,7 @@ export const ServiceSteps: GlobalConfig = {
   label: "Шаги на страницах услуг",
   admin: {
     description: "Блок «Как это проходит» — общий для всех страниц услуг.",
-    group: "Контент",
+    group: "Страницы сайта",
   },
   fields: [
     {
@@ -27,5 +27,7 @@ export const ServiceSteps: GlobalConfig = {
       ],
     },
   ],
+  // Черновик не виден на сайте: правки копятся, пока заказчик не нажмёт «Опубликовать»
+  versions: { drafts: true, max: 20 },
   hooks: { afterChange: [revalidateSite] },
 };

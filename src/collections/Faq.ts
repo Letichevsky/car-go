@@ -13,7 +13,7 @@ export const Faq: CollectionConfig = {
     useAsTitle: "question",
     defaultColumns: ["question", "order", "updatedAt"],
     description: "Блок «Частые вопросы» на главной. Порядок задаётся числом.",
-    group: "Контент",
+    group: "Материалы",
   },
   defaultSort: "order",
   fields: [
@@ -26,5 +26,8 @@ export const Faq: CollectionConfig = {
       admin: { description: "Чем меньше число, тем выше вопрос в списке" },
     },
   ],
+  // Черновик не виден на сайте: правки копятся, пока заказчик не нажмёт «Опубликовать».
+  // История версий — чтобы вернуться к прошлому тексту, если новый не понравился.
+  versions: { drafts: true, maxPerDoc: 20 },
   hooks: { afterChange: [revalidateSite], afterDelete: [revalidateSite] },
 };

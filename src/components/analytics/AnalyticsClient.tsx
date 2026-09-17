@@ -44,7 +44,9 @@ export function AnalyticsClient({
         page_path: pathname + window.location.search,
         page_title: document.title,
         page_locale: locale,
-        page_type: type,
+        // по адресу 404 не опознать — он какой угодно, поэтому смотрим,
+        // не отрисовалась ли страница «такой страницы нет»
+        page_type: document.querySelector('[data-analytics-zone="not-found"]') ? "not_found" : type,
       });
     }, 0);
 

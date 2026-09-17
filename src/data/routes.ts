@@ -16,9 +16,21 @@ export const contactsSlugs: Record<Locale, string> = {
   uk: "contacts",
 };
 
+/** Адрес страницы «О компании» по локалям */
+export const aboutSlugs: Record<Locale, string> = {
+  pt: "sobre-nos",
+  en: "about-us",
+  ru: "about-us",
+  uk: "about-us",
+};
+
 /** Страница работ пока одна на все языки */
 export const worksSlug = "works";
 
 export function contactsPath(locale: Locale): string {
   return `/${contactsSlugs[locale]}`;
+}
+
+export function aboutPath(locale: Locale): string {
+  return `/${aboutSlugs[locale]}`;
 }

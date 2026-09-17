@@ -10,7 +10,7 @@ import { ChatIcon, PhoneIcon, PlusIcon } from "@/components/ui/icons";
 import { PhoneText } from "@/components/ui/PhoneText";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { contactsPath } from "@/data/routes";
+import { aboutPath, contactsPath } from "@/data/routes";
 import { serviceIcon } from "@/components/ui/serviceIcons";
 import type { ServiceCard } from "@/lib/content";
 import { setMenuOpen } from "@/lib/menu";
@@ -81,6 +81,7 @@ export function MobileMenu({ services }: { services: ServiceCard[] }) {
     { href: "/#how", label: t("nav.how") },
     { href: "/#why", label: t("nav.why") },
     { href: "/#faq", label: t("nav.faq") },
+    { href: aboutPath(locale), label: t("nav.about") },
     { href: contactsPath(locale), label: t("nav.contacts") },
   ];
 

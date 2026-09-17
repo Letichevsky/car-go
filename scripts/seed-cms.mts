@@ -54,6 +54,26 @@ type SeedService = {
   faq: Translated<{ question: string; answer: string }[]>;
 };
 type SeedSteps = { steps: Translated<{ title: string; text: string }[]> };
+type SeedAboutPage = {
+  title: Translated;
+  lead: Translated;
+  paragraphs: Translated<string[]>;
+  facts: Translated<Pair[]>;
+  teamTitle: Translated;
+  teamText: Translated;
+  meta: { title: Translated; description: Translated };
+};
+type SeedContactsPage = {
+  title: Translated;
+  lead: Translated;
+  channelsTitle: Translated;
+  formTitle: Translated;
+  scheduleTitle: Translated;
+  scheduleText: Translated;
+  languagesTitle: Translated;
+  languagesText: Translated;
+  meta: { title: Translated; description: Translated };
+};
 type SeedSettings = {
   phone: string;
   whatsapp: string;
@@ -104,6 +124,13 @@ function read<T>(name: string): T {
 }
 
 const force = process.argv.includes("--force");
+
+/*
+ * Наполнение сразу публикуем. У коллекций и блоков включены черновики, а без
+ * явного статуса Payload сохраняет черновик — на пустой боевой базе сайт
+ * оказался бы без единого опубликованного текста.
+ */
+const live = { _status: "published" } as const;
 const payload = await getPayload({ config });
 
 // ——— частые вопросы ———
@@ -120,14 +147,14 @@ if (faqCount > 0 && !force) {
     const doc = await payload.create({
       collection: "faq",
       locale: "pt",
-      data: { order: item.order, question: item.question.pt, answer: item.answer.pt },
+      data: { order: item.order, question: item.question.pt, answer: item.answer.pt, ...live },
     });
     for (const locale of extra) {
       await payload.update({
         collection: "faq",
         id: doc.id,
         locale,
-        data: { question: item.question[locale], answer: item.answer[locale] },
+        data: { question: item.question[locale], answer: item.answer[locale], ...live },
       });
     }
   }
@@ -170,6 +197,7 @@ for (const city of citiesSeed) {
     features: city.features.pt,
     metaTitle: city.metaTitle.pt,
     metaDescription: city.metaDescription.pt,
+    ...live,
   };
 
   const existing = docs[0];
@@ -196,6 +224,7 @@ for (const city of citiesSeed) {
         features: city.features[locale],
         metaTitle: city.metaTitle[locale],
         metaDescription: city.metaDescription[locale],
+        ...live,
       },
     });
   }
@@ -230,6 +259,7 @@ if (servicesCount > 0 && !force) {
         metaDescription: item.metaDescription.pt,
         includes: item.includes.pt.map((line) => ({ line })),
         faq: item.faq.pt,
+        ...live,
       },
     });
 
@@ -248,6 +278,7 @@ if (servicesCount > 0 && !force) {
           metaDescription: item.metaDescription[locale],
           includes: item.includes[locale].map((line) => ({ line })),
           faq: item.faq[locale],
+          ...live,
         },
       });
     }
@@ -266,13 +297,13 @@ if ((currentSteps.steps?.length ?? 0) > 0 && !force) {
   await payload.updateGlobal({
     slug: "service-steps",
     locale: "pt",
-    data: { steps: stepsSeed.steps.pt },
+    data: { steps: stepsSeed.steps.pt, ...live },
   });
   for (const locale of extra) {
     await payload.updateGlobal({
       slug: "service-steps",
       locale,
-      data: { steps: stepsSeed.steps[locale] },
+      data: { steps: stepsSeed.steps[locale], ...live },
     });
   }
   console.log(`шаги услуг: залито ${stepsSeed.steps.pt.length}`);
@@ -354,6 +385,7 @@ if (currentHome.hero?.title && !force) {
           otherCityText: homeSeed.areas.otherCityText[locale],
           title: homeSeed.areas.title[locale],
         },
+        ...live,
       },
     });
   }
@@ -378,6 +410,7 @@ if ((currentStats.items?.length ?? 0) > 0 && !force) {
         accent: item.accent,
         label: item.label.pt,
       })),
+      ...live,
     },
   });
 
@@ -396,6 +429,7 @@ if ((currentStats.items?.length ?? 0) > 0 && !force) {
           ...row,
           label: statsSeed.items[index].label[locale],
         })),
+        ...live,
       },
     });
   }
@@ -422,16 +456,77 @@ if (currentSettings.phone && !force) {
       taxId: settingsSeed.taxId,
       address: settingsSeed.address,
       tagline: settingsSeed.tagline.pt,
+      ...live,
     },
   });
   for (const locale of extra) {
     await payload.updateGlobal({
       slug: "settings",
       locale,
-      data: { tagline: settingsSeed.tagline[locale] },
+      data: { tagline: settingsSeed.tagline[locale], ...live },
     });
   }
   console.log("настройки: залиты контакты и подпись в подвале");
+}
+
+// ——— страница контактов ———
+const contactsSeed = read<SeedContactsPage>("contacts-page");
+const currentContacts = await payload.findGlobal({ slug: "contacts-page" });
+
+if (currentContacts.title && !force) {
+  console.log("страница контактов: пропущено, тексты уже в базе");
+} else {
+  for (const locale of ["pt", ...extra] as const) {
+    await payload.updateGlobal({
+      slug: "contacts-page",
+      locale,
+      data: {
+        title: contactsSeed.title[locale],
+        lead: contactsSeed.lead[locale],
+        channelsTitle: contactsSeed.channelsTitle[locale],
+        formTitle: contactsSeed.formTitle[locale],
+        scheduleTitle: contactsSeed.scheduleTitle[locale],
+        scheduleText: contactsSeed.scheduleText[locale],
+        languagesTitle: contactsSeed.languagesTitle[locale],
+        languagesText: contactsSeed.languagesText[locale],
+        meta: {
+          title: contactsSeed.meta.title[locale],
+          description: contactsSeed.meta.description[locale],
+        },
+        ...live,
+      },
+    });
+  }
+  console.log("страница контактов: залиты тексты");
+}
+
+// ——— страница о компании ———
+const aboutSeed = read<SeedAboutPage>("about-page");
+const currentAbout = await payload.findGlobal({ slug: "about-page" });
+
+if (currentAbout.title && !force) {
+  console.log("страница о компании: пропущено, тексты уже в базе");
+} else {
+  for (const locale of ["pt", ...extra] as const) {
+    await payload.updateGlobal({
+      slug: "about-page",
+      locale,
+      data: {
+        title: aboutSeed.title[locale],
+        lead: aboutSeed.lead[locale],
+        paragraphs: aboutSeed.paragraphs[locale].map((text) => ({ text })),
+        facts: aboutSeed.facts[locale],
+        teamTitle: aboutSeed.teamTitle[locale],
+        teamText: aboutSeed.teamText[locale],
+        meta: {
+          title: aboutSeed.meta.title[locale],
+          description: aboutSeed.meta.description[locale],
+        },
+        ...live,
+      },
+    });
+  }
+  console.log("страница о компании: залиты тексты");
 }
 
 process.exit(0);

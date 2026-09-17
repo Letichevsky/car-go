@@ -94,5 +94,7 @@ export const Settings: GlobalConfig = {
       ],
     },
   ],
+  // Черновик не виден на сайте: правки копятся, пока заказчик не нажмёт «Опубликовать»
+  versions: { drafts: true, max: 20 },
   hooks: { afterChange: [revalidateSite] },
 };

@@ -176,3 +176,357 @@ html[data-theme="dark"] .cargo-logo__light {
 html[data-theme="dark"] .cargo-logo__dark {
   display: block;
 }
+
+/* ——— Шапка: переключатель темы и кнопка профиля ———
+   Тема переключается там же, где на сайте: справа вверху, а не в глубине профиля.
+   Вместо аватарки — слово «Профиль»: аватарок мы не заводим. */
+.cargo-theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--theme-elevation-700);
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.cargo-theme:hover {
+  color: var(--theme-text);
+  border-color: var(--theme-elevation-400);
+}
+
+.cargo-theme svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Профиль и выход переехали в боковое меню — кнопки в углу больше нет */
+.app-header__account {
+  display: none;
+}
+
+.app-header__localizer.localizer {
+  /* отсчёт идёт от края шапки: без кнопки профиля язык встаёт к самому полю */
+  right: var(--gutter-h);
+}
+
+/* На узком экране в шапке помещаются только знаки: слова прячем */
+@media (max-width: 60rem) {
+  .localizer-button__label {
+    display: none;
+  }
+
+  /* Длинная цепочка («Частые вопросы») выдавливала кнопки за край экрана:
+     разрешаем ей сжиматься — Payload и так прячет её полосу прокрутки. */
+  .app-header__step-nav-wrapper,
+  .app-header__step-nav-wrapper .step-nav {
+    min-width: 0;
+    overflow: hidden;
+  }
+}
+
+/* ——— Памятка на первом экране ——— */
+.cargo-hints {
+  margin-bottom: 2.5rem;
+  padding: 2rem;
+  border: 1px solid var(--theme-elevation-100);
+  border-radius: 12px;
+  background: var(--theme-elevation-50);
+}
+
+.cargo-hints__title {
+  margin: 0 0 1.25rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.cargo-hints__list {
+  display: grid;
+  gap: 1.25rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 60rem) {
+  .cargo-hints__list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.cargo-hints__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--theme-elevation-200);
+}
+
+.cargo-hints__item:first-child {
+  border-left-color: var(--cargo-action);
+}
+
+.cargo-hints__item strong {
+  font-weight: 600;
+}
+
+.cargo-hints__item span {
+  color: var(--theme-elevation-650);
+  line-height: 1.5;
+}
+
+/* ——— Размер интерфейса ———
+   У Payload корневой размер 13px: плотно и по-разработчески. Админкой пользуется
+   заказчик, и ему это мелко. Payload меряет всё в rem, поэтому одна строка
+   увеличивает весь интерфейс разом, ничего не ломая. */
+html {
+  font-size: 15px;
+}
+
+/* ——— Главное действие в списке видно сразу ———
+   «Добавить» рядом с заголовком у Payload серая и теряется среди фильтров.
+   На этой кнопке держится вся работа заказчика — красим её в фирменный красный. */
+.list-create-new-doc__create-new-button {
+  background: var(--cargo-action);
+  color: #fff;
+  font-weight: 600;
+}
+
+.list-create-new-doc__create-new-button:hover,
+.list-create-new-doc__create-new-button:focus-visible {
+  background: var(--cargo-action-hover, var(--cargo-action));
+  color: #fff;
+  opacity: 0.92;
+}
+
+/* ——— Боковое меню ———
+   У Payload это список ссылок, которые при наведении подчёркиваются. Заказчик
+   живёт в этом меню, поэтому здесь: свой знак у каждого раздела, подсветка под
+   курсором и видно, в каком разделе он сейчас. Подчёркивание убрано. */
+.nav a.nav__link:hover,
+.nav a.nav__link:focus-visible {
+  text-decoration: none;
+}
+
+.nav__link,
+.cargo-logout {
+  gap: 0.75rem;
+  margin-inline-start: -0.625rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 10px;
+  color: var(--theme-elevation-700);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+/* Знак у пункта меню. У «Выйти» он свой, настоящий, поэтому пустого места
+   под знак ему не нужно — иначе текст уезжает правее остального списка */
+.nav__link::before {
+  content: "";
+  flex-shrink: 0;
+  width: 1.375rem;
+  height: 1.375rem;
+  /* без знака — пустое место, а не серый квадрат */
+  background: var(--cargo-icon, none) center / contain no-repeat;
+  opacity: 0.7;
+}
+
+/* Знак красится в цвет пункта: маска — по своей же картинке */
+.nav__link[id]::before {
+  background: currentColor;
+  mask: var(--cargo-icon) center / contain no-repeat;
+  -webkit-mask: var(--cargo-icon) center / contain no-repeat;
+}
+
+.nav__link:hover {
+  background: var(--theme-elevation-100);
+  color: var(--theme-text);
+}
+
+/* Выход — такой же пункт, только красный: плашка во всю ширину, тот же отступ */
+.cargo-logout {
+  display: flex;
+  align-items: center;
+  /* в колонке меню пункты прижаты к левому краю — растягиваем плашку сами */
+  align-self: stretch;
+  margin-top: 0.25rem;
+  color: var(--cargo-action);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cargo-logout:hover {
+  background: color-mix(in srgb, var(--cargo-action) 12%, transparent);
+  color: var(--cargo-action);
+  text-decoration: none;
+}
+
+.cargo-logout svg {
+  flex-shrink: 0;
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+/*
+ * Раздел, в котором мы сейчас: подложка фирменного цвета и знак в цвет.
+ * Payload помечает такой пункт не классом, а вложенной полоской-указателем —
+ * по ней и находим, потому что саму полоску мы прячем.
+ */
+.nav__link.active,
+.nav__link:has(.nav__link-indicator) {
+  background: color-mix(in srgb, var(--cargo-action) 12%, transparent);
+  color: var(--theme-text);
+  font-weight: 600;
+}
+
+.nav__link.active::before,
+.nav__link:has(.nav__link-indicator)::before {
+  color: var(--cargo-action);
+  opacity: 1;
+}
+
+/* Полоска-указатель Payload висит слева от пункта, мимо плашки — она больше не нужна */
+.nav__link-indicator {
+  display: none;
+}
+
+/* Заголовок группы: тише и мельче пунктов, чтобы не спорил с ними */
+.nav-group__toggle {
+  margin-bottom: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--theme-elevation-450);
+}
+
+.nav-group {
+  margin-bottom: 1.25rem;
+}
+
+/* Знак у каждого раздела. Селектор по id, а не по адресу: у раздела,
+   в котором мы сейчас, Payload убирает ссылку, и адреса у пункта нет */
+#nav-services {
+  --cargo-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z'/%3E%3Cpath d='M3 7.5 12 12l9-4.5'/%3E%3Cpath d='M12 12v9'/%3E%3C/svg%3E");
+}
+
+#nav-cities {
+  --cargo-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z'/%3E%3Cpath d='M12 12.2a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2z'/%3E%3C/svg%3E");
+}
+
+#nav-media {
+  --cargo-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v14H4z'/%3E%3Cpath d='M8.6 11.2a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2z'/%3E%3Cpath d='M4 16.5 8.8 12l4 3.4L16.2 12 20 15.6'/%3E%3C/svg%3E");
+}
+
+#nav-reviews {
+  --cargo-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.8l2.5 5.1 5.6.8-4 4 .9 5.6-5-2.7-5 2.7.9-5.6-4-4 5.6-.8z'/%3E%3C/svg%3E");
+}
+
+#nav-faq {
+  --cargo-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z'/%3E%3Cpath d='M9.4 9.4a2.6 2.6 0 1 1 4.2 2.3c-.9.6-1.6 1.1-1.6 2.4'/%3E%3Cpath d='M12 17.2h.01'/%3E%3C/svg%3E");
+}
+
+#nav-users {
+  --cargo-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 12.4a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4z'/%3E%3Cpath d='M4 20.2c0-4 3.6-6.2 8-6.2s8 2.2 8 6.2'/%3E%3C/svg%3E");
+}
+
+#nav-global-home {
+  --cargo-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10.6 12 4l8 6.6V20a1 1 0 0 1-1 1h-4.2v-6H9.2v6H5a1 1 0 0 1-1-1z'/%3E%3C/svg%3E");
+}
+
+#nav-global-about-page {
+  --cargo-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.4 11.4a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2z'/%3E%3Cpath d='M2.6 20.2c0-3.2 2.6-5.8 5.8-5.8s5.8 2.6 5.8 5.8'/%3E%3Cpath d='M16.4 7.4a3 3 0 0 1 0 6'/%3E%3Cpath d='M17.4 14.8c2.6.6 4.2 2.8 4.2 5.4'/%3E%3C/svg%3E");
+}
+
+#nav-global-contacts-page {
+  --cargo-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.2 4h3.6l1.8 4.6-2.3 1.4a11.4 11.4 0 0 0 5.7 5.7l1.4-2.3L20 15.2v3.6a1.2 1.2 0 0 1-1.3 1.2A16.4 16.4 0 0 1 4 5.3 1.2 1.2 0 0 1 5.2 4z'/%3E%3C/svg%3E");
+}
+
+#nav-global-stats {
+  --cargo-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20.2V10.4'/%3E%3Cpath d='M12 20.2V4'/%3E%3Cpath d='M19 20.2v-6.6'/%3E%3C/svg%3E");
+}
+
+#nav-global-service-steps {
+  --cargo-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.6 6h11.4'/%3E%3Cpath d='M8.6 12h11.4'/%3E%3Cpath d='M8.6 18h11.4'/%3E%3Cpath d='M4.2 6h.01'/%3E%3Cpath d='M4.2 12h.01'/%3E%3Cpath d='M4.2 18h.01'/%3E%3C/svg%3E");
+}
+
+#nav-global-settings {
+  --cargo-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7.4h9.6'/%3E%3Cpath d='M17.4 7.4H20'/%3E%3Cpath d='M4 16.6h5.4'/%3E%3Cpath d='M13.2 16.6H20'/%3E%3Cpath d='M15.6 4.6v5.6'/%3E%3Cpath d='M11.4 13.8v5.6'/%3E%3C/svg%3E");
+}
+
+/* ——— Кто вошёл: серая полоса в самом верху меню ——— */
+.cargo-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  /* полоса во всю ширину меню: гасим отступы, которые задаёт сама панель,
+     и растягиваемся по ней, а не по колонке со списком */
+  align-self: stretch;
+  width: auto;
+  margin: calc(var(--nav-padding-block-start) * -1) calc(var(--nav-padding-inline-end) * -1) 1.25rem
+    calc(var(--nav-padding-inline-start) * -1);
+  /* сверху возвращаем ровно тот отступ, который погасили: под ним у панели
+     своя шапка с крестиком, и имя не должно оказаться под ней */
+  padding: calc(var(--nav-padding-block-start) + 0.25rem) var(--nav-padding-inline-start) 1rem;
+  background: var(--theme-elevation-50);
+  border-bottom: 1px solid var(--theme-elevation-100);
+}
+
+.cargo-profile__name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.cargo-profile__email {
+  overflow: hidden;
+  color: var(--theme-elevation-500);
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+}
+
+.cargo-profile__button {
+  align-self: flex-start;
+  margin-top: 0.875rem;
+  margin-inline-start: -0.625rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4375rem 0.625rem;
+  border-radius: 8px;
+  color: var(--theme-elevation-700);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.cargo-profile__button:hover {
+  background: var(--theme-elevation-100);
+  color: var(--theme-text);
+  text-decoration: none;
+}
+
+.cargo-profile__button svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+}
+
+/* Выход уже есть вверху меню — второй значок внизу не нужен */
+.nav__log-out {
+  display: none;
+}

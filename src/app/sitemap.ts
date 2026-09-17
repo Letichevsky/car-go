@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { routing, type Locale } from "@/i18n/routing";
-import { contactsSlugs, worksSlug } from "@/data/routes";
+import { aboutSlugs, contactsSlugs, worksSlug } from "@/data/routes";
 import { getCityRoutes, getServiceRoutes } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
 
@@ -17,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: Entry[] = [
     { path: () => "", priority: 1 },
     { path: (locale) => `/${contactsSlugs[locale]}`, priority: 0.7 },
+    { path: (locale) => `/${aboutSlugs[locale]}`, priority: 0.6 },
     { path: () => `/${worksSlug}`, priority: 0.6 },
     ...services.map((service) => ({
       path: (locale: Locale) => `/${service.slugs[locale]}`,

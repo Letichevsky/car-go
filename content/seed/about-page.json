@@ -1,0 +1,136 @@
+{
+  "title": {
+    "pt": "Sobre a Car-Go!",
+    "en": "About Car-Go!",
+    "ru": "О компании Car-Go!",
+    "uk": "Про компанію Car-Go!"
+  },
+  "lead": {
+    "pt": "Mudamos pessoas e as suas coisas em Lisboa e em todo o Portugal — com equipa fixa, carrinha própria, ferramenta e material nossos.",
+    "en": "We move people and their belongings across Lisbon and all of Portugal — with a regular crew, our own van, tools and materials.",
+    "ru": "Мы перевозим людей и их вещи по Лиссабону и всей Португалии — постоянной бригадой, со своим транспортом, инструментом и материалами.",
+    "uk": "Ми перевозимо людей та їхні речі Лісабоном і всією Португалією — постійною бригадою, зі своїм транспортом, інструментом і матеріалами."
+  },
+  "paragraphs": {
+    "pt": [
+      "A Car-Go! faz mudanças há cerca de sete anos. Por estas mãos passaram apartamentos, moradias e escritórios em toda a região de Lisboa e pelo país — do estúdio no centro à casa com jardim à beira-mar.",
+      "Hoje temos duas equipas a trabalhar: uma em Lisboa e outra nas Caldas da Rainha. Assim, tanto na capital como no litoral vai uma equipa que vive por perto, e a deslocação não pesa no orçamento.",
+      "Trabalhamos com equipa fixa: as mesmas pessoas embalam, carregam, transportam e montam os móveis no destino. Caixas, película, cintas e ferramenta vão connosco, e o valor conta-se à hora — a hora e a composição da equipa ficam combinadas antes de começar."
+    ],
+    "en": [
+      "Car-Go! has been doing moves for about seven years. In that time we have moved apartments, houses and offices across the Lisbon region and around the country — from a studio in the centre to a house with a garden by the sea.",
+      "Today we have two working crews: one in Lisbon and one in Caldas da Rainha. That way both the capital and the coast get a crew that lives nearby, and travel doesn't weigh on the quote.",
+      "We work with a regular crew: the same people pack, load, drive and assemble the furniture at the new address. Boxes, wrap, straps and tools travel with us, and the cost is counted by the hour — the rate and the size of the crew are agreed before we start."
+    ],
+    "ru": [
+      "Car-Go! занимается переездами около семи лет. За это время через наши руки прошли квартиры, дома и офисы по всему Лиссабонскому региону и по стране — от студии в центре до дома с садом на побережье.",
+      "Сейчас у нас две действующие команды: в Лиссабоне и Калдаш-да-Раинья. Поэтому и в столицу, и на побережье выезжает бригада, которая живёт рядом, а дорога не ложится в счёт.",
+      "Работаем постоянным составом: те же люди пакуют, грузят, везут и собирают мебель на новом месте. Коробки, плёнку, крепёж и инструмент привозим с собой, а стоимость считается по часам — ставку и состав бригады согласуем до начала работ."
+    ],
+    "uk": [
+      "Car-Go! займається переїздами близько семи років. За цей час через наші руки пройшли квартири, будинки й офіси по всьому Лісабонському регіону та країні — від студії в центрі до будинку із садом на узбережжі.",
+      "Зараз у нас дві діючі команди: у Лісабоні та Калдаш-да-Раїнья. Тому і до столиці, і на узбережжя виїжджає бригада, яка живе поруч, а дорога не лягає в рахунок.",
+      "Працюємо постійним складом: ті самі люди пакують, вантажать, везуть і збирають меблі на новому місці. Коробки, плівку, кріплення та інструмент привозимо із собою, а вартість рахується погодинно — ставку і склад бригади узгоджуємо до початку робіт."
+    ]
+  },
+  "facts": {
+    "pt": [
+      {
+        "title": "Duas equipas",
+        "text": "Lisboa e Caldas da Rainha: vamos à capital, ao litoral e ao centro do país."
+      },
+      {
+        "title": "Cerca de sete anos",
+        "text": "É há esse tempo que a nossa equipa faz mudanças e transportes em Portugal."
+      },
+      {
+        "title": "Ferramenta e material nossos",
+        "text": "Caixas, película, cintas, carrinhos de carga e ferramenta de desmontagem viajam com a equipa."
+      },
+      {
+        "title": "Quatro línguas",
+        "text": "Português, English, Русский, Українська — falamos aquela que lhe der mais jeito."
+      }
+    ],
+    "en": [
+      {
+        "title": "Two crews",
+        "text": "Lisbon and Caldas da Rainha: we cover the capital, the coast and the centre of the country."
+      },
+      {
+        "title": "About seven years",
+        "text": "That is how long our crew has been doing moves and transport in Portugal."
+      },
+      {
+        "title": "Our own tools and materials",
+        "text": "Boxes, wrap, straps, trolleys and dismantling tools travel with the crew."
+      },
+      {
+        "title": "Four languages",
+        "text": "Português, English, Русский, Українська — we speak whichever suits you best."
+      }
+    ],
+    "ru": [
+      {
+        "title": "Две команды",
+        "text": "Лиссабон и Калдаш-да-Раинья: выезжаем и в столицу, и на побережье, и в центр страны."
+      },
+      {
+        "title": "Около семи лет",
+        "text": "Столько наша команда занимается переездами и перевозками в Португалии."
+      },
+      {
+        "title": "Свой инструмент и материалы",
+        "text": "Коробки, плёнка, крепёж, тележки и инструмент для разборки мебели едут вместе с бригадой."
+      },
+      {
+        "title": "Четыре языка",
+        "text": "Português, English, Русский, Українська — говорим на том, который вам удобнее."
+      }
+    ],
+    "uk": [
+      {
+        "title": "Дві команди",
+        "text": "Лісабон і Калдаш-да-Раїнья: виїжджаємо і до столиці, і на узбережжя, і в центр країни."
+      },
+      {
+        "title": "Близько семи років",
+        "text": "Стільки наша команда займається переїздами та перевезеннями в Португалії."
+      },
+      {
+        "title": "Свій інструмент і матеріали",
+        "text": "Коробки, плівка, кріплення, візки та інструмент для розбирання меблів їдуть разом із бригадою."
+      },
+      {
+        "title": "Чотири мови",
+        "text": "Português, English, Русский, Українська — говоримо тією, яка вам зручніша."
+      }
+    ]
+  },
+  "teamTitle": {
+    "pt": "Quem vai a sua casa",
+    "en": "Who comes to your place",
+    "ru": "Кто приедет",
+    "uk": "Хто приїде"
+  },
+  "teamText": {
+    "pt": "Vai uma equipa fixa — as mesmas pessoas que embalam, carregam e montam os móveis. As fotografias são das nossas mudanças.",
+    "en": "A regular crew comes out — the same people who pack, load and assemble the furniture. The photographs are from our own jobs.",
+    "ru": "На объект выезжает постоянная бригада — те же люди, что пакуют, грузят и собирают мебель. Фотографии сняты на наших работах.",
+    "uk": "На об'єкт виїжджає постійна бригада — ті самі люди, що пакують, вантажать і збирають меблі. Фотографії зняті на наших роботах."
+  },
+  "meta": {
+    "title": {
+      "pt": "Sobre nós — Car-Go! mudanças em Lisboa",
+      "en": "About us — Car-Go! movers in Lisbon",
+      "ru": "О компании — Car-Go!, переезды в Лиссабоне",
+      "uk": "Про компанію — Car-Go!, переїзди в Лісабоні"
+    },
+    "description": {
+      "pt": "A equipa da Car-Go!: cerca de sete anos de mudanças, duas equipas — em Lisboa e nas Caldas da Rainha — carrinha, ferramenta e material próprios.",
+      "en": "The Car-Go! crew: about seven years of moves, two crews — in Lisbon and Caldas da Rainha — our own van, tools and materials.",
+      "ru": "Команда Car-Go!: около семи лет переездов, две бригады — в Лиссабоне и Калдаш-да-Раинья, свой транспорт, инструмент и материалы.",
+      "uk": "Команда Car-Go!: близько семи років переїздів, дві бригади — у Лісабоні та Калдаш-да-Раїнья, свій транспорт, інструмент і матеріали."
+    }
+  }
+}

@@ -151,9 +151,10 @@ export type ReviewItem = { id: string; author: string; city: string; text: strin
 
 export async function getReviews(locale: Locale): Promise<ReviewItem[]> {
   const payload = await cms();
+  // без `draft: true` Payload отдаёт только опубликованные документы —
+  // черновик отзыва остаётся в админке и на сайт не выходит
   const { docs } = await payload.find({
     collection: "reviews",
-    where: { published: { equals: true } },
     locale,
     sort: "order",
     limit: 12,
@@ -513,3 +514,60 @@ export const getSettings = cache(async (locale: Locale): Promise<SiteSettings> =
     tagline: settings.tagline,
   };
 });
+
+/** Тексты страницы контактов; сами контакты приходят из настроек сайта */
+export type ContactsContent = {
+  meta: { title: string; description: string };
+  title: string;
+  lead: string;
+  channelsTitle: string;
+  formTitle: string;
+  scheduleTitle: string;
+  scheduleText: string;
+  languagesTitle: string;
+  languagesText: string;
+};
+
+/** `cache` — заголовок страницы нужен ещё и подвалу, а запрос нужен один */
+export const getContactsPage = cache(async (locale: Locale): Promise<ContactsContent> => {
+  const payload = await cms();
+  const page = await payload.findGlobal({ slug: "contacts-page", locale, depth: 0 });
+
+  return {
+    meta: { title: page.meta.title, description: page.meta.description },
+    title: page.title,
+    lead: page.lead,
+    channelsTitle: page.channelsTitle,
+    formTitle: page.formTitle,
+    scheduleTitle: page.scheduleTitle,
+    scheduleText: page.scheduleText,
+    languagesTitle: page.languagesTitle,
+    languagesText: page.languagesText,
+  };
+});
+
+/** Тексты страницы «О компании» */
+export type AboutContent = {
+  meta: { title: string; description: string };
+  title: string;
+  lead: string;
+  paragraphs: string[];
+  facts: { title: string; text: string }[];
+  teamTitle: string;
+  teamText: string;
+};
+
+export async function getAboutPage(locale: Locale): Promise<AboutContent> {
+  const payload = await cms();
+  const page = await payload.findGlobal({ slug: "about-page", locale, depth: 0 });
+
+  return {
+    meta: { title: page.meta.title, description: page.meta.description },
+    title: page.title,
+    lead: page.lead,
+    paragraphs: (page.paragraphs ?? []).map((row) => row.text),
+    facts: (page.facts ?? []).map((row) => ({ title: row.title, text: row.text })),
+    teamTitle: page.teamTitle,
+    teamText: page.teamText,
+  };
+}

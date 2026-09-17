@@ -55,7 +55,7 @@ export const Home: GlobalConfig = {
   label: "Главная страница",
   admin: {
     description: "Тексты всех секций главной. Вкладки идут в том же порядке, что и секции.",
-    group: "Контент",
+    group: "Страницы сайта",
   },
   fields: [
     {
@@ -186,5 +186,7 @@ export const Home: GlobalConfig = {
       ],
     },
   ],
+  // Черновик не виден на сайте: правки копятся, пока заказчик не нажмёт «Опубликовать»
+  versions: { drafts: true, max: 20 },
   hooks: { afterChange: [revalidateSite] },
 };

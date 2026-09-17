@@ -9,7 +9,7 @@ import { PhoneIcon } from "@/components/ui/icons";
 import { HomeLink } from "@/components/ui/HomeLink";
 import { LogoMark } from "@/components/ui/LogoMark";
 import { PhoneText } from "@/components/ui/PhoneText";
-import { contactsPath } from "@/data/routes";
+import { aboutPath, contactsPath } from "@/data/routes";
 import type { Locale } from "@/i18n/routing";
 import { getServices, getSettings } from "@/lib/content";
 
@@ -42,6 +42,7 @@ export async function SiteHeader() {
             { href: "/#works", label: t("nav.works") },
             { href: "/#how", label: t("nav.how") },
             { href: "/#faq", label: t("nav.faq") },
+            { href: aboutPath(locale as Locale), label: t("nav.about") },
             { href: contactsPath(locale as Locale), label: t("nav.contacts") },
           ].map((link) => (
             <Link

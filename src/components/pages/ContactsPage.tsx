@@ -9,7 +9,7 @@ import { PhoneText } from "@/components/ui/PhoneText";
 import { ChatIcon, ChevronRightIcon, PhoneIcon } from "@/components/ui/icons";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { getCities, getHome, getSettings } from "@/lib/content";
+import { getCities, getContactsPage, getHome, getSettings } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
 
 /**
@@ -18,10 +18,11 @@ import { siteUrl } from "@/lib/site";
  */
 export async function ContactsPage({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale });
-  const [cities, home, settings] = await Promise.all([
+  const [cities, home, settings, page] = await Promise.all([
     getCities(locale),
     getHome(locale),
     getSettings(locale),
+    getContactsPage(locale),
   ]);
   const { contacts, company } = settings;
 
@@ -29,7 +30,7 @@ export async function ContactsPage({ locale }: { locale: Locale }) {
     "@context": "https://schema.org",
     "@type": "MovingCompany",
     name: company.name,
-    description: t("contactsPage.metaDescription"),
+    description: page.meta.description,
     telephone: contacts.phone,
     // реквизиты уходят в разметку, только когда они есть в админке
     ...(company.legalName ? { legalName: company.legalName } : {}),
@@ -91,26 +92,26 @@ export async function ContactsPage({ locale }: { locale: Locale }) {
               {t("nav.home")}
             </Link>
             <ChevronRightIcon className="size-3.5" />
-            <span className="text-text-secondary">{t("contactsPage.title")}</span>
+            <span className="text-text-secondary">{page.title}</span>
           </nav>
 
           <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
             <div className="flex flex-col gap-6">
               <Reveal immediate from="left">
                 <h1 className="text-[2.25rem] leading-[1.1] font-bold tracking-[-0.035em] text-balance lg:text-[3.25rem]">
-                  {t("contactsPage.title")}
+                  {page.title}
                 </h1>
               </Reveal>
               <Reveal immediate from="left" delay={90}>
                 <p className="text-text-secondary max-w-[36rem] text-lg leading-relaxed">
-                  {t("contactsPage.lead")}
+                  {page.lead}
                 </p>
               </Reveal>
 
               <Reveal immediate from="left" delay={160}>
                 <div className="flex flex-col gap-3">
                   <span className="text-text-muted text-[0.8125rem] tracking-wide uppercase">
-                    {t("contactsPage.channelsTitle")}
+                    {page.channelsTitle}
                   </span>
 
                   <a
@@ -150,25 +151,23 @@ export async function ContactsPage({ locale }: { locale: Locale }) {
             <Reveal immediate from="right" delay={140}>
               <div className="border-border bg-surface rounded-card flex flex-col gap-6 border p-6 lg:p-8">
                 {/* Подпись под полем рисует сама форма — второй раз её здесь не повторяем */}
-                <h2 className="text-xl font-bold">{t("contactsPage.formTitle")}</h2>
+                <h2 className="text-xl font-bold">{page.formTitle}</h2>
                 <LeadForm buttonLabel={t("actions.getQuote")} />
 
                 <div className="bg-border h-px" />
 
                 <div className="flex flex-col gap-1">
                   <span className="text-text-muted text-[0.8125rem] tracking-wide uppercase">
-                    {t("contactsPage.scheduleTitle")}
+                    {page.scheduleTitle}
                   </span>
-                  <p className="text-[0.9375rem] leading-relaxed">
-                    {t("contactsPage.scheduleText")}
-                  </p>
+                  <p className="text-[0.9375rem] leading-relaxed">{page.scheduleText}</p>
                 </div>
 
                 <div className="flex flex-col gap-1">
                   <span className="text-text-muted text-[0.8125rem] tracking-wide uppercase">
-                    {t("contactsPage.languagesTitle")}
+                    {page.languagesTitle}
                   </span>
-                  <p className="text-[0.9375rem]">{t("contactsPage.languagesText")}</p>
+                  <p className="text-[0.9375rem]">{page.languagesText}</p>
                 </div>
               </div>
             </Reveal>

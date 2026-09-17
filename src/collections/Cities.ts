@@ -20,7 +20,7 @@ export const Cities: CollectionConfig = {
     useAsTitle: "name",
     defaultColumns: ["name", "slug", "order"],
     description: "Плашки городов в блоке «Где мы работаем» и страницы городов.",
-    group: "Контент",
+    group: "Страницы сайта",
   },
   defaultSort: "order",
   fields: [
@@ -109,5 +109,8 @@ export const Cities: CollectionConfig = {
       ],
     },
   ],
+  // Черновик не виден на сайте: правки копятся, пока заказчик не нажмёт «Опубликовать».
+  // История версий — чтобы вернуться к прошлому тексту, если новый не понравился.
+  versions: { drafts: true, maxPerDoc: 20 },
   hooks: { afterChange: [revalidateSite], afterDelete: [revalidateSite] },
 };

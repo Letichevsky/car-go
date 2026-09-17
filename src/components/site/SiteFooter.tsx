@@ -5,15 +5,16 @@ import { Link } from "@/i18n/navigation";
 import { HomeLink } from "@/components/ui/HomeLink";
 import { LogoMark } from "@/components/ui/LogoMark";
 import { PhoneText } from "@/components/ui/PhoneText";
-import { contactsPath } from "@/data/routes";
+import { aboutPath, contactsPath } from "@/data/routes";
 import type { Locale } from "@/i18n/routing";
-import { getServices, getSettings } from "@/lib/content";
+import { getContactsPage, getServices, getSettings } from "@/lib/content";
 
 export async function SiteFooter() {
   const [t, locale] = await Promise.all([getTranslations(), getLocale()]);
-  const [services, settings] = await Promise.all([
+  const [services, settings, contactsPage] = await Promise.all([
     getServices(locale as Locale),
     getSettings(locale as Locale),
+    getContactsPage(locale as Locale),
   ]);
   const { contacts, company } = settings;
   const year = new Date().getFullYear();
@@ -81,7 +82,13 @@ export async function SiteFooter() {
             href={contactsPath(locale as Locale)}
             className="text-text-secondary hover:text-info transition-colors duration-200"
           >
-            {t("contactsPage.title")}
+            {contactsPage.title}
+          </Link>
+          <Link
+            href={aboutPath(locale as Locale)}
+            className="text-text-secondary hover:text-info transition-colors duration-200"
+          >
+            {t("nav.about")}
           </Link>
         </div>
 

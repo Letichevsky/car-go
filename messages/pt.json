@@ -98,18 +98,6 @@
     "accept": "Aceitar",
     "decline": "Recusar"
   },
-  "contactsPage": {
-    "metaTitle": "Contactos — Car-Go! mudanças em Lisboa",
-    "metaDescription": "Fale connosco por WhatsApp, telefone ou Telegram. Avaliação gratuita da sua mudança em Lisboa e em todo o Portugal.",
-    "title": "Contactos",
-    "lead": "Escreva ou ligue — respondemos no mesmo dia e marcamos a avaliação gratuita.",
-    "formTitle": "Deixe o seu número",
-    "channelsTitle": "Falar connosco",
-    "scheduleTitle": "Horário",
-    "scheduleText": "Combinamos o dia e a hora consigo. Trabalhamos também aos fins de semana e feriados, sem alterar o valor.",
-    "languagesTitle": "Idiomas",
-    "languagesText": "Português · English · Русский · Українська"
-  },
   "notFound": {
     "title": "Esta página não existe",
     "text": "Pode haver um erro no endereço ou a página ter mudado de sítio. Eis por onde continuar.",

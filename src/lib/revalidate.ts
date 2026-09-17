@@ -11,8 +11,13 @@ import { revalidatePath } from "next/cache";
  * (сид, миграция данных). Там никакого запроса Next нет и пересобирать нечего,
  * а `revalidatePath` в такой ситуации бросает исключение — гасим его, иначе
  * скрипт падал бы на ровном месте.
+ *
+ * Сохранение черновика страницы сайта не меняет: его пропускаем и пересобираем
+ * только по «Опубликовать».
  */
-export function revalidateSite(): void {
+export function revalidateSite(args?: { doc?: { _status?: unknown } }): void {
+  if (args?.doc?._status === "draft") return;
+
   try {
     revalidatePath("/[locale]", "page");
   } catch {

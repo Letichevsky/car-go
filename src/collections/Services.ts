@@ -19,7 +19,7 @@ export const Services: CollectionConfig = {
     useAsTitle: "title",
     defaultColumns: ["title", "slug", "order"],
     description: "Карточки на главной, пункты меню и отдельная страница у каждой услуги.",
-    group: "Контент",
+    group: "Страницы сайта",
   },
   defaultSort: "order",
   fields: [
@@ -155,5 +155,8 @@ export const Services: CollectionConfig = {
       ],
     },
   ],
+  // Черновик не виден на сайте: правки копятся, пока заказчик не нажмёт «Опубликовать».
+  // История версий — чтобы вернуться к прошлому тексту, если новый не понравился.
+  versions: { drafts: true, maxPerDoc: 20 },
   hooks: { afterChange: [revalidateSite], afterDelete: [revalidateSite] },
 };

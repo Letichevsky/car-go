@@ -98,18 +98,6 @@
     "accept": "Accept",
     "decline": "Decline"
   },
-  "contactsPage": {
-    "metaTitle": "Contacts — Car-Go! movers in Lisbon",
-    "metaDescription": "Reach us on WhatsApp, by phone or on Telegram. Free survey of your move in Lisbon and across Portugal.",
-    "title": "Contacts",
-    "lead": "Write or call — we answer the same day and book the free survey.",
-    "formTitle": "Leave your number",
-    "channelsTitle": "Talk to us",
-    "scheduleTitle": "When we work",
-    "scheduleText": "We agree the day and time with you. Weekends and public holidays included, at the same price.",
-    "languagesTitle": "Languages",
-    "languagesText": "Português · English · Русский · Українська"
-  },
   "notFound": {
     "title": "This page doesn't exist",
     "text": "The address may have a typo, or the page has moved. Here is where to go next.",

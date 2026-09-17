@@ -14,7 +14,7 @@ export const Stats: GlobalConfig = {
   label: "Полоса цифр",
   admin: {
     description: "Четыре цифры под первым экраном. Цифры видны всем — они должны быть правдой.",
-    group: "Контент",
+    group: "Страницы сайта",
   },
   fields: [
     {
@@ -43,5 +43,7 @@ export const Stats: GlobalConfig = {
       ],
     },
   ],
+  // Черновик не виден на сайте: правки копятся, пока заказчик не нажмёт «Опубликовать»
+  versions: { drafts: true, max: 20 },
   hooks: { afterChange: [revalidateSite] },
 };

@@ -18,9 +18,9 @@ const dirname = path.dirname(fileURLToPath(import.meta.url));
  */
 export const Media: CollectionConfig = {
   slug: "media",
-  labels: { singular: "Кадр", plural: "Медиа" },
+  labels: { singular: "Фотография", plural: "Фотографии" },
   admin: {
-    group: "Контент",
+    group: "Материалы",
     defaultColumns: ["filename", "category", "stage", "inGallery"],
     description: "Фотографии работ: лента на главной, страница работ, кадры на страницах услуг.",
   },

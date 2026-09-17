@@ -1,0 +1,64 @@
+{
+  "title": {
+    "pt": "Contactos",
+    "en": "Contacts",
+    "ru": "Контакты",
+    "uk": "Контакти"
+  },
+  "lead": {
+    "pt": "Escreva ou ligue — respondemos no mesmo dia e marcamos a avaliação gratuita.",
+    "en": "Write or call — we answer the same day and book the free survey.",
+    "ru": "Напишите или позвоните — отвечаем в тот же день и назначаем бесплатную оценку.",
+    "uk": "Напишіть або зателефонуйте — відповідаємо того ж дня й призначаємо безкоштовну оцінку."
+  },
+  "channelsTitle": {
+    "pt": "Falar connosco",
+    "en": "Talk to us",
+    "ru": "Связаться с нами",
+    "uk": "Зв'язатися з нами"
+  },
+  "formTitle": {
+    "pt": "Deixe o seu número",
+    "en": "Leave your number",
+    "ru": "Оставьте номер",
+    "uk": "Залиште номер"
+  },
+  "scheduleTitle": {
+    "pt": "Horário",
+    "en": "When we work",
+    "ru": "Когда работаем",
+    "uk": "Коли працюємо"
+  },
+  "scheduleText": {
+    "pt": "Combinamos o dia e a hora consigo. Trabalhamos também aos fins de semana e feriados, sem alterar o valor.",
+    "en": "We agree the day and time with you. Weekends and public holidays included, at the same price.",
+    "ru": "День и время согласуем с вами. Выходные и праздники — тоже, без изменения цены.",
+    "uk": "День і час узгоджуємо з вами. Вихідні та свята — теж, без зміни ціни."
+  },
+  "languagesTitle": {
+    "pt": "Idiomas",
+    "en": "Languages",
+    "ru": "Языки",
+    "uk": "Мови"
+  },
+  "languagesText": {
+    "pt": "Português · English · Русский · Українська",
+    "en": "Português · English · Русский · Українська",
+    "ru": "Português · English · Русский · Українська",
+    "uk": "Português · English · Русский · Українська"
+  },
+  "meta": {
+    "title": {
+      "pt": "Contactos — Car-Go! mudanças em Lisboa",
+      "en": "Contacts — Car-Go! movers in Lisbon",
+      "ru": "Контакты — Car-Go!, переезды в Лиссабоне",
+      "uk": "Контакти — Car-Go!, переїзди в Лісабоні"
+    },
+    "description": {
+      "pt": "Fale connosco por WhatsApp, telefone ou Telegram. Avaliação gratuita da sua mudança em Lisboa e em todo o Portugal.",
+      "en": "Reach us on WhatsApp, by phone or on Telegram. Free survey of your move in Lisbon and across Portugal.",
+      "ru": "Напишите в WhatsApp, позвоните или напишите в Telegram. Бесплатная оценка переезда в Лиссабоне и по всей Португалии.",
+      "uk": "Напишіть у WhatsApp, зателефонуйте або напишіть у Telegram. Безкоштовна оцінка переїзду в Лісабоні та по всій Португалії."
+    }
+  }
+}

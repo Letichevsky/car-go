@@ -67,12 +67,12 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
-    media: Media;
     services: Service;
+    cities: City;
+    media: Media;
     reviews: Review;
     faq: Faq;
-    cities: City;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -80,12 +80,12 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
-    media: MediaSelect<false> | MediaSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
+    cities: CitiesSelect<false> | CitiesSelect<true>;
+    media: MediaSelect<false> | MediaSelect<true>;
     reviews: ReviewsSelect<false> | ReviewsSelect<true>;
     faq: FaqSelect<false> | FaqSelect<true>;
-    cities: CitiesSelect<false> | CitiesSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -98,12 +98,16 @@ export interface Config {
     ('false' | 'none' | 'null') | false | null | ('pt' | 'en' | 'ru' | 'uk') | ('pt' | 'en' | 'ru' | 'uk')[];
   globals: {
     home: Home;
+    'about-page': AboutPage;
+    'contacts-page': ContactsPage;
     stats: Stat;
     'service-steps': ServiceStep;
     settings: Setting;
   };
   globalsSelect: {
     home: HomeSelect<false> | HomeSelect<true>;
+    'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
+    'contacts-page': ContactsPageSelect<false> | ContactsPageSelect<true>;
     stats: StatsSelect<false> | StatsSelect<true>;
     'service-steps': ServiceStepsSelect<false> | ServiceStepsSelect<true>;
     settings: SettingsSelect<false> | SettingsSelect<true>;
@@ -137,31 +141,101 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Карточки на главной, пункты меню и отдельная страница у каждой услуги.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
+ * via the `definition` "services".
  */
-export interface User {
+export interface Service {
   id: number;
-  name: string;
-  role: 'editor' | 'admin';
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
+  title: string;
+  /**
+   * Часть адреса после языка: /pt/mudancas. Латиницей, через дефис. У каждого языка свой — переключите язык вверху и задайте его.
+   */
+  slug: string;
+  /**
+   * Чем меньше число, тем выше услуга в списках
+   */
+  order?: number | null;
+  icon: 'home' | 'key' | 'office' | 'box' | 'tools' | 'truck' | 'cart' | 'movers';
+  cardText: string;
+  /**
+   * Если пусто — берётся название из карточки. Здесь можно написать длиннее и с ключевыми словами: этот заголовок видит поиск
+   */
+  pageTitle?: string | null;
+  lead: string;
+  includes?:
     | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
+        line: string;
+        id?: string | null;
       }[]
     | null;
-  password?: string | null;
-  collection: 'users';
+  faq?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Пока кадры берутся из общей галереи по категориям; когда медиатека наполнится, здесь будут сами фотографии
+   */
+  photos: 'team' | 'process' | 'packing' | 'assembly' | 'result';
+  metaTitle: string;
+  metaDescription: string;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Плашки городов в блоке «Где мы работаем» и страницы городов.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cities".
+ */
+export interface City {
+  id: number;
+  name: string;
+  /**
+   * Чем меньше число, тем левее плашка
+   */
+  order?: number | null;
+  /**
+   * Своя часть адреса на каждом языке: mudancas-lisboa, moving-lisbon
+   */
+  slug?: string | null;
+  /**
+   * Например «Переезды в Лиссабоне»
+   */
+  pageTitle?: string | null;
+  lead?: string | null;
+  paragraphs?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Не переводятся — пишутся по-португальски на всех языках
+   */
+  districts?:
+    | {
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
+  features?:
+    | {
+        title: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * Фотографии работ: лента на главной, страница работ, кадры на страницах услуг.
@@ -249,53 +323,7 @@ export interface Media {
   };
 }
 /**
- * Карточки на главной, пункты меню и отдельная страница у каждой услуги.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "services".
- */
-export interface Service {
-  id: number;
-  title: string;
-  /**
-   * Часть адреса после языка: /pt/mudancas. Латиницей, через дефис. У каждого языка свой — переключите язык вверху и задайте его.
-   */
-  slug: string;
-  /**
-   * Чем меньше число, тем выше услуга в списках
-   */
-  order?: number | null;
-  icon: 'home' | 'key' | 'office' | 'box' | 'tools' | 'truck' | 'cart' | 'movers';
-  cardText: string;
-  /**
-   * Если пусто — берётся название из карточки. Здесь можно написать длиннее и с ключевыми словами: этот заголовок видит поиск
-   */
-  pageTitle?: string | null;
-  lead: string;
-  includes?:
-    | {
-        line: string;
-        id?: string | null;
-      }[]
-    | null;
-  faq?:
-    | {
-        question: string;
-        answer: string;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Пока кадры берутся из общей галереи по категориям; когда медиатека наполнится, здесь будут сами фотографии
-   */
-  photos: 'team' | 'process' | 'packing' | 'assembly' | 'result';
-  metaTitle: string;
-  metaDescription: string;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * Только настоящие отзывы. Пока ни один не отмечен «показывать на сайте», блок отзывов на главной не появляется.
+ * Только настоящие отзывы. Пока ни один не опубликован, блок отзывов на главной не появляется.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "reviews".
@@ -305,7 +333,6 @@ export interface Review {
   author: string;
   city: string;
   text: string;
-  published?: boolean | null;
   /**
    * Чем меньше число, тем выше отзыв в списке
    */
@@ -316,6 +343,7 @@ export interface Review {
   source?: string | null;
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * Блок «Частые вопросы» на главной. Порядок задаётся числом.
@@ -333,55 +361,34 @@ export interface Faq {
   order?: number | null;
   updatedAt: string;
   createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
- * Плашки городов в блоке «Где мы работаем» и страницы городов.
- *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "cities".
+ * via the `definition` "users".
  */
-export interface City {
+export interface User {
   id: number;
   name: string;
-  /**
-   * Чем меньше число, тем левее плашка
-   */
-  order?: number | null;
-  /**
-   * Своя часть адреса на каждом языке: mudancas-lisboa, moving-lisbon
-   */
-  slug?: string | null;
-  /**
-   * Например «Переезды в Лиссабоне»
-   */
-  pageTitle?: string | null;
-  lead?: string | null;
-  paragraphs?:
-    | {
-        text: string;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Не переводятся — пишутся по-португальски на всех языках
-   */
-  districts?:
-    | {
-        name: string;
-        id?: string | null;
-      }[]
-    | null;
-  features?:
-    | {
-        title: string;
-        text: string;
-        id?: string | null;
-      }[]
-    | null;
-  metaTitle?: string | null;
-  metaDescription?: string | null;
+  role: 'editor' | 'admin';
   updatedAt: string;
   createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -408,16 +415,16 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: number | User;
+        relationTo: 'services';
+        value: number | Service;
+      } | null)
+    | ({
+        relationTo: 'cities';
+        value: number | City;
       } | null)
     | ({
         relationTo: 'media';
         value: number | Media;
-      } | null)
-    | ({
-        relationTo: 'services';
-        value: number | Service;
       } | null)
     | ({
         relationTo: 'reviews';
@@ -428,8 +435,8 @@ export interface PayloadLockedDocument {
         value: number | Faq;
       } | null)
     | ({
-        relationTo: 'cities';
-        value: number | City;
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -475,27 +482,70 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
+ * via the `definition` "services_select".
  */
-export interface UsersSelect<T extends boolean = true> {
-  name?: T;
-  role?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
+export interface ServicesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  order?: T;
+  icon?: T;
+  cardText?: T;
+  pageTitle?: T;
+  lead?: T;
+  includes?:
     | T
     | {
+        line?: T;
         id?: T;
-        createdAt?: T;
-        expiresAt?: T;
       };
+  faq?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  photos?: T;
+  metaTitle?: T;
+  metaDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cities_select".
+ */
+export interface CitiesSelect<T extends boolean = true> {
+  name?: T;
+  order?: T;
+  slug?: T;
+  pageTitle?: T;
+  lead?: T;
+  paragraphs?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  districts?:
+    | T
+    | {
+        name?: T;
+        id?: T;
+      };
+  features?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  metaTitle?: T;
+  metaDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -586,48 +636,17 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "services_select".
- */
-export interface ServicesSelect<T extends boolean = true> {
-  title?: T;
-  slug?: T;
-  order?: T;
-  icon?: T;
-  cardText?: T;
-  pageTitle?: T;
-  lead?: T;
-  includes?:
-    | T
-    | {
-        line?: T;
-        id?: T;
-      };
-  faq?:
-    | T
-    | {
-        question?: T;
-        answer?: T;
-        id?: T;
-      };
-  photos?: T;
-  metaTitle?: T;
-  metaDescription?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "reviews_select".
  */
 export interface ReviewsSelect<T extends boolean = true> {
   author?: T;
   city?: T;
   text?: T;
-  published?: T;
   order?: T;
   source?: T;
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -639,40 +658,31 @@ export interface FaqSelect<T extends boolean = true> {
   order?: T;
   updatedAt?: T;
   createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "cities_select".
+ * via the `definition` "users_select".
  */
-export interface CitiesSelect<T extends boolean = true> {
+export interface UsersSelect<T extends boolean = true> {
   name?: T;
-  order?: T;
-  slug?: T;
-  pageTitle?: T;
-  lead?: T;
-  paragraphs?:
-    | T
-    | {
-        text?: T;
-        id?: T;
-      };
-  districts?:
-    | T
-    | {
-        name?: T;
-        id?: T;
-      };
-  features?:
-    | T
-    | {
-        title?: T;
-        text?: T;
-        id?: T;
-      };
-  metaTitle?: T;
-  metaDescription?: T;
+  role?: T;
   updatedAt?: T;
   createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -840,6 +850,64 @@ export interface Home {
     otherCityText: string;
     title: string;
   };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Текст страницы «О компании»: история, факты о команде, подпись к фотографиям.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-page".
+ */
+export interface AboutPage {
+  id: number;
+  title: string;
+  lead: string;
+  paragraphs?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  facts?:
+    | {
+        title: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  teamTitle: string;
+  teamText: string;
+  meta: {
+    title: string;
+    description: string;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Заголовки и тексты страницы контактов. Сами контакты — в настройках сайта.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contacts-page".
+ */
+export interface ContactsPage {
+  id: number;
+  title: string;
+  lead: string;
+  channelsTitle: string;
+  formTitle: string;
+  scheduleTitle: string;
+  scheduleText: string;
+  languagesTitle: string;
+  languagesText: string;
+  meta: {
+    title: string;
+    description: string;
+  };
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -867,6 +935,7 @@ export interface Stat {
         id?: string | null;
       }[]
     | null;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -885,6 +954,7 @@ export interface ServiceStep {
         id?: string | null;
       }[]
     | null;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -928,6 +998,7 @@ export interface Setting {
    * Одно предложение о том, чем занимается компания
    */
   tagline: string;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1075,6 +1146,64 @@ export interface HomeSelect<T extends boolean = true> {
         otherCityText?: T;
         title?: T;
       };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-page_select".
+ */
+export interface AboutPageSelect<T extends boolean = true> {
+  title?: T;
+  lead?: T;
+  paragraphs?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  facts?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  teamTitle?: T;
+  teamText?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contacts-page_select".
+ */
+export interface ContactsPageSelect<T extends boolean = true> {
+  title?: T;
+  lead?: T;
+  channelsTitle?: T;
+  formTitle?: T;
+  scheduleTitle?: T;
+  scheduleText?: T;
+  languagesTitle?: T;
+  languagesText?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1094,6 +1223,7 @@ export interface StatsSelect<T extends boolean = true> {
         accent?: T;
         id?: T;
       };
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1110,6 +1240,7 @@ export interface ServiceStepsSelect<T extends boolean = true> {
         text?: T;
         id?: T;
       };
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1127,6 +1258,7 @@ export interface SettingsSelect<T extends boolean = true> {
   taxId?: T;
   address?: T;
   tagline?: T;
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
