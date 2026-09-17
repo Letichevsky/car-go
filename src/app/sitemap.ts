@@ -1,26 +1,29 @@
 import type { MetadataRoute } from "next";
 import { routing, type Locale } from "@/i18n/routing";
 import { contactsSlugs, worksSlug } from "@/data/routes";
-import { services } from "@/data/services";
+import { getServiceRoutes } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
 
 /**
  * Карта сайта: каждая страница на каждом из четырёх языков, с перекрёстными hreflang.
- * Адреса локализованы, поэтому путь считается функцией от локали, а не константой.
+ * Адреса локализованы, поэтому путь считается функцией от локали, а не константой;
+ * адреса услуг приходят из админки.
  */
 type Entry = { path: (locale: Locale) => string; priority: number };
 
-const pages: Entry[] = [
-  { path: () => "", priority: 1 },
-  { path: (locale) => `/${contactsSlugs[locale]}`, priority: 0.7 },
-  { path: () => `/${worksSlug}`, priority: 0.6 },
-  ...services.map((service) => ({
-    path: (locale: Locale) => `/${service.slugs[locale]}`,
-    priority: 0.8,
-  })),
-];
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const services = await getServiceRoutes();
 
-export default function sitemap(): MetadataRoute.Sitemap {
+  const pages: Entry[] = [
+    { path: () => "", priority: 1 },
+    { path: (locale) => `/${contactsSlugs[locale]}`, priority: 0.7 },
+    { path: () => `/${worksSlug}`, priority: 0.6 },
+    ...services.map((service) => ({
+      path: (locale: Locale) => `/${service.slugs[locale]}`,
+      priority: 0.8,
+    })),
+  ];
+
   return routing.locales.flatMap((locale) =>
     pages.map((page) => ({
       url: `${siteUrl}/${locale}${page.path(locale)}`,

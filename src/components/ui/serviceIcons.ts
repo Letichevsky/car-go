@@ -8,19 +8,26 @@ import {
   ToolsIcon,
   TruckIcon,
 } from "@/components/ui/icons";
-import type { ServiceKey } from "@/data/services";
 
 /**
- * Иконка каждой услуги — одна на все места: карточки на главной, выпадающий
- * список в шапке, меню на телефоне. Иначе они разъедутся при первой же правке.
+ * Значок услуги — один на все места: карточки на главной, выпадающий список
+ * в шапке, меню на телефоне. Иначе они разъедутся при первой же правке.
+ *
+ * Имя значка выбирается в админке, поэтому список ключей должен совпадать
+ * с вариантами поля «Значок» в `src/collections/Services.ts`. Незнакомое имя
+ * не должно ронять страницу — отдаём дом.
  */
-export const serviceIcons: Record<ServiceKey, typeof HomeIcon> = {
+const icons: Record<string, typeof HomeIcon> = {
   home: HomeIcon,
-  turnkey: KeyIcon,
+  key: KeyIcon,
   office: OfficeIcon,
-  packing: BoxIcon,
-  assembly: ToolsIcon,
-  equipment: TruckIcon,
-  delivery: CartIcon,
-  loading: MoversIcon,
+  box: BoxIcon,
+  tools: ToolsIcon,
+  truck: TruckIcon,
+  cart: CartIcon,
+  movers: MoversIcon,
 };
+
+export function serviceIcon(name: string): typeof HomeIcon {
+  return icons[name] ?? HomeIcon;
+}

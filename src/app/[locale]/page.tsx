@@ -1,4 +1,4 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { Areas } from "@/components/site/Areas";
 import { CtaBanner } from "@/components/site/CtaBanner";
 import { Faq } from "@/components/site/Faq";
@@ -14,8 +14,7 @@ import { Services } from "@/components/site/Services";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Stats } from "@/components/site/Stats";
-import { areas } from "@/data/areas";
-import { contacts } from "@/lib/contacts";
+import { getCities, getFaq, getHome, getSettings } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
 import type { Locale } from "@/i18n/routing";
 
@@ -23,34 +22,56 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   setRequestLocale(locale as Locale);
 
-  const t = await getTranslations({ locale });
-  const faq = t.raw("faq.items") as { q: string; a: string }[];
+  const [faq, cities, home, settings] = await Promise.all([
+    getFaq(locale as Locale),
+    getCities(),
+    getHome(locale as Locale),
+    getSettings(locale as Locale),
+  ]);
+  const { contacts, company } = settings;
 
   // Разметка для поиска: локальный бизнес с зоной обслуживания и частые вопросы.
-  // Адрес и часы работы добавим, когда получим их от заказчика.
+  // Города и вопросы ведутся в админке; пока вопросов нет, блок FAQPage не выводим —
+  // пустая разметка поиску только мешает. Адрес и часы добавим, когда получим их.
   const jsonLd = [
     {
       "@context": "https://schema.org",
       "@type": "MovingCompany",
-      name: "Car-Go!",
-      description: t("meta.description"),
+      name: company.name,
+      description: home.meta.description,
       telephone: contacts.phone,
+      // реквизиты уходят в разметку, только когда они есть в админке
+      ...(company.legalName ? { legalName: company.legalName } : {}),
+      ...(company.taxId ? { taxID: company.taxId } : {}),
+      ...(company.address
+        ? {
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: company.address,
+              addressCountry: "PT",
+            },
+          }
+        : {}),
       url: `${siteUrl}/${locale}`,
       areaServed: [
-        ...areas.map((area) => ({ "@type": "City", name: area })),
+        ...cities.map((city) => ({ "@type": "City", name: city })),
         { "@type": "Country", name: "Portugal" },
       ],
       availableLanguage: ["pt", "en", "ru", "uk"],
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: faq.map((entry) => ({
-        "@type": "Question",
-        name: entry.q,
-        acceptedAnswer: { "@type": "Answer", text: entry.a },
-      })),
-    },
+    ...(faq.length > 0
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faq.map((entry) => ({
+              "@type": "Question",
+              name: entry.question,
+              acceptedAnswer: { "@type": "Answer", text: entry.answer },
+            })),
+          },
+        ]
+      : []),
   ];
 
   return (

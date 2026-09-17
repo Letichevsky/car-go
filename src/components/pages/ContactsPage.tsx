@@ -8,8 +8,7 @@ import { PhoneText } from "@/components/ui/PhoneText";
 import { ChatIcon, ChevronRightIcon, PhoneIcon, PinIcon } from "@/components/ui/icons";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { areas } from "@/data/areas";
-import { contacts } from "@/lib/contacts";
+import { getCities, getHome, getSettings } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
 
 /**
@@ -18,16 +17,34 @@ import { siteUrl } from "@/lib/site";
  */
 export async function ContactsPage({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale });
+  const [cities, home, settings] = await Promise.all([
+    getCities(),
+    getHome(locale),
+    getSettings(locale),
+  ]);
+  const { contacts, company } = settings;
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "MovingCompany",
-    name: "Car-Go!",
+    name: company.name,
     description: t("contactsPage.metaDescription"),
     telephone: contacts.phone,
+    // реквизиты уходят в разметку, только когда они есть в админке
+    ...(company.legalName ? { legalName: company.legalName } : {}),
+    ...(company.taxId ? { taxID: company.taxId } : {}),
+    ...(company.address
+      ? {
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: company.address,
+            addressCountry: "PT",
+          },
+        }
+      : {}),
     url: `${siteUrl}/${locale}`,
     areaServed: [
-      ...areas.map((area) => ({ "@type": "City", name: area })),
+      ...cities.map((city) => ({ "@type": "City", name: city })),
       { "@type": "Country", name: "Portugal" },
     ],
     availableLanguage: ["pt", "en", "ru", "uk"],
@@ -41,13 +58,18 @@ export async function ContactsPage({ locale }: { locale: Locale }) {
       label: t("actions.whatsappShort"),
       value: contacts.phone,
     },
-    {
-      href: contacts.telegramHref,
-      external: true,
-      Icon: ChatIcon,
-      label: "Telegram",
-      value: contacts.telegram,
-    },
+    // Telegram может быть не заполнен в админке — тогда канала в списке нет
+    ...(contacts.telegram
+      ? [
+          {
+            href: contacts.telegramHref,
+            external: true,
+            Icon: ChatIcon,
+            label: "Telegram",
+            value: contacts.telegram,
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -155,24 +177,24 @@ export async function ContactsPage({ locale }: { locale: Locale }) {
         <section className="mx-auto w-full max-w-7xl px-5 pb-16 lg:px-14 lg:pb-20">
           <Reveal from="up">
             <h2 className="mb-4 text-[1.5rem] font-bold tracking-[-0.03em] lg:text-3xl">
-              {t("areas.title")}
+              {home.areas.title}
             </h2>
             <ul className="flex flex-wrap gap-2">
-              {areas.map((area) => (
+              {cities.map((city) => (
                 <li
-                  key={area}
+                  key={city}
                   className="rounded-control border-border-strong inline-flex items-center gap-2 border px-3.5 py-2 text-[0.9375rem] font-semibold"
                 >
                   <PinIcon className="text-info size-4 shrink-0" />
-                  {area}
+                  {city}
                 </li>
               ))}
               <li className="rounded-control bg-action text-on-action inline-flex items-center px-3.5 py-2 text-[0.9375rem] font-bold">
-                {t("areas.all")}
+                {home.areas.all}
               </li>
             </ul>
             <p className="text-text-muted mt-3 text-[0.875rem] leading-relaxed">
-              {t("areas.note")}
+              {home.areas.note}
             </p>
           </Reveal>
         </section>

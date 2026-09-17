@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { ConsentDefaults, GoogleTagManager } from "@/components/analytics/Analytics";
 import { AnalyticsClient } from "@/components/analytics/AnalyticsClient";
 import { ConsentBanner } from "@/components/analytics/ConsentBanner";
 import { AnchorScroll } from "@/components/site/AnchorScroll";
+import { ContactsProvider } from "@/components/site/ContactsProvider";
 import { BackToTop } from "@/components/site/BackToTop";
 import { gtmId } from "@/lib/analytics";
+import { getHome, getServiceRoutes, getSettings } from "@/lib/content";
 import { routing, type Locale } from "@/i18n/routing";
 import { siteUrl } from "@/lib/site";
 import "../globals.css";
@@ -30,19 +32,19 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "meta" });
+  const home = await getHome(locale as Locale);
 
   // hreflang: у каждой локали свой адрес, поисковик видит их как одну страницу на четырёх языках
   const languages = Object.fromEntries(routing.locales.map((item) => [item, `/${item}`]));
 
   return {
     metadataBase: new URL(siteUrl),
-    title: t("title"),
-    description: t("description"),
+    title: home.meta.title,
+    description: home.meta.description,
     alternates: { canonical: `/${locale}`, languages },
     openGraph: {
-      title: t("title"),
-      description: t("description"),
+      title: home.meta.title,
+      description: home.meta.description,
       locale,
       type: "website",
     },
@@ -64,6 +66,13 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale as Locale);
 
+  // трекеру нужен список адресов услуг, чтобы отличать страницу услуги от чужого адреса
+  const [serviceRoutes, settings] = await Promise.all([
+    getServiceRoutes(),
+    getSettings(locale as Locale),
+  ]);
+  const serviceSlugs = serviceRoutes.map((route) => route.slugs[locale as Locale]);
+
   return (
     // data-scroll-behavior: у нас scroll-behavior: smooth, и без этого атрибута
     // Next не гасит плавность на время перехода — прокрутка к началу новой
@@ -81,11 +90,12 @@ export default async function LocaleLayout({
       <body className={`${jakarta.variable} font-sans`}>
         <GoogleTagManager />
         <NextIntlClientProvider>
-          {children}
+          {/* контакты ведутся в админке, а нужны в том числе клиентским блокам */}
+          <ContactsProvider value={settings.contacts}>{children}</ContactsProvider>
           <BackToTop />
           {gtmId ? <ConsentBanner /> : null}
         </NextIntlClientProvider>
-        <AnalyticsClient />
+        <AnalyticsClient serviceSlugs={serviceSlugs} />
         <AnchorScroll />
       </body>
     </html>

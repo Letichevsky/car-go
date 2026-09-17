@@ -1,4 +1,4 @@
-import { useLocale, useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
 import { EngineeredBy } from "@/components/site/EngineeredBy";
 import { LocaleSwitcher } from "@/components/site/LocaleSwitcher";
 import { Link } from "@/i18n/navigation";
@@ -6,14 +6,24 @@ import { HomeLink } from "@/components/ui/HomeLink";
 import { LogoMark } from "@/components/ui/LogoMark";
 import { PhoneText } from "@/components/ui/PhoneText";
 import { contactsPath } from "@/data/routes";
-import { services, servicePath } from "@/data/services";
 import type { Locale } from "@/i18n/routing";
-import { contacts } from "@/lib/contacts";
+import { getServices, getSettings } from "@/lib/content";
 
-export function SiteFooter() {
-  const t = useTranslations();
-  const locale = useLocale() as Locale;
+export async function SiteFooter() {
+  const [t, locale] = await Promise.all([getTranslations(), getLocale()]);
+  const [services, settings] = await Promise.all([
+    getServices(locale as Locale),
+    getSettings(locale as Locale),
+  ]);
+  const { contacts, company } = settings;
   const year = new Date().getFullYear();
+
+  // реквизитов может ещё не быть — пустые поля в подвал не выходят
+  const details = [
+    company.legalName,
+    company.taxId && `NIF ${company.taxId}`,
+    company.address,
+  ].filter(Boolean);
 
   return (
     <footer data-analytics-zone="footer" className="border-border border-t">
@@ -22,7 +32,7 @@ export function SiteFooter() {
           <HomeLink className="flex w-fit items-center">
             <LogoMark className="h-16" />
           </HomeLink>
-          <p className="text-text-muted max-w-[26rem] text-[0.9375rem]">{t("footer.tagline")}</p>
+          <p className="text-text-muted max-w-[26rem] text-[0.9375rem]">{settings.tagline}</p>
         </div>
 
         {/* Ссылки на все услуги: и человеку удобнее, и поисковик видит структуру сайта */}
@@ -32,11 +42,11 @@ export function SiteFooter() {
           </span>
           {services.map((service) => (
             <Link
-              key={service.key}
-              href={servicePath(locale, service.key)}
+              key={service.id}
+              href={`/${service.slug}`}
               className="text-text-secondary hover:text-info transition-colors duration-200"
             >
-              {t(`services.${service.key}Title`)}
+              {service.title}
             </Link>
           ))}
         </nav>
@@ -56,16 +66,19 @@ export function SiteFooter() {
           >
             {t("actions.whatsappShort")}
           </a>
-          <a
-            href={contacts.telegramHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-text-secondary hover:text-info transition-colors duration-200"
-          >
-            {contacts.telegram}
-          </a>
+          {/* Telegram может быть не заполнен в админке — тогда строки нет */}
+          {contacts.telegram && (
+            <a
+              href={contacts.telegramHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-text-secondary hover:text-info transition-colors duration-200"
+            >
+              {contacts.telegram}
+            </a>
+          )}
           <Link
-            href={contactsPath(locale)}
+            href={contactsPath(locale as Locale)}
             className="text-text-secondary hover:text-info transition-colors duration-200"
           >
             {t("contactsPage.title")}
@@ -78,10 +91,16 @@ export function SiteFooter() {
           </span>
           <LocaleSwitcher />
           <p className="text-text-muted text-[0.8125rem]">
-            © {year} Car-Go! {t("footer.rights")}
+            © {year} {company.name} {t("footer.rights")}
           </p>
         </div>
       </div>
+
+      {details.length > 0 && (
+        <p className="text-text-muted mx-auto w-full max-w-7xl px-5 pb-8 text-[0.8125rem] lg:px-14">
+          {details.join(" · ")}
+        </p>
+      )}
 
       <EngineeredBy />
     </footer>

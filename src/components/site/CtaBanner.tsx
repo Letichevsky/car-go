@@ -1,17 +1,22 @@
-import { useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
 import { LeadForm } from "@/components/site/LeadForm";
 import { ChatIcon, PhoneIcon } from "@/components/ui/icons";
 import { PhoneText } from "@/components/ui/PhoneText";
 import { Reveal } from "@/components/ui/Reveal";
-import { contacts } from "@/lib/contacts";
+import type { Locale } from "@/i18n/routing";
+import { getHome, getSettings } from "@/lib/content";
 
 /**
  * Красная плашка — единственное место, где действие занимает весь блок.
  * Та же плашка стоит внизу страниц услуг, поэтому её тексты общие для всех страниц.
  */
-export function CtaBanner() {
-  const t = useTranslations();
-  const paragraphs = t.raw("cta.paragraphs") as string[];
+export async function CtaBanner() {
+  const [t, locale] = await Promise.all([getTranslations(), getLocale()]);
+  const [{ cta }, { contacts }] = await Promise.all([
+    getHome(locale as Locale),
+    getSettings(locale as Locale),
+  ]);
+  const paragraphs = cta.paragraphs;
 
   return (
     <section
@@ -23,7 +28,7 @@ export function CtaBanner() {
         <div className="bg-action text-on-action rounded-card flex flex-col gap-8 p-8 lg:flex-row lg:items-center lg:justify-between lg:p-12">
           <div className="flex flex-col gap-2 lg:max-w-[24rem]">
             <h2 className="text-[1.75rem] leading-tight font-bold tracking-[-0.03em] lg:text-3xl">
-              {t("cta.title")}
+              {cta.title}
             </h2>
             {paragraphs.map((paragraph) => (
               <p key={paragraph} className="text-on-action/85 text-base">
@@ -33,7 +38,7 @@ export function CtaBanner() {
           </div>
 
           <div className="flex w-full flex-col gap-3 lg:w-[32rem]">
-            <LeadForm tone="onAction" buttonLabel={t("actions.calculate")} hint={t("cta.hint")} />
+            <LeadForm tone="onAction" buttonLabel={t("actions.calculate")} hint={cta.hint} />
             <div className="flex flex-col gap-2.5 sm:flex-row">
               <a
                 href={contacts.whatsappHref}

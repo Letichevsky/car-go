@@ -1,17 +1,22 @@
-import { useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
 import { BusBackdrop } from "@/components/site/BusBackdrop";
 import { LeadForm } from "@/components/site/LeadForm";
 import { ChatIcon, CheckIcon, PhoneIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
-import { contacts } from "@/lib/contacts";
+import type { Locale } from "@/i18n/routing";
+import { getHome, getSettings, type HomeContent } from "@/lib/content";
 
 /**
  * Первый экран без фонового фото: грузится текст, а не картинка.
  * Это лучший LCP из проверенных вариантов и заодно снимает зависимость
  * от разрешения снимков, которых у нас пока только 1280 px.
  */
-export function Hero() {
-  const t = useTranslations();
+export async function Hero() {
+  const [t, locale] = await Promise.all([getTranslations(), getLocale()]);
+  const [home, { contacts }] = await Promise.all([
+    getHome(locale as Locale),
+    getSettings(locale as Locale),
+  ]);
 
   return (
     <section id="top" data-analytics-zone="hero" className="relative isolate overflow-hidden">
@@ -28,19 +33,19 @@ export function Hero() {
           <Reveal immediate from="left">
             <p className="text-action flex items-center gap-3 text-xs font-bold tracking-[0.12em] uppercase">
               <span aria-hidden className="bg-action block h-0.5 w-6" />
-              {t("hero.eyebrow")}
+              {home.hero.eyebrow}
             </p>
           </Reveal>
 
           <Reveal immediate from="left" delay={90}>
             <h1 className="text-[2.25rem] leading-[1.1] font-bold tracking-[-0.035em] text-balance lg:text-[3.5rem]">
-              {t("hero.title")}
+              {home.hero.title}
             </h1>
           </Reveal>
 
           <Reveal immediate from="left" delay={180}>
             <p className="text-text-secondary max-w-[34rem] text-lg leading-relaxed">
-              {t("hero.subtitle")}
+              {home.hero.subtitle}
             </p>
           </Reveal>
 
@@ -76,7 +81,7 @@ export function Hero() {
         </div>
 
         <Reveal immediate from="right" delay={220}>
-          <PriceCard />
+          <PriceCard price={home.price} />
         </Reveal>
       </div>
     </section>
@@ -84,30 +89,19 @@ export function Hero() {
 }
 
 /** Карточка «за что вы платите» — видна без прокрутки, это главное УТП. */
-function PriceCard() {
-  const t = useTranslations();
-
-  const includes = t.raw("price.includes") as string[];
-
-  // Ставки на сайте нет — её согласуют до начала работ, поэтому здесь только условия
-  const rows = [
-    { label: t("price.rowNoLift"), value: t("price.zero"), highlight: true },
-    { label: t("price.rowWeekend"), value: t("price.zero"), highlight: true },
-    { label: t("price.rowEstimate"), value: t("price.estimateFree"), highlight: false },
-  ];
-
+function PriceCard({ price }: { price: HomeContent["price"] }) {
   return (
     <aside
       id="prices"
       className="rounded-card border-border bg-surface shadow-card flex flex-col gap-5 border p-6"
     >
       <div className="flex flex-col gap-2">
-        <h2 className="text-lg font-bold">{t("price.title")}</h2>
-        <p className="text-text-secondary text-[0.9375rem] leading-relaxed">{t("price.text")}</p>
+        <h2 className="text-lg font-bold">{price.title}</h2>
+        <p className="text-text-secondary text-[0.9375rem] leading-relaxed">{price.text}</p>
       </div>
 
       <ul className="flex flex-col gap-3">
-        {includes.map((item) => (
+        {price.includes.map((item) => (
           <li key={item} className="flex items-start gap-3 text-[0.9375rem]">
             <CheckIcon className="text-info mt-0.5 size-[1.125rem] shrink-0" />
             <span>{item}</span>
@@ -115,22 +109,26 @@ function PriceCard() {
         ))}
       </ul>
 
-      <div className="bg-border h-px" />
+      {price.rows.length > 0 && (
+        <>
+          <div className="bg-border h-px" />
 
-      <dl className="flex flex-col gap-3">
-        {rows.map((row) => (
-          <div key={row.label} className="flex items-baseline justify-between gap-4">
-            <dt className="text-text-secondary text-[0.9375rem]">{row.label}</dt>
-            <dd
-              className={`text-base font-bold tabular-nums ${row.highlight ? "text-action" : ""}`}
-            >
-              {row.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
+          <dl className="flex flex-col gap-3">
+            {price.rows.map((row) => (
+              <div key={row.label} className="flex items-baseline justify-between gap-4">
+                <dt className="text-text-secondary text-[0.9375rem]">{row.label}</dt>
+                <dd
+                  className={`text-base font-bold tabular-nums ${row.accent ? "text-action" : ""}`}
+                >
+                  {row.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      )}
 
-      <p className="text-text-muted text-[0.8125rem] leading-relaxed">{t("price.note")}</p>
+      <p className="text-text-muted text-[0.8125rem] leading-relaxed">{price.note}</p>
     </aside>
   );
 }

@@ -1,0 +1,884 @@
+[
+  {
+    "file": "public/photos/img-2234-960.webp",
+    "slug": "img-2234",
+    "category": "process",
+    "stage": "dismantling",
+    "order": 1
+  },
+  {
+    "file": "public/photos/img-2239-960.webp",
+    "slug": "img-2239",
+    "category": "process",
+    "stage": "loading",
+    "order": 2
+  },
+  {
+    "file": "public/photos/img-2241-960.webp",
+    "slug": "img-2241",
+    "category": "result",
+    "stage": "assembly",
+    "order": 3
+  },
+  {
+    "file": "public/photos/img-2243-480.webp",
+    "slug": "img-2243",
+    "category": "result",
+    "stage": "packing",
+    "order": 4
+  },
+  {
+    "file": "public/photos/img-2263-960.webp",
+    "slug": "img-2263",
+    "category": "packing",
+    "stage": "packing",
+    "order": 5
+  },
+  {
+    "file": "public/photos/img-2264-960.webp",
+    "slug": "img-2264",
+    "category": "packing",
+    "stage": "loading",
+    "order": 6
+  },
+  {
+    "file": "public/photos/img-2265-960.webp",
+    "slug": "img-2265",
+    "category": "packing",
+    "stage": "loading",
+    "order": 7
+  },
+  {
+    "file": "public/photos/img-2267-960.webp",
+    "slug": "img-2267",
+    "category": "packing",
+    "stage": null,
+    "order": 8
+  },
+  {
+    "file": "public/photos/img-2268-960.webp",
+    "slug": "img-2268",
+    "category": "packing",
+    "stage": "securing",
+    "order": 9
+  },
+  {
+    "file": "public/photos/img-2269-960.webp",
+    "slug": "img-2269",
+    "category": "packing",
+    "stage": "loading",
+    "order": 10
+  },
+  {
+    "file": "public/photos/img-2279-480.webp",
+    "slug": "img-2279",
+    "category": "team",
+    "stage": null,
+    "order": 11
+  },
+  {
+    "file": "public/photos/img-2280-960.webp",
+    "slug": "img-2280",
+    "category": "process",
+    "stage": "loading",
+    "order": 12
+  },
+  {
+    "file": "public/photos/img-2281-960.webp",
+    "slug": "img-2281",
+    "category": "process",
+    "stage": "packing",
+    "order": 13
+  },
+  {
+    "file": "public/photos/img-2284-960.webp",
+    "slug": "img-2284",
+    "category": "process",
+    "stage": "assembly",
+    "order": 14
+  },
+  {
+    "file": "public/photos/img-2286-960.webp",
+    "slug": "img-2286",
+    "category": "packing",
+    "stage": "packing",
+    "order": 15
+  },
+  {
+    "file": "public/photos/img-2287-960.webp",
+    "slug": "img-2287",
+    "category": "packing",
+    "stage": "packing",
+    "order": 16
+  },
+  {
+    "file": "public/photos/img-2289-480.webp",
+    "slug": "img-2289",
+    "category": "packing",
+    "stage": "loading",
+    "order": 17
+  },
+  {
+    "file": "public/photos/img-2292-480.webp",
+    "slug": "img-2292",
+    "category": "packing",
+    "stage": "loading",
+    "order": 18
+  },
+  {
+    "file": "public/photos/img-2293-480.webp",
+    "slug": "img-2293",
+    "category": "packing",
+    "stage": "packing",
+    "order": 19
+  },
+  {
+    "file": "public/photos/img-2294-480.webp",
+    "slug": "img-2294",
+    "category": "packing",
+    "stage": "packing",
+    "order": 20
+  },
+  {
+    "file": "public/photos/img-2295-960.webp",
+    "slug": "img-2295",
+    "category": "team",
+    "stage": null,
+    "order": 21
+  },
+  {
+    "file": "public/photos/img-2297-480.webp",
+    "slug": "img-2297",
+    "category": "process",
+    "stage": "packing",
+    "order": 22
+  },
+  {
+    "file": "public/photos/img-2298-480.webp",
+    "slug": "img-2298",
+    "category": "process",
+    "stage": "packing",
+    "order": 23
+  },
+  {
+    "file": "public/photos/img-2299-960.webp",
+    "slug": "img-2299",
+    "category": "process",
+    "stage": "securing",
+    "order": 24
+  },
+  {
+    "file": "public/photos/img-2300-960.webp",
+    "slug": "img-2300",
+    "category": "process",
+    "stage": "securing",
+    "order": 25
+  },
+  {
+    "file": "public/photos/img-2302-960.webp",
+    "slug": "img-2302",
+    "category": "process",
+    "stage": "loading",
+    "order": 26
+  },
+  {
+    "file": "public/photos/img-2303-960.webp",
+    "slug": "img-2303",
+    "category": "process",
+    "stage": "securing",
+    "order": 27
+  },
+  {
+    "file": "public/photos/img-2304-960.webp",
+    "slug": "img-2304",
+    "category": "assembly",
+    "stage": "assembly",
+    "order": 28
+  },
+  {
+    "file": "public/photos/img-2305-960.webp",
+    "slug": "img-2305",
+    "category": "assembly",
+    "stage": "assembly",
+    "order": 29
+  },
+  {
+    "file": "public/photos/img-2306-960.webp",
+    "slug": "img-2306",
+    "category": "assembly",
+    "stage": "assembly",
+    "order": 30
+  },
+  {
+    "file": "public/photos/img-2307-960.webp",
+    "slug": "img-2307",
+    "category": "assembly",
+    "stage": "assembly",
+    "order": 31
+  },
+  {
+    "file": "public/photos/img-2308-960.webp",
+    "slug": "img-2308",
+    "category": "assembly",
+    "stage": "assembly",
+    "order": 32
+  },
+  {
+    "file": "public/photos/img-2309-960.webp",
+    "slug": "img-2309",
+    "category": "assembly",
+    "stage": "assembly",
+    "order": 33
+  },
+  {
+    "file": "public/photos/img-2310-960.webp",
+    "slug": "img-2310",
+    "category": "assembly",
+    "stage": "assembly",
+    "order": 34
+  },
+  {
+    "file": "public/photos/img-2311-960.webp",
+    "slug": "img-2311",
+    "category": "assembly",
+    "stage": "assembly",
+    "order": 35
+  },
+  {
+    "file": "public/photos/img-2312-960.webp",
+    "slug": "img-2312",
+    "category": "assembly",
+    "stage": "assembly",
+    "order": 36
+  },
+  {
+    "file": "public/photos/img-2313-960.webp",
+    "slug": "img-2313",
+    "category": "assembly",
+    "stage": "assembly",
+    "order": 37
+  },
+  {
+    "file": "public/photos/img-2314-960.webp",
+    "slug": "img-2314",
+    "category": "assembly",
+    "stage": "assembly",
+    "order": 38
+  },
+  {
+    "file": "public/photos/img-2315-480.webp",
+    "slug": "img-2315",
+    "category": "team",
+    "stage": null,
+    "order": 39
+  },
+  {
+    "file": "public/photos/img-2316-480.webp",
+    "slug": "img-2316",
+    "category": "team",
+    "stage": "loading",
+    "order": 40
+  },
+  {
+    "file": "public/photos/img-2317-480.webp",
+    "slug": "img-2317",
+    "category": "team",
+    "stage": null,
+    "order": 41
+  },
+  {
+    "file": "public/photos/img-2318-960.webp",
+    "slug": "img-2318",
+    "category": "team",
+    "stage": "loading",
+    "order": 42
+  },
+  {
+    "file": "public/photos/img-2320-960.webp",
+    "slug": "img-2320",
+    "category": "team",
+    "stage": "packing",
+    "order": 43
+  },
+  {
+    "file": "public/photos/img-2321-960.webp",
+    "slug": "img-2321",
+    "category": "packing",
+    "stage": "packing",
+    "order": 44
+  },
+  {
+    "file": "public/photos/img-2322-960.webp",
+    "slug": "img-2322",
+    "category": "packing",
+    "stage": "packing",
+    "order": 45
+  },
+  {
+    "file": "public/photos/img-2323-960.webp",
+    "slug": "img-2323",
+    "category": "packing",
+    "stage": "loading",
+    "order": 46
+  },
+  {
+    "file": "public/photos/img-2324-480.webp",
+    "slug": "img-2324",
+    "category": "packing",
+    "stage": "packing",
+    "order": 47
+  },
+  {
+    "file": "public/photos/img-2325-480.webp",
+    "slug": "img-2325",
+    "category": "packing",
+    "stage": "securing",
+    "order": 48
+  },
+  {
+    "file": "public/photos/img-2326-480.webp",
+    "slug": "img-2326",
+    "category": "process",
+    "stage": "loading",
+    "order": 49
+  },
+  {
+    "file": "public/photos/img-2328-480.webp",
+    "slug": "img-2328",
+    "category": "packing",
+    "stage": "packing",
+    "order": 50
+  },
+  {
+    "file": "public/photos/img-2329-960.webp",
+    "slug": "img-2329",
+    "category": "packing",
+    "stage": "assembly",
+    "order": 51
+  },
+  {
+    "file": "public/photos/img-2330-960.webp",
+    "slug": "img-2330",
+    "category": "packing",
+    "stage": "packing",
+    "order": 52
+  },
+  {
+    "file": "public/photos/img-2346-960.webp",
+    "slug": "img-2346",
+    "category": "process",
+    "stage": "unloading",
+    "order": 53
+  },
+  {
+    "file": "public/photos/img-2361-960.webp",
+    "slug": "img-2361",
+    "category": "process",
+    "stage": "packing",
+    "order": 54
+  },
+  {
+    "file": "public/photos/img-2362-960.webp",
+    "slug": "img-2362",
+    "category": "process",
+    "stage": "packing",
+    "order": 55
+  },
+  {
+    "file": "public/photos/img-2363-960.webp",
+    "slug": "img-2363",
+    "category": "process",
+    "stage": "packing",
+    "order": 56
+  },
+  {
+    "file": "public/photos/img-2366-960.webp",
+    "slug": "img-2366",
+    "category": "process",
+    "stage": "unloading",
+    "order": 57
+  },
+  {
+    "file": "public/photos/img-2367-960.webp",
+    "slug": "img-2367",
+    "category": "process",
+    "stage": "packing",
+    "order": 58
+  },
+  {
+    "file": "public/photos/img-2370-960.webp",
+    "slug": "img-2370",
+    "category": "process",
+    "stage": "securing",
+    "order": 59
+  },
+  {
+    "file": "public/photos/img-2376-960.webp",
+    "slug": "img-2376",
+    "category": "process",
+    "stage": "securing",
+    "order": 60
+  },
+  {
+    "file": "public/photos/img-2377-960.webp",
+    "slug": "img-2377",
+    "category": "process",
+    "stage": "securing",
+    "order": 61
+  },
+  {
+    "file": "public/photos/img-2380-960.webp",
+    "slug": "img-2380",
+    "category": "process",
+    "stage": "securing",
+    "order": 62
+  },
+  {
+    "file": "public/photos/img-2381-960.webp",
+    "slug": "img-2381",
+    "category": "process",
+    "stage": "securing",
+    "order": 63
+  },
+  {
+    "file": "public/photos/img-2386-960.webp",
+    "slug": "img-2386",
+    "category": "process",
+    "stage": "assembly",
+    "order": 64
+  },
+  {
+    "file": "public/photos/img-2389-960.webp",
+    "slug": "img-2389",
+    "category": "process",
+    "stage": "assembly",
+    "order": 65
+  },
+  {
+    "file": "public/photos/img-2390-960.webp",
+    "slug": "img-2390",
+    "category": "process",
+    "stage": "assembly",
+    "order": 66
+  },
+  {
+    "file": "public/photos/img-2391-960.webp",
+    "slug": "img-2391",
+    "category": "packing",
+    "stage": "packing",
+    "order": 67
+  },
+  {
+    "file": "public/photos/img-2392-960.webp",
+    "slug": "img-2392",
+    "category": "packing",
+    "stage": "packing",
+    "order": 68
+  },
+  {
+    "file": "public/photos/img-2393-960.webp",
+    "slug": "img-2393",
+    "category": "packing",
+    "stage": "loading",
+    "order": 69
+  },
+  {
+    "file": "public/photos/img-2394-1280.webp",
+    "slug": "img-2394",
+    "category": "team",
+    "stage": null,
+    "order": 70
+  },
+  {
+    "file": "public/photos/img-2395-960.webp",
+    "slug": "img-2395",
+    "category": "process",
+    "stage": "dismantling",
+    "order": 71
+  },
+  {
+    "file": "public/photos/img-2396-960.webp",
+    "slug": "img-2396",
+    "category": "process",
+    "stage": "loading",
+    "order": 72
+  },
+  {
+    "file": "public/photos/img-2397-1280.webp",
+    "slug": "img-2397",
+    "category": "team",
+    "stage": null,
+    "order": 73
+  },
+  {
+    "file": "public/photos/img-2398-960.webp",
+    "slug": "img-2398",
+    "category": "result",
+    "stage": "assembly",
+    "order": 74
+  },
+  {
+    "file": "public/photos/img-2399-960.webp",
+    "slug": "img-2399",
+    "category": "result",
+    "stage": "assembly",
+    "order": 75
+  },
+  {
+    "file": "public/photos/img-2401-1280.webp",
+    "slug": "img-2401",
+    "category": "result",
+    "stage": "assembly",
+    "order": 76
+  },
+  {
+    "file": "public/photos/img-2402-960.webp",
+    "slug": "img-2402",
+    "category": "result",
+    "stage": "assembly",
+    "order": 77
+  },
+  {
+    "file": "public/photos/img-2405-960.webp",
+    "slug": "img-2405",
+    "category": "result",
+    "stage": "assembly",
+    "order": 78
+  },
+  {
+    "file": "public/photos/img-2411-960.webp",
+    "slug": "img-2411",
+    "category": "result",
+    "stage": "securing",
+    "order": 79
+  },
+  {
+    "file": "public/photos/img-2412-960.webp",
+    "slug": "img-2412",
+    "category": "result",
+    "stage": "securing",
+    "order": 80
+  },
+  {
+    "file": "public/photos/img-2414-960.webp",
+    "slug": "img-2414",
+    "category": "process",
+    "stage": "packing",
+    "order": 81
+  },
+  {
+    "file": "public/photos/img-2415-960.webp",
+    "slug": "img-2415",
+    "category": "process",
+    "stage": "securing",
+    "order": 82
+  },
+  {
+    "file": "public/photos/img-2416-960.webp",
+    "slug": "img-2416",
+    "category": "result",
+    "stage": "securing",
+    "order": 83
+  },
+  {
+    "file": "public/photos/img-2417-960.webp",
+    "slug": "img-2417",
+    "category": "result",
+    "stage": "securing",
+    "order": 84
+  },
+  {
+    "file": "public/photos/img-2418-960.webp",
+    "slug": "img-2418",
+    "category": "result",
+    "stage": "securing",
+    "order": 85
+  },
+  {
+    "file": "public/photos/img-2419-960.webp",
+    "slug": "img-2419",
+    "category": "result",
+    "stage": "securing",
+    "order": 86
+  },
+  {
+    "file": "public/photos/img-2420-960.webp",
+    "slug": "img-2420",
+    "category": "process",
+    "stage": "loading",
+    "order": 87
+  },
+  {
+    "file": "public/photos/img-2421-960.webp",
+    "slug": "img-2421",
+    "category": "process",
+    "stage": "securing",
+    "order": 88
+  },
+  {
+    "file": "public/photos/img-2422-960.webp",
+    "slug": "img-2422",
+    "category": "process",
+    "stage": "loading",
+    "order": 89
+  },
+  {
+    "file": "public/photos/img-2423-960.webp",
+    "slug": "img-2423",
+    "category": "process",
+    "stage": "unloading",
+    "order": 90
+  },
+  {
+    "file": "public/photos/img-2424-960.webp",
+    "slug": "img-2424",
+    "category": "process",
+    "stage": "assembly",
+    "order": 91
+  },
+  {
+    "file": "public/photos/img-2425-960.webp",
+    "slug": "img-2425",
+    "category": "process",
+    "stage": "assembly",
+    "order": 92
+  },
+  {
+    "file": "public/photos/img-2426-960.webp",
+    "slug": "img-2426",
+    "category": "process",
+    "stage": "assembly",
+    "order": 93
+  },
+  {
+    "file": "public/photos/img-2427-960.webp",
+    "slug": "img-2427",
+    "category": "process",
+    "stage": "assembly",
+    "order": 94
+  },
+  {
+    "file": "public/photos/img-2428-960.webp",
+    "slug": "img-2428",
+    "category": "process",
+    "stage": "assembly",
+    "order": 95
+  },
+  {
+    "file": "public/photos/img-2429-960.webp",
+    "slug": "img-2429",
+    "category": "process",
+    "stage": "unloading",
+    "order": 96
+  },
+  {
+    "file": "public/photos/img-2430-960.webp",
+    "slug": "img-2430",
+    "category": "process",
+    "stage": "assembly",
+    "order": 97
+  },
+  {
+    "file": "public/photos/img-2431-960.webp",
+    "slug": "img-2431",
+    "category": "team",
+    "stage": null,
+    "order": 98
+  },
+  {
+    "file": "public/photos/img-2432-960.webp",
+    "slug": "img-2432",
+    "category": "team",
+    "stage": null,
+    "order": 99
+  },
+  {
+    "file": "public/photos/img-2433-960.webp",
+    "slug": "img-2433",
+    "category": "assembly",
+    "stage": null,
+    "order": 100
+  },
+  {
+    "file": "public/photos/img-2434-960.webp",
+    "slug": "img-2434",
+    "category": "assembly",
+    "stage": "packing",
+    "order": 101
+  },
+  {
+    "file": "public/photos/img-2435-960.webp",
+    "slug": "img-2435",
+    "category": "assembly",
+    "stage": "loading",
+    "order": 102
+  },
+  {
+    "file": "public/photos/img-2436-960.webp",
+    "slug": "img-2436",
+    "category": "team",
+    "stage": null,
+    "order": 103
+  },
+  {
+    "file": "public/photos/img-2437-960.webp",
+    "slug": "img-2437",
+    "category": "assembly",
+    "stage": "loading",
+    "order": 104
+  },
+  {
+    "file": "public/photos/img-2438-960.webp",
+    "slug": "img-2438",
+    "category": "assembly",
+    "stage": "loading",
+    "order": 105
+  },
+  {
+    "file": "public/photos/img-2440-2-960.webp",
+    "slug": "img-2440-2",
+    "category": "process",
+    "stage": "assembly",
+    "order": 106
+  },
+  {
+    "file": "public/photos/img-2440-960.webp",
+    "slug": "img-2440",
+    "category": "process",
+    "stage": "assembly",
+    "order": 107
+  },
+  {
+    "file": "public/photos/img-2441-960.webp",
+    "slug": "img-2441",
+    "category": "packing",
+    "stage": "unloading",
+    "order": 108
+  },
+  {
+    "file": "public/photos/img-2442-960.webp",
+    "slug": "img-2442",
+    "category": "packing",
+    "stage": "unloading",
+    "order": 109
+  },
+  {
+    "file": "public/photos/img-2443-960.webp",
+    "slug": "img-2443",
+    "category": "packing",
+    "stage": "assembly",
+    "order": 110
+  },
+  {
+    "file": "public/photos/img-2444-960.webp",
+    "slug": "img-2444",
+    "category": "packing",
+    "stage": "dismantling",
+    "order": 111
+  },
+  {
+    "file": "public/photos/img-2445-960.webp",
+    "slug": "img-2445",
+    "category": "packing",
+    "stage": "assembly",
+    "order": 112
+  },
+  {
+    "file": "public/photos/img-2446-2-960.webp",
+    "slug": "img-2446-2",
+    "category": "process",
+    "stage": "assembly",
+    "order": 113
+  },
+  {
+    "file": "public/photos/img-2446-960.webp",
+    "slug": "img-2446",
+    "category": "assembly",
+    "stage": "assembly",
+    "order": 114
+  },
+  {
+    "file": "public/photos/img-2448-960.webp",
+    "slug": "img-2448",
+    "category": "assembly",
+    "stage": "assembly",
+    "order": 115
+  },
+  {
+    "file": "public/photos/img-2450-960.webp",
+    "slug": "img-2450",
+    "category": "assembly",
+    "stage": "assembly",
+    "order": 116
+  },
+  {
+    "file": "public/photos/img-2451-960.webp",
+    "slug": "img-2451",
+    "category": "assembly",
+    "stage": "unloading",
+    "order": 117
+  },
+  {
+    "file": "public/photos/img-2452-960.webp",
+    "slug": "img-2452",
+    "category": "assembly",
+    "stage": "unloading",
+    "order": 118
+  },
+  {
+    "file": "public/photos/img-2453-960.webp",
+    "slug": "img-2453",
+    "category": "assembly",
+    "stage": "unloading",
+    "order": 119
+  },
+  {
+    "file": "public/photos/img-2454-960.webp",
+    "slug": "img-2454",
+    "category": "assembly",
+    "stage": "unloading",
+    "order": 120
+  },
+  {
+    "file": "public/photos/img-2455-960.webp",
+    "slug": "img-2455",
+    "category": "assembly",
+    "stage": "unloading",
+    "order": 121
+  },
+  {
+    "file": "public/photos/img-2456-960.webp",
+    "slug": "img-2456",
+    "category": "assembly",
+    "stage": "loading",
+    "order": 122
+  },
+  {
+    "file": "public/photos/img-2457-960.webp",
+    "slug": "img-2457",
+    "category": "team",
+    "stage": null,
+    "order": 123
+  },
+  {
+    "file": "public/photos/img-2460-960.webp",
+    "slug": "img-2460",
+    "category": "result",
+    "stage": "dismantling",
+    "order": 124
+  },
+  {
+    "file": "public/photos/img-2461-960.webp",
+    "slug": "img-2461",
+    "category": "result",
+    "stage": "packing",
+    "order": 125
+  },
+  {
+    "file": "public/photos/img-2462-960.webp",
+    "slug": "img-2462",
+    "category": "result",
+    "stage": "loading",
+    "order": 126
+  }
+]

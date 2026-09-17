@@ -1,0 +1,178 @@
+/*
+ * Админка в цветах сайта.
+ *
+ * Payload собран на лестнице оттенков: `--color-base-0` — фон, `--color-base-1000` —
+ * самое контрастное. Из неё он считает фоны, рамки, текст и состояния, поэтому
+ * перекрашиваем саму лестницу, а не отдельные кнопки — всё остальное подхватится само.
+ * Значения — те же токены, что у сайта в globals.css.
+ *
+ * Стили Payload лежат в слое `@layer payload-default`, а этот файл — вне слоёв,
+ * поэтому он выигрывает без единого `!important`.
+ */
+
+html {
+  --color-base-0: #ffffff;
+  --color-base-50: #f8fafb;
+  --color-base-100: #f5f7f9;
+  --color-base-150: #eef1f4;
+  --color-base-200: #e4e8ec;
+  --color-base-250: #dae0e6;
+  --color-base-300: #cbd3da;
+  --color-base-350: #b7c0c9;
+  --color-base-400: #a3aeb8;
+  --color-base-450: #949fa9;
+  --color-base-500: #8a949e;
+  --color-base-550: #7a848f;
+  --color-base-600: #6e7985;
+  --color-base-650: #64707c;
+  --color-base-700: #57626d;
+  --color-base-750: #47535f;
+  --color-base-800: #253039;
+  --color-base-850: #1a232b;
+  --color-base-900: #141a20;
+  --color-base-950: #101519;
+  --color-base-1000: #0b0d10;
+
+  --theme-text: #101519;
+  /* поле ввода не белое: на белой карточке оно иначе растворяется */
+  --theme-input-bg: #f5f7f9;
+  --theme-border-color: #e4e8ec;
+
+  /* красный — действие, ровно как на сайте: главная кнопка и ничего больше */
+  --cargo-action: #dc2626;
+  --cargo-action-hover: #b91c1c;
+  --cargo-shadow: 0 1px 2px rgb(16 21 25 / 4%), 0 8px 24px rgb(16 21 25 / 6%);
+
+  /* в пикселях, а не в rem: у админки базовый кегль 12px, и rem дал бы мелкие скругления */
+  --style-radius-s: 6px;
+  --style-radius-m: 8px;
+  --style-radius-l: 12px;
+
+  --font-body: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+ * Тёмная тема. Payload в ней переставляет лестницу задом наперёд, но его оттенки
+ * заметно светлее наших, поэтому задаём значения явно — теми же, что у сайта.
+ */
+html[data-theme="dark"] {
+  --theme-elevation-0: #0b0d10;
+  --theme-elevation-50: #101419;
+  --theme-elevation-100: #12171c;
+  --theme-elevation-150: #171d23;
+  --theme-elevation-200: #1d242b;
+  --theme-elevation-250: #232a32;
+  --theme-elevation-300: #2c333b;
+  --theme-elevation-350: #38414a;
+  --theme-elevation-400: #46505a;
+  --theme-elevation-450: #545e69;
+  --theme-elevation-500: #5a6570;
+  --theme-elevation-550: #6b7681;
+  --theme-elevation-600: #7c8792;
+  --theme-elevation-650: #8b95a0;
+  --theme-elevation-700: #9ba5af;
+  --theme-elevation-750: #b9c2cc;
+  --theme-elevation-800: #dde3e9;
+  --theme-elevation-850: #e7ebef;
+  --theme-elevation-900: #eef1f4;
+  --theme-elevation-950: #f1f3f6;
+  --theme-elevation-1000: #ffffff;
+
+  --theme-text: #f1f3f6;
+  /* на тёмной теме поле, наоборот, светлее карточки — иначе его не видно */
+  --theme-input-bg: #1b2229;
+  --theme-border-color: #232a32;
+
+  --cargo-action: #f03a34;
+  --cargo-action-hover: #ff5b55;
+  --cargo-shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px rgb(0 0 0 / 35%);
+}
+
+/*
+ * Главная кнопка — красная, как на сайте, и с плотной подписью: у Payload
+ * по умолчанию `normal`, и на красном фоне текст выглядел неуверенно.
+ * Вторичные кнопки Payload рисует сам, их не трогаем.
+ */
+.btn--style-primary {
+  --bg-color: var(--cargo-action);
+  --color: #ffffff;
+  --hover-bg: var(--cargo-action-hover);
+  --hover-color: #ffffff;
+  --btn-font-weight: 600;
+}
+
+/*
+ * Рамка поля. Payload берёт её от `--theme-elevation-150` — это почти фон,
+ * на светлой теме граница поля не читалась. Берём ступень контрастнее.
+ */
+.field-type input,
+.field-type textarea,
+.rs__control {
+  border-color: var(--theme-elevation-250);
+}
+
+/*
+ * Вход и создание первого пользователя: карточка на спокойном фоне, а не текст в пустоте.
+ * Светлая тема — белая карточка на сером фоне, тёмная наоборот: фон самый тёмный,
+ * карточка чуть светлее. Ровно как поверхности на сайте.
+ */
+.template-minimal {
+  background: var(--theme-elevation-50);
+}
+
+.template-minimal__wrap {
+  background: var(--theme-elevation-0);
+  border: 1px solid var(--theme-border-color);
+  border-radius: var(--style-radius-l);
+  box-shadow: var(--cargo-shadow);
+  padding: 3rem;
+  max-width: 32rem;
+  width: 100%;
+}
+
+html[data-theme="dark"] .template-minimal {
+  background: var(--theme-elevation-0);
+}
+
+html[data-theme="dark"] .template-minimal__wrap {
+  background: var(--theme-elevation-100);
+}
+
+.template-minimal__wrap h1 {
+  letter-spacing: -0.03em;
+}
+
+/* На экране первого пользователя своего знака у Payload нет — ставим его сами */
+.create-first-user::before {
+  content: "";
+  display: block;
+  height: 3rem;
+  margin-bottom: 1.5rem;
+  background: url("/brand/logo-light.png") left center / contain no-repeat;
+}
+
+html[data-theme="dark"] .create-first-user::before {
+  background-image: url("/brand/logo-dark.png");
+}
+
+/* Знак: светлый файл на светлой теме, тёмный — на тёмной */
+.cargo-logo {
+  display: block;
+}
+
+.cargo-logo img {
+  height: 3rem;
+  width: auto;
+}
+
+.cargo-logo__dark {
+  display: none;
+}
+
+html[data-theme="dark"] .cargo-logo__light {
+  display: none;
+}
+
+html[data-theme="dark"] .cargo-logo__dark {
+  display: block;
+}

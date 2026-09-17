@@ -1,0 +1,30 @@
+import type { CollectionConfig } from "payload";
+import { revalidateSite } from "../lib/revalidate";
+
+/**
+ * Частые вопросы с главной. Они же уходят в разметку `FAQPage`, поэтому поиск
+ * показывает их прямо в выдаче — значит, вопрос и ответ должны быть человеческими,
+ * а не «см. выше».
+ */
+export const Faq: CollectionConfig = {
+  slug: "faq",
+  labels: { singular: "Вопрос", plural: "Частые вопросы" },
+  admin: {
+    useAsTitle: "question",
+    defaultColumns: ["question", "order", "updatedAt"],
+    description: "Блок «Частые вопросы» на главной. Порядок задаётся числом.",
+    group: "Контент",
+  },
+  defaultSort: "order",
+  fields: [
+    { name: "question", type: "text", required: true, localized: true, label: "Вопрос" },
+    { name: "answer", type: "textarea", required: true, localized: true, label: "Ответ" },
+    {
+      name: "order",
+      type: "number",
+      label: "Порядок",
+      admin: { description: "Чем меньше число, тем выше вопрос в списке" },
+    },
+  ],
+  hooks: { afterChange: [revalidateSite], afterDelete: [revalidateSite] },
+};

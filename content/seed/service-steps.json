@@ -1,0 +1,60 @@
+{
+  "steps": {
+    "pt": [
+      {
+        "title": "Avaliação",
+        "text": "Vamos ter consigo à hora que lhe der jeito ou falamos por WhatsApp. Vemos o volume e indicamos o preço antes de começar."
+      },
+      {
+        "title": "Execução",
+        "text": "Chega a nossa equipa fixa, com equipamento e materiais próprios. Pode acompanhar ou tratar da sua vida."
+      },
+      {
+        "title": "Entrega",
+        "text": "Confirmamos consigo que está tudo no sítio e montado. As embalagens levamos connosco."
+      }
+    ],
+    "en": [
+      {
+        "title": "Estimate",
+        "text": "We come at a time that suits you, or sort out the details on WhatsApp. We look at the volume and name the price before any work starts."
+      },
+      {
+        "title": "The job",
+        "text": "Our permanent crew arrives with its own equipment and materials. You can stay around or get on with your day."
+      },
+      {
+        "title": "Handover",
+        "text": "We go through it together: everything in place and assembled. The packaging leaves with us."
+      }
+    ],
+    "ru": [
+      {
+        "title": "Оценка",
+        "text": "Приезжаем в удобное время или обсуждаем детали в WhatsApp. Смотрим объём и называем цену до начала работ."
+      },
+      {
+        "title": "Работа",
+        "text": "Приезжает постоянная бригада со своим оборудованием и материалами. Вы можете быть рядом или заниматься своими делами."
+      },
+      {
+        "title": "Сдача",
+        "text": "Проверяем вместе с вами, всё ли на месте и собрано. Упаковку забираем с собой."
+      }
+    ],
+    "uk": [
+      {
+        "title": "Оцінка",
+        "text": "Приїжджаємо у зручний час або обговорюємо деталі у WhatsApp. Дивимося обсяг і називаємо ціну до початку робіт."
+      },
+      {
+        "title": "Робота",
+        "text": "Приїжджає постійна бригада з власним обладнанням і матеріалами. Ви можете бути поруч або займатися своїми справами."
+      },
+      {
+        "title": "Здача",
+        "text": "Разом перевіряємо, чи все на місці та зібране. Пакування забираємо із собою."
+      }
+    ]
+  }
+}

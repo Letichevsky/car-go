@@ -1,0 +1,28 @@
+# Локальная база для разработки: в неё ходит Payload через DATABASE_URI из .env.local.
+# Боевая база — отдельная (Neon, см. §3 журнала), здесь только машина разработчика,
+# поэтому логин и пароль намеренно простые и в секретах не нуждаются.
+#
+#   docker compose up -d     поднять
+#   docker compose down      остановить (данные остаются в томе car-go-db)
+#   docker compose down -v   остановить и стереть данные
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: car-go-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cargo
+      POSTGRES_PASSWORD: cargo
+      POSTGRES_DB: cargo
+    ports:
+      - "5432:5432"
+    volumes:
+      - car-go-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cargo -d cargo"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  car-go-db:

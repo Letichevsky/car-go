@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "r
 import { useTranslations } from "next-intl";
 import { PhotoLightbox } from "@/components/site/PhotoLightbox";
 import { Tile } from "@/components/site/PhotoTile";
-import { photos as allPhotos } from "@/lib/photos";
+import type { GalleryPhoto } from "@/lib/content";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
 /**
@@ -70,53 +70,66 @@ const TRAVEL_SECONDS = 120;
 
 const TILE_SIZES = "(max-width: 640px) 30vw, (max-width: 1024px) 20vw, 14vw";
 
-function pickInitial(): string[] {
+/**
+ * Начальная раскладка: по кругу перебираем категории, чтобы в кадре рядом не
+ * оказались два одинаковых сюжета, и следим за ориентацией — в узкую плитку
+ * идёт вертикальный снимок. В слотах лежат номера кадров в общем наборе.
+ */
+function pickInitial(photos: GalleryPhoto[]): number[] {
   const order = ["team", "process", "packing", "assembly", "result"];
-  const used = new Set<string>();
+  const used = new Set<number>();
 
   return layout.map((tile, index) => {
     const category = order[index % order.length];
-    const fits = (photo: (typeof allPhotos)[number]) =>
-      !used.has(photo.slug) && (tile.prefer === "any" || photo.orientation === tile.prefer);
+    const free = (at: number) => !used.has(at);
+    const fits = (photo: GalleryPhoto, at: number) =>
+      free(at) && (tile.prefer === "any" || photo.orientation === tile.prefer);
 
-    const match =
-      allPhotos.find((photo) => photo.category === category && fits(photo)) ??
-      allPhotos.find(fits) ??
-      allPhotos.find((photo) => !used.has(photo.slug))!;
+    // сначала кадр нужной категории и ориентации, потом просто подходящий по форме,
+    // потом любой незанятый — чтобы плитка не осталась пустой
+    let at = photos.findIndex(
+      (photo, position) => photo.category === category && fits(photo, position),
+    );
+    if (at < 0) at = photos.findIndex(fits);
+    if (at < 0) at = photos.findIndex((_, position) => free(position));
+    if (at < 0) at = 0;
 
-    used.add(match.slug);
-    return match.slug;
+    used.add(at);
+    return at;
   });
 }
 
-function categoryOf(slug: string): string {
-  return allPhotos.find((photo) => photo.slug === slug)?.category ?? "process";
-}
-
-export function GalleryFlow() {
+export function GalleryFlow({ photos }: { photos: GalleryPhoto[] }) {
   const t = useTranslations();
-  const initial = useMemo(() => pickInitial(), []);
-  const [slots, setSlots] = useState<string[]>(initial);
+  const initial = useMemo(() => pickInitial(photos), [photos]);
+  const [slots, setSlots] = useState<number[]>(initial);
   const reduced = useReducedMotion();
   const [opened, setOpened] = useState<number | null>(null);
 
-  const rotateAt = useCallback((index: number) => {
-    setSlots((current) => {
-      const tile = layout[index];
-      const shown = new Set(current);
-      const candidates = allPhotos.filter(
-        (photo) =>
-          !shown.has(photo.slug) && (tile.prefer === "any" || photo.orientation === tile.prefer),
-      );
-      const pool =
-        candidates.length > 0 ? candidates : allPhotos.filter((photo) => !shown.has(photo.slug));
-      if (pool.length === 0) return current;
+  const rotateAt = useCallback(
+    (index: number) => {
+      setSlots((current) => {
+        const tile = layout[index];
+        const shown = new Set(current);
+        const fits = (photo: GalleryPhoto, at: number) =>
+          !shown.has(at) && (tile.prefer === "any" || photo.orientation === tile.prefer);
 
-      const next = [...current];
-      next[index] = pool[Math.floor(Math.random() * pool.length)].slug;
-      return next;
-    });
-  }, []);
+        const candidates = photos
+          .map((photo, at) => ({ photo, at }))
+          .filter(({ photo, at }) => fits(photo, at));
+        const pool =
+          candidates.length > 0
+            ? candidates
+            : photos.map((photo, at) => ({ photo, at })).filter(({ at }) => !shown.has(at));
+        if (pool.length === 0) return current;
+
+        const next = [...current];
+        next[index] = pool[Math.floor(Math.random() * pool.length)].at;
+        return next;
+      });
+    },
+    [photos],
+  );
 
   useEffect(() => {
     if (reduced) return;
@@ -147,24 +160,34 @@ export function GalleryFlow() {
       className="grid auto-cols-[3.25rem] grid-flow-col-dense [grid-template-rows:repeat(4,3.25rem)] gap-1.5 sm:auto-cols-[4rem] sm:[grid-template-rows:repeat(4,4rem)] lg:auto-cols-[4.5rem] lg:[grid-template-rows:repeat(4,4.5rem)] lg:gap-2"
       aria-hidden={copy === 1}
     >
-      {layout.map((tile, index) => (
-        <Tile
-          key={`${copy}-${index}`}
-          slug={slots[index]}
-          span={spanClass[`${tile.c}x${tile.r}`]}
-          sizes={TILE_SIZES}
-          alt={copy === 0 ? t(`gallery.alt.${categoryOf(slots[index])}`) : ""}
-          delay={index * 24}
-          onSelect={() => setOpened(allPhotos.findIndex((photo) => photo.slug === slots[index]))}
-        />
-      ))}
+      {layout.map((tile, index) => {
+        const photo = photos[slots[index]];
+        if (!photo) return null;
+
+        return (
+          <Tile
+            key={`${copy}-${index}`}
+            photo={photo}
+            span={spanClass[`${tile.c}x${tile.r}`]}
+            sizes={TILE_SIZES}
+            alt={copy === 0 ? photo.alt || t(`gallery.alt.${photo.category}`) : ""}
+            delay={index * 24}
+            onSelect={() => setOpened(slots[index])}
+          />
+        );
+      })}
     </div>
   );
 
   return (
     <>
       {opened !== null && (
-        <PhotoLightbox index={opened} onClose={() => setOpened(null)} onChange={setOpened} />
+        <PhotoLightbox
+          photos={photos}
+          index={opened}
+          onClose={() => setOpened(null)}
+          onChange={setOpened}
+        />
       )}
 
       <div className="marquee overflow-hidden">

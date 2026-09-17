@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { routing, type Locale } from "@/i18n/routing";
-import { resolveRoute, worksSlug } from "@/data/routes";
+import { contactsSlugs, worksSlug } from "@/data/routes";
 import { pushEvent, zoneOf, type PageType } from "@/lib/analytics";
 
 /**
@@ -12,15 +12,19 @@ import { pushEvent, zoneOf, type PageType } from "@/lib/analytics";
  * Клики ловятся делегированием — один слушатель на документ вместо обработчика
  * на каждой ссылке. Секции остаются серверными, в бандл не уезжает ничего лишнего,
  * а ссылки, которые заказчик когда-нибудь вставит из админки, отследятся сами.
+ *
+ * Адреса услуг приходят пропсом: они ведутся в админке, а компонент клиентский,
+ * и тянуть в браузер конфиг Payload ради типа страницы незачем.
  */
-export function AnalyticsClient() {
+export function AnalyticsClient({ serviceSlugs }: { serviceSlugs: string[] }) {
   const pathname = usePathname();
   const lastPath = useRef<string | null>(null);
+  // считаем при отрисовке: в зависимостях эффекта тогда две строки, а не массив,
+  // который у каждого рендера новый
+  const { locale, type } = describe(pathname, serviceSlugs);
 
   // Переходы в App Router клиентские: обычного page_view у GTM не будет, шлём свой
   useEffect(() => {
-    const { locale, type } = describe(pathname);
-
     // Заголовок вкладки Next меняет в своём эффекте — если прочитать его сразу,
     // при клиентском переходе приедет заголовок предыдущей страницы или пустая строка.
     // Проверка адреса стоит внутри таймера: в dev StrictMode эффект перезапускается,
@@ -39,7 +43,7 @@ export function AnalyticsClient() {
     }, 0);
 
     return () => window.clearTimeout(timer);
-  }, [pathname]);
+  }, [pathname, locale, type]);
 
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
@@ -70,7 +74,7 @@ export function AnalyticsClient() {
   return null;
 }
 
-function describe(pathname: string): { locale: string; type: PageType } {
+function describe(pathname: string, serviceSlugs: string[]): { locale: Locale; type: PageType } {
   const [first = "", second = ""] = pathname.replace(/^\//, "").split("/");
   const locale = (routing.locales as readonly string[]).includes(first)
     ? (first as Locale)
@@ -78,9 +82,7 @@ function describe(pathname: string): { locale: string; type: PageType } {
 
   if (!second) return { locale, type: "home" };
   if (second === worksSlug) return { locale, type: "works" };
-
-  const route = resolveRoute(locale as Locale, second);
-  if (route?.kind === "contacts") return { locale, type: "contacts" };
-  if (route?.kind === "service") return { locale, type: "service" };
+  if (second === contactsSlugs[locale]) return { locale, type: "contacts" };
+  if (serviceSlugs.includes(second)) return { locale, type: "service" };
   return { locale, type: "other" };
 }

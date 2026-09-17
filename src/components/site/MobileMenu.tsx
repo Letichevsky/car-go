@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
+import { useContacts } from "@/components/site/ContactsProvider";
 import { LocaleSwitcher } from "@/components/site/LocaleSwitcher";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { ChatIcon, PhoneIcon, PlusIcon } from "@/components/ui/icons";
@@ -10,9 +11,8 @@ import { PhoneText } from "@/components/ui/PhoneText";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { contactsPath } from "@/data/routes";
-import { serviceIcons } from "@/components/ui/serviceIcons";
-import { services, servicePath } from "@/data/services";
-import { contacts } from "@/lib/contacts";
+import { serviceIcon } from "@/components/ui/serviceIcons";
+import type { ServiceCard } from "@/lib/content";
 import { setMenuOpen } from "@/lib/menu";
 
 /** Столько длится выезд панели — столько же держим её в разметке при закрытии */
@@ -29,10 +29,13 @@ type State = "closed" | "open" | "closing";
  *
  * Панель рисуется порталом в body: у шапки backdrop-filter, а он создаёт
  * содержащий блок, и position: fixed внутри считался бы от самой шапки.
+ *
+ * Список услуг приходит пропсом из шапки: он из админки, а компонент клиентский.
  */
-export function MobileMenu() {
+export function MobileMenu({ services }: { services: ServiceCard[] }) {
   const t = useTranslations();
   const locale = useLocale() as Locale;
+  const contacts = useContacts();
   const [state, setState] = useState<State>("closed");
   const [servicesOpen, setServicesOpen] = useState(false);
   const closeTimer = useRef<number | undefined>(undefined);
@@ -139,16 +142,16 @@ export function MobileMenu() {
                 {servicesOpen && (
                   <div className="border-border flex flex-col border-b py-1">
                     {services.map((service) => {
-                      const Icon = serviceIcons[service.key];
+                      const Icon = serviceIcon(service.icon);
                       return (
                         <Link
-                          key={service.key}
-                          href={servicePath(locale, service.key)}
+                          key={service.id}
+                          href={`/${service.slug}`}
                           onClick={close}
                           className="text-text-secondary hover:text-info flex items-center gap-3 py-2.5 pl-1 text-[0.9375rem] font-medium transition-colors duration-200"
                         >
                           <Icon className="text-info size-5 shrink-0" />
-                          {t(`services.${service.key}Title`)}
+                          {service.title}
                         </Link>
                       );
                     })}

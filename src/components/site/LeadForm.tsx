@@ -2,8 +2,8 @@
 
 import { useId, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
+import { useContacts } from "@/components/site/ContactsProvider";
 import { pushEvent, zoneOf } from "@/lib/analytics";
-import { contacts } from "@/lib/contacts";
 
 type Tone = "default" | "onAction";
 
@@ -44,6 +44,7 @@ export function LeadForm({
   hint?: string;
 }) {
   const t = useTranslations("form");
+  const { whatsappHref } = useContacts();
   const styles = tones[tone];
   const fieldId = useId();
   const [phone, setPhone] = useState("");
@@ -69,7 +70,7 @@ export function LeadForm({
     });
 
     const text = `${t("waPrefix")} ${value}`;
-    window.open(`${contacts.whatsappHref}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    window.open(`${whatsappHref}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   }
 
   return (

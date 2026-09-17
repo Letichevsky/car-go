@@ -1,0 +1,922 @@
+[
+  {
+    "order": 1,
+    "icon": "home",
+    "photos": "result",
+    "slug": {
+      "pt": "mudancas",
+      "en": "house-moves",
+      "ru": "house-moves",
+      "uk": "house-moves"
+    },
+    "title": {
+      "pt": "Mudanças de apartamentos e casas",
+      "en": "House and apartment moves",
+      "ru": "Квартирные и домашние переезды",
+      "uk": "Квартирні та домашні переїзди"
+    },
+    "cardText": {
+      "pt": "Organizamos a mudança de casa ou de escritório do início ao fim: embalagem e desmontagem de móveis e outros objetos de decoração, carga, transporte, descarga, montagem de móveis, instalação de eletrodomésticos e montagem de peças de decoração.",
+      "en": "We organise an apartment or office move from start to finish: packing and dismantling furniture and other interior items, loading, transport, unloading, furniture assembly, installing household appliances and fitting interior items.",
+      "ru": "Организуем квартирный или офисный переезд от начала до конца: упаковка и демонтаж мебели и других предметов интерьера, погрузка, перевозка, разгрузка, монтаж мебели, установка бытовой техники, монтаж предметов интерьера.",
+      "uk": "Організуємо квартирний чи офісний переїзд від початку до кінця: пакування й демонтаж меблів та інших предметів інтер'єру, завантаження, перевезення, розвантаження, монтаж меблів, встановлення побутової техніки, монтаж предметів інтер'єру."
+    },
+    "pageTitle": {
+      "pt": "Mudanças de apartamentos e casas",
+      "en": "House and apartment moves",
+      "ru": "Квартирные и домашние переезды",
+      "uk": "Квартирні та домашні переїзди"
+    },
+    "lead": {
+      "pt": "Levamos os nossos materiais, desmontamos os móveis, transportamos tudo e voltamos a montar na morada nova.",
+      "en": "We bring our own materials, dismantle the furniture, move everything and put it back together at the new address.",
+      "ru": "Приезжаем со своими материалами, разбираем мебель, перевозим всё и собираем заново на новом адресе.",
+      "uk": "Приїжджаємо з власними матеріалами, розбираємо меблі, перевозимо все й збираємо заново на новій адресі."
+    },
+    "metaTitle": {
+      "pt": "Mudanças de casa e apartamento em Lisboa — Car-Go!",
+      "en": "House and apartment moving in Lisbon — Car-Go!",
+      "ru": "Квартирный переезд в Лиссабоне — Car-Go!",
+      "uk": "Квартирний переїзд у Лісабоні — Car-Go!"
+    },
+    "metaDescription": {
+      "pt": "Mudanças de casa chave na mão em Lisboa e em Portugal: embalagem, desmontagem e montagem de móveis, carga, transporte e arrumação. Avaliação gratuita.",
+      "en": "Full-service home moves in Lisbon and across Portugal: packing, furniture disassembly and assembly, loading, transport and arranging. Free estimate.",
+      "ru": "Квартирные переезды под ключ в Лиссабоне и по Португалии: упаковка, разборка и сборка мебели, погрузка, перевозка и расстановка. Бесплатная оценка.",
+      "uk": "Квартирні переїзди під ключ у Лісабоні й по Португалії: пакування, розбирання та збирання меблів, завантаження, перевезення й розставляння. Безкоштовна оцінка."
+    },
+    "includes": {
+      "pt": [
+        "Embalagem de bens, loiça e eletrodomésticos, filme e cantoneiras",
+        "Desmontagem e montagem de armários, camas e mesas",
+        "Transporte para a rua e carga, também em prédios sem elevador",
+        "Arrumação no novo espaço conforme o seu plano"
+      ],
+      "en": [
+        "Packing of belongings, dishes and appliances, stretch wrap and corner guards",
+        "Taking apart and reassembling wardrobes, beds and tables",
+        "Carrying out and loading, including buildings without a lift",
+        "Arranging everything at the new place to your plan"
+      ],
+      "ru": [
+        "Упаковка вещей, посуды и техники, стрейч и уголки для мебели",
+        "Разборка и сборка шкафов, кроватей, столов",
+        "Вынос и погрузка, в том числе из домов без лифта",
+        "Расстановка на новом месте по вашему плану"
+      ],
+      "uk": [
+        "Пакування речей, посуду й техніки, стрейч і кутики для меблів",
+        "Розбирання та збирання шаф, ліжок, столів",
+        "Винесення і завантаження, зокрема з будинків без ліфта",
+        "Розставляння на новому місці за вашим планом"
+      ]
+    },
+    "faq": {
+      "pt": [
+        {
+          "question": "Com quantos dias devo marcar?",
+          "answer": "Normalmente dois ou três dias chegam, mas no fim do mês as datas esgotam mais depressa. Se for urgente, escreva — vemos o que dá para ajustar."
+        },
+        {
+          "question": "Tenho de comprar caixas e filme?",
+          "answer": "Não, levamos os materiais connosco e já entram na avaliação. Se já tiver caixas em casa, usamos as suas."
+        }
+      ],
+      "en": [
+        {
+          "question": "How far ahead should I book?",
+          "answer": "Two or three days is usually enough, though end-of-month dates fill up faster. If the move is urgent, write to us and we will see what can be shifted."
+        },
+        {
+          "question": "Do I need to buy boxes and wrap?",
+          "answer": "No, we bring the materials and include them in the estimate. If you already have boxes at home, we use yours."
+        }
+      ],
+      "ru": [
+        {
+          "question": "За сколько дней бронировать переезд?",
+          "answer": "Обычно хватает двух-трёх дней, но в конце месяца даты разбирают быстрее. Если переезд срочный — напишите, посмотрим, что можно сдвинуть."
+        },
+        {
+          "question": "Нужно ли самому покупать коробки и плёнку?",
+          "answer": "Нет, материалы привозим с собой и учитываем их в оценке. Если коробки у вас уже есть, используем ваши."
+        }
+      ],
+      "uk": [
+        {
+          "question": "За скільки днів бронювати переїзд?",
+          "answer": "Зазвичай вистачає двох-трьох днів, але наприкінці місяця дати розбирають швидше. Якщо переїзд терміновий — напишіть, подивимося, що можна зсунути."
+        },
+        {
+          "question": "Чи треба самому купувати коробки та плівку?",
+          "answer": "Ні, матеріали привозимо із собою та враховуємо їх в оцінці. Якщо коробки у вас уже є, використовуємо ваші."
+        }
+      ]
+    }
+  },
+  {
+    "order": 2,
+    "icon": "key",
+    "photos": "team",
+    "slug": {
+      "pt": "mudancas-chave-na-mao",
+      "en": "full-service-moves",
+      "ru": "full-service-moves",
+      "uk": "full-service-moves"
+    },
+    "title": {
+      "pt": "Mudança chave na mão",
+      "en": "Full-service move",
+      "ru": "Переезд под ключ",
+      "uk": "Переїзд під ключ"
+    },
+    "cardText": {
+      "pt": "Tratamos de todo o processo. Não tem de coordenar várias pessoas e empresas — uma só equipa trata da mudança por inteiro.",
+      "en": "We take on the whole process. You don't have to coordinate several people and contractors — one team handles the entire move.",
+      "ru": "Берём на себя весь процесс. Вы не координируете несколько людей и подрядчиков — одна команда занимается переездом целиком.",
+      "uk": "Беремо на себе весь процес. Ви не координуєте кількох людей і підрядників — одна команда займається переїздом повністю."
+    },
+    "pageTitle": {
+      "pt": "Mudança chave na mão",
+      "en": "Full-service move",
+      "ru": "Переезд под ключ",
+      "uk": "Переїзд під ключ"
+    },
+    "lead": {
+      "pt": "Entrega-nos a responsabilidade e não trata de nada: levamos os materiais, embalamos, desmontamos, transportamos, montamos e colocamos tudo no lugar.",
+      "en": "Hand over the responsibility and do nothing at all: we bring the materials, pack, dismantle, transport, assemble and put everything in its place.",
+      "ru": "Вы передаёте ответственность и не занимаетесь ничем: привозим материалы, пакуем, разбираем, перевозим, собираем и расставляем по местам.",
+      "uk": "Ви передаєте відповідальність і не займаєтеся нічим: привозимо матеріали, пакуємо, розбираємо, перевозимо, збираємо й розставляємо по місцях."
+    },
+    "metaTitle": {
+      "pt": "Mudança chave na mão em Lisboa — Car-Go!",
+      "en": "Full-service moving in Lisbon — Car-Go!",
+      "ru": "Переезд под ключ в Лиссабоне — Car-Go!",
+      "uk": "Переїзд під ключ у Лісабоні — Car-Go!"
+    },
+    "metaDescription": {
+      "pt": "Mudança completa chave na mão em Lisboa e em todo o Portugal: embalagem, desmontagem, transporte, montagem e arrumação. Avaliação gratuita.",
+      "en": "A complete turnkey move in Lisbon and across Portugal: packing, dismantling, transport, assembly and unpacking. Free survey.",
+      "ru": "Полный переезд под ключ в Лиссабоне и по всей Португалии: упаковка, разборка, перевозка, сборка и расстановка. Бесплатная оценка.",
+      "uk": "Повний переїзд під ключ у Лісабоні та по всій Португалії: пакування, розбирання, перевезення, збирання й розстановка. Безкоштовна оцінка."
+    },
+    "includes": {
+      "pt": [
+        "Materiais de embalagem incluídos: caixas, filme aderente, papel, mantas e cintas",
+        "Desmontagem e montagem dos móveis nas duas moradas",
+        "Carga, transporte e descarga com equipa e equipamento próprios",
+        "Arrumação no novo espaço e recolha das embalagens"
+      ],
+      "en": [
+        "Packing materials included: boxes, stretch film, paper, blankets and straps",
+        "Dismantling and assembly of furniture at both addresses",
+        "Loading, transport and unloading with our own crew and equipment",
+        "Setting everything up in the new place and taking the packaging away"
+      ],
+      "ru": [
+        "Упаковочные материалы включены: коробки, стретч, бумага, пледы и стяжки",
+        "Разборка и сборка мебели на обоих адресах",
+        "Погрузка, перевозка и разгрузка своей бригадой и оборудованием",
+        "Расстановка на новом месте и вывоз упаковки"
+      ],
+      "uk": [
+        "Пакувальні матеріали включені: коробки, стрейч, папір, пледи та стяжки",
+        "Розбирання та збирання меблів на обох адресах",
+        "Завантаження, перевезення й розвантаження власною бригадою та обладнанням",
+        "Розстановка на новому місці й вивезення упаковки"
+      ]
+    },
+    "faq": {
+      "pt": [
+        {
+          "question": "Preciso de estar presente durante a mudança?",
+          "answer": "Basta abrir a porta no início e conferir no fim. O resto fica connosco, com uma pessoa de contacto sempre disponível."
+        },
+        {
+          "question": "Com que antecedência devo marcar?",
+          "answer": "Quanto mais cedo melhor, sobretudo em fins de semana e no fim do mês. A data fica combinada na avaliação gratuita."
+        }
+      ],
+      "en": [
+        {
+          "question": "Do I need to be there during the move?",
+          "answer": "Just open the door at the start and check at the end. The rest is on us, with one contact person available throughout."
+        },
+        {
+          "question": "How far in advance should I book?",
+          "answer": "The earlier the better, especially for weekends and the end of the month. The date is fixed during the free survey."
+        }
+      ],
+      "ru": [
+        {
+          "question": "Нужно ли мне присутствовать во время переезда?",
+          "answer": "Достаточно открыть дверь в начале и проверить в конце. Остальное на нас, с постоянным человеком на связи."
+        },
+        {
+          "question": "За сколько дней бронировать?",
+          "answer": "Чем раньше, тем лучше — особенно на выходные и конец месяца. Дату фиксируем на бесплатной оценке."
+        }
+      ],
+      "uk": [
+        {
+          "question": "Чи потрібно мені бути присутнім під час переїзду?",
+          "answer": "Достатньо відчинити двері на початку та перевірити наприкінці. Решта на нас, з постійною людиною на зв'язку."
+        },
+        {
+          "question": "За скільки днів бронювати?",
+          "answer": "Що раніше, то краще — особливо на вихідні та кінець місяця. Дату фіксуємо на безкоштовній оцінці."
+        }
+      ]
+    }
+  },
+  {
+    "order": 3,
+    "icon": "box",
+    "photos": "packing",
+    "slug": {
+      "pt": "embalagem",
+      "en": "packing",
+      "ru": "packing",
+      "uk": "packing"
+    },
+    "title": {
+      "pt": "Embalagem e preparação",
+      "en": "Packing and preparation",
+      "ru": "Упаковка и подготовка",
+      "uk": "Пакування та підготовка"
+    },
+    "cardText": {
+      "pt": "Embalamos os seus bens e preparamos móveis e eletrodomésticos para um transporte seguro. Os objetos frágeis recebem atenção especial.",
+      "en": "We pack your belongings and prepare furniture and appliances for safe transport. Fragile items get special attention.",
+      "ru": "Упакуем вещи и подготовим мебель и технику к безопасной перевозке. Хрупким предметам уделяем отдельное внимание.",
+      "uk": "Запакуємо речі та підготуємо меблі й техніку до безпечного перевезення. Крихким предметам приділяємо окрему увагу."
+    },
+    "pageTitle": {
+      "pt": "Embalagem e preparação da mudança",
+      "en": "Packing and move preparation",
+      "ru": "Упаковка и подготовка к переезду",
+      "uk": "Пакування та підготовка до переїзду"
+    },
+    "lead": {
+      "pt": "Levamos os materiais e embalamos peça a peça: loiça, roupa, quadros, eletrónica e tudo o que pede cuidado extra.",
+      "en": "We bring the materials and pack item by item: dishes, clothes, pictures, electronics and everything that needs extra care.",
+      "ru": "Привозим материалы и пакуем вещь за вещью: посуду, одежду, картины, технику и всё, что требует особого обращения.",
+      "uk": "Привозимо матеріали й пакуємо річ за річчю: посуд, одяг, картини, техніку і все, що потребує особливого поводження."
+    },
+    "metaTitle": {
+      "pt": "Embalagem para mudanças em Lisboa — Car-Go!",
+      "en": "Packing service for moves in Lisbon — Car-Go!",
+      "ru": "Упаковка вещей для переезда в Лиссабоне — Car-Go!",
+      "uk": "Пакування речей для переїзду в Лісабоні — Car-Go!"
+    },
+    "metaDescription": {
+      "pt": "Serviço de embalagem para mudanças em Lisboa: caixas, filme aderente, papel e proteção de móveis e eletrodomésticos. Tudo ou apenas o mais delicado.",
+      "en": "Packing service for moves in Lisbon: boxes, stretch film, paper and protection for furniture and appliances. Everything, or just the fragile part.",
+      "ru": "Упаковка вещей для переезда в Лиссабоне: коробки, стретч, бумага, защита мебели и техники. Можно всё, можно только хрупкое.",
+      "uk": "Пакування речей для переїзду в Лісабоні: коробки, стрейч, папір, захист меблів і техніки. Можна все, можна тільки крихке."
+    },
+    "includes": {
+      "pt": [
+        "Caixas, filme aderente, papel e fita — material incluído",
+        "Proteção de móveis, colchões e eletrodomésticos",
+        "Embalagem separada para loiça, vidros e quadros",
+        "Caixas identificadas por divisão, para abrir pela ordem certa"
+      ],
+      "en": [
+        "Boxes, stretch film, paper and tape — materials included",
+        "Protection for furniture, mattresses and appliances",
+        "Separate packing for dishes, glass and pictures",
+        "Boxes labelled by room, so you unpack in the right order"
+      ],
+      "ru": [
+        "Коробки, стретч, бумага и скотч — материалы включены",
+        "Защита мебели, матрасов и бытовой техники",
+        "Отдельная упаковка посуды, стекла и картин",
+        "Коробки подписаны по комнатам — распаковывать в нужном порядке"
+      ],
+      "uk": [
+        "Коробки, стрейч, папір і скотч — матеріали включені",
+        "Захист меблів, матраців і побутової техніки",
+        "Окреме пакування посуду, скла та картин",
+        "Коробки підписані за кімнатами — розпаковувати в потрібному порядку"
+      ]
+    },
+    "faq": {
+      "pt": [
+        {
+          "question": "Posso pedir a embalagem só de uma parte?",
+          "answer": "Sim. Muitos clientes tratam da roupa e dos livros e deixam connosco a loiça, os quadros e a eletrónica."
+        },
+        {
+          "question": "O material é cobrado à parte?",
+          "answer": "Não. O material entra no valor combinado antes de começarmos."
+        }
+      ],
+      "en": [
+        {
+          "question": "Can I ask for packing of just part of it?",
+          "answer": "Yes. Many clients handle clothes and books themselves and leave us the dishes, pictures and electronics."
+        },
+        {
+          "question": "Are the materials charged separately?",
+          "answer": "No. Materials are part of the price agreed before we start."
+        }
+      ],
+      "ru": [
+        {
+          "question": "Можно заказать упаковку только части вещей?",
+          "answer": "Да. Многие сами собирают одежду и книги, а посуду, картины и технику оставляют нам."
+        },
+        {
+          "question": "Материалы оплачиваются отдельно?",
+          "answer": "Нет. Материалы входят в сумму, которую мы называем до начала работ."
+        }
+      ],
+      "uk": [
+        {
+          "question": "Чи можна замовити пакування лише частини речей?",
+          "answer": "Так. Багато хто сам збирає одяг і книжки, а посуд, картини й техніку залишає нам."
+        },
+        {
+          "question": "Матеріали оплачуються окремо?",
+          "answer": "Ні. Матеріали входять у суму, яку ми називаємо до початку робіт."
+        }
+      ]
+    }
+  },
+  {
+    "order": 4,
+    "icon": "tools",
+    "photos": "assembly",
+    "slug": {
+      "pt": "desmontagem-montagem",
+      "en": "furniture-assembly",
+      "ru": "furniture-assembly",
+      "uk": "furniture-assembly"
+    },
+    "title": {
+      "pt": "Montagem e desmontagem de móveis",
+      "en": "Furniture assembly and dismantling",
+      "ru": "Монтаж-демонтаж мебели",
+      "uk": "Монтаж-демонтаж меблів"
+    },
+    "cardText": {
+      "pt": "Desmontamos os móveis e os equipamentos necessários antes da mudança e montamos tudo no novo espaço.",
+      "en": "We take apart furniture and any appliances that need it before the move and put everything back together at the new place.",
+      "ru": "Разберём мебель и необходимую технику перед переездом и соберём всё на новом месте.",
+      "uk": "Розберемо меблі та необхідну техніку перед переїздом і зберемо все на новому місці."
+    },
+    "pageTitle": {
+      "pt": "Montagem de móveis e pequenos reparos",
+      "en": "Furniture assembly and minor repairs",
+      "ru": "Монтаж мебели и мелкий ремонт",
+      "uk": "Монтаж меблів і дрібний ремонт"
+    },
+    "lead": {
+      "pt": "Montamos cozinha, roupeiro, cama ou estante — com instruções ou sem elas. Já agora fixamos prateleiras e ajudamos com pequenos reparos.",
+      "en": "We assemble a kitchen, wardrobe, bed or shelving unit — with the manual or without it. While we are there, we hang shelves and help with small fixes.",
+      "ru": "Соберём кухню, шкаф-купе, кровать или стеллаж — по инструкции или без неё. Заодно повесим полки и поможем с мелким ремонтом.",
+      "uk": "Зберемо кухню, шафу-купе, ліжко чи стелаж — за інструкцією або без неї. Заразом повісимо полиці й допоможемо з дрібним ремонтом."
+    },
+    "metaTitle": {
+      "pt": "Montagem de móveis em Lisboa — Car-Go!",
+      "en": "Furniture assembly in Lisbon — Car-Go!",
+      "ru": "Сборка мебели и мелкий ремонт в Лиссабоне — Car-Go!",
+      "uk": "Збирання меблів у Лісабоні — Car-Go!"
+    },
+    "metaDescription": {
+      "pt": "Montagem de móveis de qualquer complexidade em Lisboa: cozinhas, roupeiros, camas, estantes. Fixação de prateleiras e televisores, pequenos reparos.",
+      "en": "Furniture assembly of any complexity in Lisbon: kitchens, wardrobes, beds, shelving. Hanging shelves and televisions, minor repairs, packaging removed.",
+      "ru": "Сборка мебели любой сложности в Лиссабоне: кухни, шкафы, кровати, стеллажи. Навеска полок и телевизоров, мелкий ремонт, вынос упаковки.",
+      "uk": "Збирання меблів будь-якої складності в Лісабоні: кухні, шафи, ліжка, стелажі. Навішування полиць і телевізорів, дрібний ремонт, винесення пакування."
+    },
+    "includes": {
+      "pt": [
+        "Montagem e desmontagem de móveis de qualquer complexidade",
+        "Fixação de prateleiras, espelhos, televisores e varões",
+        "Pequenos reparos: retocar, apertar, trocar ferragens",
+        "Limpeza e recolha das embalagens no fim"
+      ],
+      "en": [
+        "Assembling and dismantling furniture of any complexity",
+        "Hanging shelves, mirrors, televisions and curtain rails",
+        "Minor repairs: touch up, tighten, replace fittings",
+        "Clearing and taking away the packaging afterwards"
+      ],
+      "ru": [
+        "Сборка и разборка мебели любой сложности",
+        "Навеска полок, зеркал, телевизоров, карнизов",
+        "Мелкий ремонт: подкрасить, подтянуть, заменить фурнитуру",
+        "Уборка и вынос упаковки после работы"
+      ],
+      "uk": [
+        "Збирання та розбирання меблів будь-якої складності",
+        "Навішування полиць, дзеркал, телевізорів, карнизів",
+        "Дрібний ремонт: підфарбувати, підтягнути, замінити фурнітуру",
+        "Прибирання та винесення пакування після роботи"
+      ]
+    },
+    "faq": {
+      "pt": [
+        {
+          "question": "Montam móveis comprados por mim?",
+          "answer": "Claro. Diga-nos que móveis são e quantas peças — calculamos o tempo."
+        },
+        {
+          "question": "E se faltarem peças na caixa?",
+          "answer": "Conferimos tudo antes de começar. Se faltar alguma coisa, ajudamos a tratar disso na loja e voltamos quando a peça chegar."
+        }
+      ],
+      "en": [
+        {
+          "question": "Will you assemble furniture I bought myself?",
+          "answer": "Of course. Tell us what the furniture is and how many pieces — we will work out the time."
+        },
+        {
+          "question": "What if parts are missing from the box?",
+          "answer": "We check the contents before starting. If something is missing, we help sort it with the shop and come back once the part arrives."
+        }
+      ],
+      "ru": [
+        {
+          "question": "Соберёте мебель, купленную не через вас?",
+          "answer": "Конечно. Скажите, что за мебель и сколько предметов, — посчитаем время."
+        },
+        {
+          "question": "Что если в коробке не хватает деталей?",
+          "answer": "Проверяем комплектность до начала работы. Если чего-то нет, поможем оформить недостачу в магазине и вернёмся, когда деталь придёт."
+        }
+      ],
+      "uk": [
+        {
+          "question": "Чи зберете меблі, куплені не через вас?",
+          "answer": "Звісно. Скажіть, що за меблі та скільки предметів, — порахуємо час."
+        },
+        {
+          "question": "Що робити, якщо в коробці бракує деталей?",
+          "answer": "Перевіряємо комплектність до початку роботи. Якщо чогось немає, допоможемо оформити це в магазині й повернемося, коли деталь надійде."
+        }
+      ]
+    }
+  },
+  {
+    "order": 5,
+    "icon": "movers",
+    "photos": "process",
+    "slug": {
+      "pt": "cargas-e-descargas",
+      "en": "loading",
+      "ru": "loading",
+      "uk": "loading"
+    },
+    "title": {
+      "pt": "Carga e descarga",
+      "en": "Loading and unloading",
+      "ru": "Погрузка и разгрузка",
+      "uk": "Завантаження та розвантаження"
+    },
+    "cardText": {
+      "pt": "Se já tem transporte, podemos disponibilizar só a equipa e o equipamento necessário para a carga e a descarga.",
+      "en": "If you already have transport, we can provide just the crew and the equipment needed for loading and unloading.",
+      "ru": "Если транспорт уже есть, можем предоставить только бригаду и необходимое оборудование для погрузки и разгрузки.",
+      "uk": "Якщо транспорт уже є, можемо надати тільки бригаду й необхідне обладнання для завантаження та розвантаження."
+    },
+    "pageTitle": {
+      "pt": "Carga e descarga",
+      "en": "Loading and unloading",
+      "ru": "Погрузка и разгрузка",
+      "uk": "Завантаження та розвантаження"
+    },
+    "lead": {
+      "pt": "Se o transporte já é seu, vai apenas a equipa — com porta-cargas, cintas e filme aderente.",
+      "en": "When the transport is already yours, only the crew comes — with trolleys, straps and stretch wrap of their own.",
+      "ru": "Если транспорт у вас уже есть, приедет только бригада — со своими тележками, ремнями и стрейчем.",
+      "uk": "Якщо транспорт у вас уже є, приїде тільки бригада — зі своїми візками, ременями та стрейчем."
+    },
+    "metaTitle": {
+      "pt": "Carga e descarga em Lisboa — Car-Go!",
+      "en": "Loading and unloading in Lisbon — Car-Go!",
+      "ru": "Погрузка и разгрузка в Лиссабоне — Car-Go!",
+      "uk": "Завантаження та розвантаження в Лісабоні — Car-Go!"
+    },
+    "metaDescription": {
+      "pt": "Equipa com equipamento próprio em Lisboa: carga e descarga de carrinhas, camiões e contentores, trabalho com peças pesadas e volumosas.",
+      "en": "A crew with its own equipment in Lisbon: loading and unloading vans, trucks and containers, handling heavy and oversized items.",
+      "ru": "Бригада грузчиков с оборудованием в Лиссабоне: погрузка и разгрузка машин и контейнеров, работа с тяжёлыми и негабаритными вещами.",
+      "uk": "Бригада з обладнанням у Лісабоні: завантаження й розвантаження машин, фур і контейнерів, робота з важкими та негабаритними речами."
+    },
+    "includes": {
+      "pt": [
+        "Carga e descarga de carrinhas, camiões e contentores",
+        "Trabalho com peças pesadas e volumosas",
+        "Cintas, porta-cargas, proteção de vãos e móveis",
+        "Arrumação e empilhamento em armazém"
+      ],
+      "en": [
+        "Loading and unloading vans, trucks and containers",
+        "Handling heavy and oversized items",
+        "Straps, trolleys, protection for doorways and furniture",
+        "Stacking and arranging in storage"
+      ],
+      "ru": [
+        "Погрузка и разгрузка машин, контейнеров, фур",
+        "Работа с тяжёлыми и негабаритными предметами",
+        "Ремни, тележки, защита проёмов и мебели",
+        "Складирование и штабелирование на складе"
+      ],
+      "uk": [
+        "Завантаження й розвантаження машин, контейнерів, фур",
+        "Робота з важкими та негабаритними предметами",
+        "Ремені, візки, захист прорізів і меблів",
+        "Складування та штабелювання на складі"
+      ]
+    },
+    "faq": {
+      "pt": [
+        {
+          "question": "Quantas pessoas vão?",
+          "answer": "Normalmente duas; para volumes maiores reforçamos a equipa — definimos isso na avaliação gratuita."
+        },
+        {
+          "question": "Existe um mínimo de horas?",
+          "answer": "Sim, o tempo mínimo de trabalho combinamos na avaliação: depende da zona e da hora do dia."
+        }
+      ],
+      "en": [
+        {
+          "question": "How many people will come?",
+          "answer": "Usually two; for bigger volumes we add more — we settle that during the free estimate."
+        },
+        {
+          "question": "Is there a minimum booking?",
+          "answer": "Yes, we agree the minimum working time during the estimate: it depends on the area and the time of day."
+        }
+      ],
+      "ru": [
+        {
+          "question": "Сколько человек приедет?",
+          "answer": "Обычно двое, под большой объём ставим больше — определяем на бесплатной оценке."
+        },
+        {
+          "question": "Есть ли минимальный заказ?",
+          "answer": "Да, минимальное время работы бригады обсуждаем при оценке: оно зависит от района и времени суток."
+        }
+      ],
+      "uk": [
+        {
+          "question": "Скільки людей приїде?",
+          "answer": "Зазвичай двоє, під великий обсяг ставимо більше — визначаємо на безкоштовній оцінці."
+        },
+        {
+          "question": "Чи є мінімальне замовлення?",
+          "answer": "Так, мінімальний час роботи бригади обговорюємо під час оцінки: він залежить від району й часу доби."
+        }
+      ]
+    }
+  },
+  {
+    "order": 6,
+    "icon": "truck",
+    "photos": "process",
+    "slug": {
+      "pt": "transporte-equipamentos",
+      "en": "equipment-transport",
+      "ru": "equipment-transport",
+      "uk": "equipment-transport"
+    },
+    "title": {
+      "pt": "Transporte de equipamentos",
+      "en": "Equipment transport",
+      "ru": "Перевозка оборудования",
+      "uk": "Перевезення обладнання"
+    },
+    "cardText": {
+      "pt": "Transportamos móveis grandes e pesados e equipamento de restaurantes, cafés, escritórios e lojas.",
+      "en": "We move large and heavy furniture, as well as equipment for restaurants, cafés, offices and shops.",
+      "ru": "Перевозим крупную и тяжёлую мебель, оборудование ресторанов, кафе, офисов и магазинов.",
+      "uk": "Перевозимо великі та важкі меблі, обладнання ресторанів, кафе, офісів і магазинів."
+    },
+    "pageTitle": {
+      "pt": "Transporte de equipamentos e máquinas",
+      "en": "Equipment and machinery transport",
+      "ru": "Перевозка оборудования и техники",
+      "uk": "Перевезення обладнання та техніки"
+    },
+    "lead": {
+      "pt": "Equipamento de restaurantes, cafés, lojas e escritórios: fornos, arcas, máquinas de café, servidores e mobiliário técnico.",
+      "en": "Equipment for restaurants, cafés, shops and offices: ovens, freezers, coffee machines, servers and technical furniture.",
+      "ru": "Оборудование ресторанов, кафе, магазинов и офисов: печи, морозильные лари, кофемашины, серверы и техническая мебель.",
+      "uk": "Обладнання ресторанів, кафе, магазинів і офісів: печі, морозильні лари, кавомашини, сервери та технічні меблі."
+    },
+    "metaTitle": {
+      "pt": "Transporte de equipamentos em Lisboa — Car-Go!",
+      "en": "Equipment transport in Lisbon — Car-Go!",
+      "ru": "Перевозка оборудования в Лиссабоне — Car-Go!",
+      "uk": "Перевезення обладнання в Лісабоні — Car-Go!"
+    },
+    "metaDescription": {
+      "pt": "Transporte de equipamentos pesados para restaurantes, cafés, lojas e escritórios em Lisboa: desmontagem, carga com equipamento próprio e colocação no lugar.",
+      "en": "Transport of heavy equipment for restaurants, cafés, shops and offices in Lisbon: dismantling, loading with proper gear and placement on site.",
+      "ru": "Перевозка тяжёлого оборудования для ресторанов, кафе, магазинов и офисов в Лиссабоне: разборка, погрузка с профессиональным оснащением, установка на месте.",
+      "uk": "Перевезення важкого обладнання для ресторанів, кафе, магазинів і офісів у Лісабоні: розбирання, завантаження з професійним оснащенням, встановлення на місці."
+    },
+    "includes": {
+      "pt": [
+        "Porta-cargas, cintas e mantas para peças pesadas",
+        "Desmontagem prévia quando o equipamento não passa nas portas",
+        "Carga fixada e transporte em carrinha própria",
+        "Colocação no lugar definitivo na morada de destino"
+      ],
+      "en": [
+        "Dollies, straps and blankets for heavy pieces",
+        "Dismantling first when the equipment will not fit through the doors",
+        "Secured load in our own van",
+        "Placement in its final spot at the destination"
+      ],
+      "ru": [
+        "Тележки, стяжки и пледы под тяжёлые предметы",
+        "Предварительная разборка, если техника не проходит в двери",
+        "Закреплённый груз в собственном фургоне",
+        "Установка на постоянное место на новом адресе"
+      ],
+      "uk": [
+        "Візки, стяжки та пледи під важкі предмети",
+        "Попереднє розбирання, якщо техніка не проходить у двері",
+        "Закріплений вантаж у власному фургоні",
+        "Встановлення на постійне місце на новій адресі"
+      ]
+    },
+    "faq": {
+      "pt": [
+        {
+          "question": "Trabalham fora do horário de funcionamento?",
+          "answer": "Sim. Combinamos a noite ou o fim de semana para o negócio não parar, sem alteração do valor."
+        },
+        {
+          "question": "Fazem a ligação do equipamento?",
+          "answer": "Colocamos no lugar e montamos a parte mecânica. Ligações de gás, água e eletricidade ficam para o técnico certificado."
+        }
+      ],
+      "en": [
+        {
+          "question": "Do you work outside business hours?",
+          "answer": "Yes. We agree on a night or a weekend so the business keeps running, at the same price."
+        },
+        {
+          "question": "Do you connect the equipment?",
+          "answer": "We place it and assemble the mechanical part. Gas, water and electrical connections are for a certified technician."
+        }
+      ],
+      "ru": [
+        {
+          "question": "Работаете вне часов работы заведения?",
+          "answer": "Да. Договариваемся на ночь или выходной, чтобы бизнес не останавливался, — цена та же."
+        },
+        {
+          "question": "Подключаете оборудование?",
+          "answer": "Ставим на место и собираем механическую часть. Подключение газа, воды и электрики — за сертифицированным специалистом."
+        }
+      ],
+      "uk": [
+        {
+          "question": "Чи працюєте поза годинами роботи закладу?",
+          "answer": "Так. Домовляємося на ніч або вихідний, щоб бізнес не зупинявся, — ціна та сама."
+        },
+        {
+          "question": "Чи підключаєте обладнання?",
+          "answer": "Ставимо на місце й збираємо механічну частину. Підключення газу, води та електрики — за сертифікованим фахівцем."
+        }
+      ]
+    }
+  },
+  {
+    "order": 7,
+    "icon": "office",
+    "photos": "process",
+    "slug": {
+      "pt": "mudancas-escritorios",
+      "en": "office-moves",
+      "ru": "office-moves",
+      "uk": "office-moves"
+    },
+    "title": {
+      "pt": "Escritórios e espaços comerciais",
+      "en": "Offices and commercial premises",
+      "ru": "Офисы и коммерческие объекты",
+      "uk": "Офіси та комерційні об'єкти"
+    },
+    "cardText": {
+      "pt": "Organizamos a mudança de escritórios, lojas, cafés ou restaurantes de acordo com o seu horário de funcionamento.",
+      "en": "We organise the move of an office, shop, café or restaurant around your working hours.",
+      "ru": "Организуем переезд офиса, магазина, кафе или ресторана с учётом вашего графика работы.",
+      "uk": "Організуємо переїзд офісу, магазину, кафе чи ресторану з урахуванням вашого графіка роботи."
+    },
+    "pageTitle": {
+      "pt": "Mudança de escritório, loja ou espaço comercial",
+      "en": "Office, shop and commercial moves",
+      "ru": "Переезд офиса, магазина, коммерческого помещения",
+      "uk": "Переїзд офісу, магазину, комерційного приміщення"
+    },
+    "lead": {
+      "pt": "Trabalhamos ao final do dia, à noite e ao fim de semana para o negócio não parar. Equipamento, documentos e mobiliário seguem com inventário.",
+      "en": "We work evenings, nights and weekends so the business keeps running. Equipment, documents and furniture travel with an inventory.",
+      "ru": "Работаем вечером, ночью и по выходным, чтобы бизнес не простаивал. Технику, документы и мебель перевозим по описи.",
+      "uk": "Працюємо ввечері, вночі та у вихідні, щоб бізнес не простоював. Техніку, документи й меблі перевозимо за описом."
+    },
+    "metaTitle": {
+      "pt": "Mudança de escritório e loja em Lisboa — Car-Go!",
+      "en": "Office and shop moves in Lisbon — Car-Go!",
+      "ru": "Переезд офиса и магазина в Лиссабоне — Car-Go!",
+      "uk": "Переїзд офісу та магазину в Лісабоні — Car-Go!"
+    },
+    "metaDescription": {
+      "pt": "Mudanças de escritórios, lojas e espaços comerciais em Lisboa: trabalho fora do horário, inventário, embalagem de equipamento, montagem no novo espaço.",
+      "en": "Moving offices, shops and commercial spaces in Lisbon: work outside business hours, inventory, packing of equipment, assembly at the new address.",
+      "ru": "Переезд офисов, магазинов и коммерческих помещений в Лиссабоне: работа в нерабочие часы, опись имущества, упаковка техники, сборка на новом месте.",
+      "uk": "Переїзд офісів, магазинів і комерційних приміщень у Лісабоні: робота в неробочі години, опис майна, пакування техніки, збирання на новому місці."
+    },
+    "includes": {
+      "pt": [
+        "Mudança à noite ou ao fim de semana — sem custos adicionais",
+        "Inventário dos bens e caixas marcadas por sala",
+        "Embalagem separada para equipamento e documentos",
+        "Montagem do mobiliário conforme a planta do novo espaço"
+      ],
+      "en": [
+        "Moving in the evening, at night or on weekends — no surcharge",
+        "Inventory of the assets and boxes labelled per room",
+        "Separate packing for equipment and documents",
+        "Furniture assembly and layout to the new floor plan"
+      ],
+      "ru": [
+        "Переезд вечером, ночью или в выходные — без доплат",
+        "Опись имущества и маркировка коробок по кабинетам",
+        "Отдельная упаковка техники и документов",
+        "Сборка мебели и расстановка по плану нового офиса"
+      ],
+      "uk": [
+        "Переїзд увечері, вночі або у вихідні — без доплат",
+        "Опис майна та маркування коробок за кабінетами",
+        "Окреме пакування техніки й документів",
+        "Збирання меблів і розставляння за планом нового офісу"
+      ]
+    },
+    "faq": {
+      "pt": [
+        {
+          "question": "É possível mudar numa só noite?",
+          "answer": "Na maioria dos casos sim: medimos o volume na avaliação gratuita e colocamos as pessoas e as carrinhas necessárias para abrir de manhã como sempre."
+        },
+        {
+          "question": "Trabalham com empresas?",
+          "answer": "Sim. O formato dos documentos combinamos na avaliação — diga-nos o que a contabilidade precisa."
+        }
+      ],
+      "en": [
+        {
+          "question": "Can the move happen in one night?",
+          "answer": "Usually yes: we measure the volume during the free estimate and put in as many people and vans as it takes for you to open as usual in the morning."
+        },
+        {
+          "question": "Do you work with companies?",
+          "answer": "Yes. We agree the paperwork during the estimate — tell us what your accounting needs."
+        }
+      ],
+      "ru": [
+        {
+          "question": "Можно ли переехать за одну ночь?",
+          "answer": "Чаще всего да: считаем объём на бесплатной оценке и ставим столько людей и машин, сколько нужно, чтобы утром вы открылись как обычно."
+        },
+        {
+          "question": "Работаете с юридическими лицами?",
+          "answer": "Да. Формат документов обсуждаем при оценке — скажите, что нужно вашей бухгалтерии."
+        }
+      ],
+      "uk": [
+        {
+          "question": "Чи можна переїхати за одну ніч?",
+          "answer": "Найчастіше так: рахуємо обсяг на безкоштовній оцінці й ставимо стільки людей і машин, скільки потрібно, щоб зранку ви відкрилися як завжди."
+        },
+        {
+          "question": "Чи працюєте з юридичними особами?",
+          "answer": "Так. Формат документів обговорюємо під час оцінки — скажіть, що потрібно вашій бухгалтерії."
+        }
+      ]
+    }
+  },
+  {
+    "order": 8,
+    "icon": "cart",
+    "photos": "result",
+    "slug": {
+      "pt": "entregas-e-compras",
+      "en": "delivery",
+      "ru": "delivery",
+      "uk": "delivery"
+    },
+    "title": {
+      "pt": "Compras e entregas",
+      "en": "Shopping and delivery",
+      "ru": "Покупки и доставка",
+      "uk": "Покупки та доставка"
+    },
+    "cardText": {
+      "pt": "Levantamos compras no IKEA, Leroy Merlin, Conforama, Makro, OLX e noutros locais, transportamos, levamos para dentro e, se for preciso, montamos os móveis novos.",
+      "en": "We collect purchases from IKEA, Leroy Merlin, Conforama, Makro, OLX and elsewhere, deliver them, carry them in and, if needed, assemble the new furniture.",
+      "ru": "Заберём покупки из IKEA, Leroy Merlin, Conforama, Makro, OLX и других мест, привезём и занесём, при необходимости смонтируем новую мебель.",
+      "uk": "Заберемо покупки з IKEA, Leroy Merlin, Conforama, Makro, OLX та інших місць, привеземо й занесемо, за потреби змонтуємо нові меблі."
+    },
+    "pageTitle": {
+      "pt": "Compras e entregas: IKEA, AKI, Conforama, Makro, OLX",
+      "en": "Shopping and delivery: IKEA, AKI, Conforama, Makro, OLX",
+      "ru": "Покупки и доставка: IKEA, AKI, Conforama, Makro, OLX",
+      "uk": "Покупки та доставка: IKEA, AKI, Conforama, Makro, OLX"
+    },
+    "lead": {
+      "pt": "Levantamos a encomenda na loja ou num particular, trazemos, subimos a casa e, se precisar, montamos.",
+      "en": "We collect the order from the shop or from a private seller, bring it over, carry it into the flat and assemble it if you want.",
+      "ru": "Заберём заказ из магазина или у частного продавца, привезём, занесём в квартиру и при необходимости соберём.",
+      "uk": "Заберемо замовлення з магазину або у приватного продавця, привеземо, занесемо у квартиру й за потреби зберемо."
+    },
+    "metaTitle": {
+      "pt": "Entregas do IKEA e AKI em Lisboa — Car-Go!",
+      "en": "IKEA and AKI delivery in Lisbon — Car-Go!",
+      "ru": "Доставка покупок из IKEA и AKI в Лиссабоне — Car-Go!",
+      "uk": "Доставка покупок з IKEA та AKI в Лісабоні — Car-Go!"
+    },
+    "metaDescription": {
+      "pt": "Levantamos e entregamos compras do IKEA, AKI, Conforama, Makro e do OLX em Lisboa e em Portugal: subida ao andar, montagem, recolha das embalagens.",
+      "en": "We collect and deliver purchases from IKEA, AKI, Conforama, Makro and OLX across Lisbon and Portugal: carrying upstairs, assembly, packaging taken away.",
+      "ru": "Забираем и привозим покупки из IKEA, AKI, Conforama, Makro и с OLX по Лиссабону и Португалии: подъём на этаж, сборка, вынос упаковки.",
+      "uk": "Забираємо й привозимо покупки з IKEA, AKI, Conforama, Makro та з OLX по Лісабону й Португалії: підйом на поверх, збирання, винесення пакування."
+    },
+    "includes": {
+      "pt": [
+        "Levantamento da encomenda com procuração ou fatura",
+        "Entregas do IKEA, AKI, Conforama, Makro e do OLX",
+        "Subida ao andar, também sem elevador",
+        "Montagem da compra e recolha das embalagens"
+      ],
+      "en": [
+        "Collecting the order with your authorisation or receipt",
+        "Delivery from IKEA, AKI, Conforama, Makro and OLX",
+        "Carrying up to your floor, lift or no lift",
+        "Assembling the purchase and taking the packaging away"
+      ],
+      "ru": [
+        "Получение заказа по вашей доверенности или чеку",
+        "Доставка из IKEA, AKI, Conforama, Makro и с OLX",
+        "Подъём на этаж, в том числе без лифта",
+        "Сборка покупки и вынос упаковки"
+      ],
+      "uk": [
+        "Отримання замовлення за вашою довіреністю або чеком",
+        "Доставка з IKEA, AKI, Conforama, Makro та з OLX",
+        "Підйом на поверх, зокрема без ліфта",
+        "Збирання покупки та винесення пакування"
+      ]
+    },
+    "faq": {
+      "pt": [
+        {
+          "question": "Quanto custa a entrega?",
+          "answer": "Depende do volume, da zona e do andar. Diga-nos o que levamos e de onde — indicamos o preço antes de sair."
+        },
+        {
+          "question": "Levantam artigos a vendedores particulares?",
+          "answer": "Sim, trazemos muitas compras do OLX: combinamos a hora, levantamos e entregamos em sua casa."
+        }
+      ],
+      "en": [
+        {
+          "question": "How much does delivery cost?",
+          "answer": "It depends on the volume, the area and the floor. Tell us what we are carrying and from where — we name the price before we set off."
+        },
+        {
+          "question": "Can you pick something up from a private seller?",
+          "answer": "Yes, we bring plenty of OLX purchases: we agree a time, collect the item and deliver it to you."
+        }
+      ],
+      "ru": [
+        {
+          "question": "Сколько стоит доставка?",
+          "answer": "Зависит от объёма, района и этажа. Скажите, что и откуда везём, — назовём цену до выезда."
+        },
+        {
+          "question": "Заберёте вещь у частного продавца?",
+          "answer": "Да, часто возим покупки с OLX: договариваемся о времени, забираем и привозим вам."
+        }
+      ],
+      "uk": [
+        {
+          "question": "Скільки коштує доставка?",
+          "answer": "Залежить від обсягу, району та поверху. Скажіть, що і звідки веземо, — назвемо ціну до виїзду."
+        },
+        {
+          "question": "Чи заберете річ у приватного продавця?",
+          "answer": "Так, часто возимо покупки з OLX: домовляємося про час, забираємо й привозимо вам."
+        }
+      ]
+    }
+  }
+]

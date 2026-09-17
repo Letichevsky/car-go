@@ -1,17 +1,23 @@
-import { useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Photo } from "@/components/ui/Photo";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
+import type { Locale } from "@/i18n/routing";
+import { getHome, getPhotosByCategory } from "@/lib/content";
 
 /**
  * Секция о команде: короткий рассказ и выходы к контенту — фотографии работ
  * и (позже) видео. Пока ролики не отобраны, карточка честно говорит, что они готовятся.
  */
-export function About() {
-  const t = useTranslations();
-
-  const facts = t.raw("about.facts") as { title: string; text: string }[];
+export async function About() {
+  const [t, locale] = await Promise.all([getTranslations(), getLocale()]);
+  const [home, team] = await Promise.all([
+    getHome(locale as Locale),
+    getPhotosByCategory(locale as Locale, "team", 1),
+  ]);
+  const { facts } = home.about;
+  const cover = team[0];
 
   return (
     <section id="about" className="mx-auto w-full max-w-7xl px-5 pb-14 lg:px-14 lg:pb-16">
@@ -20,12 +26,12 @@ export function About() {
           <div className="flex flex-col gap-5">
             <div className="flex flex-col gap-2">
               <h2 className="text-[1.75rem] font-bold tracking-[-0.035em] lg:text-4xl">
-                {t("about.title")}
+                {home.about.title}
               </h2>
-              <p className="text-[1.0625rem] font-semibold">{t("about.subtitle")}</p>
+              <p className="text-[1.0625rem] font-semibold">{home.about.subtitle}</p>
             </div>
             <p className="text-text-secondary text-[1.0625rem] leading-relaxed">
-              {t("about.text")}
+              {home.about.text}
             </p>
             <ul className="flex flex-col gap-3.5">
               {facts.map((fact) => (
@@ -49,12 +55,14 @@ export function About() {
               className="group border-border hover:border-info hover:shadow-card rounded-card flex cursor-pointer flex-col overflow-hidden border transition duration-300 ease-out hover:-translate-y-1.5"
             >
               <span className="bg-surface-strong block aspect-[4/3] overflow-hidden">
-                <Photo
-                  slug="img-2397"
-                  alt=""
-                  sizes="(max-width: 640px) 100vw, 22rem"
-                  className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                />
+                {cover && (
+                  <Photo
+                    photo={cover}
+                    alt=""
+                    sizes="(max-width: 640px) 100vw, 22rem"
+                    className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  />
+                )}
               </span>
               <span className="flex items-center justify-between gap-3 p-5">
                 <span className="flex flex-col gap-1">

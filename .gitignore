@@ -50,6 +50,10 @@ yarn-error.log*
 
 # генерёнка медиа-конвейера (пересоздаётся из assets/raw)
 assets/optimized/
+assets/*.zip
 
 # собранный файл дизайн-канваса — генерёнка редактора, пересобирается из .dc.html
 docs/design/concepts/car-go-homepage-directions.html
+
+# загрузки из админки (на боевом хостинге поедут во внешнее хранилище)
+/public/uploads/

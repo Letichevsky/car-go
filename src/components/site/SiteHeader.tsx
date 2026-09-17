@@ -1,4 +1,4 @@
-import { useLocale, useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
 import { LocaleSwitcher } from "@/components/site/LocaleSwitcher";
 import { MobileMenu } from "@/components/site/MobileMenu";
 import { ServicesNav } from "@/components/site/ServicesNav";
@@ -11,11 +11,18 @@ import { LogoMark } from "@/components/ui/LogoMark";
 import { PhoneText } from "@/components/ui/PhoneText";
 import { contactsPath } from "@/data/routes";
 import type { Locale } from "@/i18n/routing";
-import { contacts } from "@/lib/contacts";
+import { getServices, getSettings } from "@/lib/content";
 
-export function SiteHeader() {
-  const t = useTranslations();
-  const locale = useLocale() as Locale;
+/**
+ * Шапка серверная: список услуг она берёт из админки и раздаёт его
+ * клиентским меню — выпадающему списку и панели на телефоне.
+ */
+export async function SiteHeader() {
+  const [t, locale] = await Promise.all([getTranslations(), getLocale()]);
+  const [services, { contacts }] = await Promise.all([
+    getServices(locale as Locale),
+    getSettings(locale as Locale),
+  ]);
 
   return (
     <StickyHeader>
@@ -29,13 +36,13 @@ export function SiteHeader() {
 
         <nav className="text-text-secondary hidden items-center gap-5 text-[0.9375rem] font-medium lg:flex xl:gap-6">
           {/* У «Услуг» свой пункт: по наведению раскрывается список направлений */}
-          <ServicesNav />
+          <ServicesNav items={services} />
 
           {[
             { href: "/#works", label: t("nav.works") },
             { href: "/#how", label: t("nav.how") },
             { href: "/#faq", label: t("nav.faq") },
-            { href: contactsPath(locale), label: t("nav.contacts") },
+            { href: contactsPath(locale as Locale), label: t("nav.contacts") },
           ].map((link) => (
             <Link
               key={link.href}
@@ -60,7 +67,7 @@ export function SiteHeader() {
               <PhoneText />
             </a>
           </div>
-          <MobileMenu />
+          <MobileMenu services={services} />
         </div>
       </header>
     </StickyHeader>

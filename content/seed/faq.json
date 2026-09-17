@@ -1,0 +1,182 @@
+[
+  {
+    "order": 1,
+    "question": {
+      "pt": "Quanto custa uma mudança?",
+      "en": "How much does a move cost?",
+      "ru": "Сколько стоит переезд?",
+      "uk": "Скільки коштує переїзд?"
+    },
+    "answer": {
+      "pt": "Trabalhamos à hora. O preço depende do número de profissionais envolvidos, do valor à hora e das horas efetivamente trabalhadas.",
+      "en": "We work by the hour. The cost depends on the number of specialists involved, the hourly rate and the hours actually worked.",
+      "ru": "Мы работаем почасово. Стоимость зависит от количества задействованных специалистов, почасовой ставки и фактически отработанных часов.",
+      "uk": "Ми працюємо погодинно. Вартість залежить від кількості залучених фахівців, погодинної ставки та фактично відпрацьованих годин."
+    }
+  },
+  {
+    "order": 2,
+    "question": {
+      "pt": "Como calculam o preço?",
+      "en": "How do you calculate the cost?",
+      "ru": "Как вы рассчитываете стоимость?",
+      "uk": "Як ви розраховуєте вартість?"
+    },
+    "answer": {
+      "pt": "Antes de começar, acordamos o valor à hora e a composição da equipa. O volume de trabalho ajuda a definir quantas pessoas e que transporte vão ser precisos.",
+      "en": "Before work starts, we agree on the hourly rate and the make-up of the team. The scope of work helps us work out how many people and what transport will be needed.",
+      "ru": "Перед началом работы согласуем почасовую ставку и состав команды. Объём работ помогает определить, сколько людей и какой транспорт понадобится.",
+      "uk": "Перед початком роботи погоджуємо погодинну ставку та склад команди. Обсяг робіт допомагає визначити, скільки людей і який транспорт знадобляться."
+    }
+  },
+  {
+    "order": 3,
+    "question": {
+      "pt": "Posso pedir só o transporte?",
+      "en": "Can I book transport only?",
+      "ru": "Можно заказать только перевозку?",
+      "uk": "Можна замовити тільки перевезення?"
+    },
+    "answer": {
+      "pt": "Sim. Se precisar apenas de transporte, carga ou descarga, fazemos só os trabalhos necessários.",
+      "en": "Yes. If you only need transport, loading or unloading, we can do just the work you need.",
+      "ru": "Да. Если вам нужен только транспорт, погрузка или разгрузка — можем выполнить только необходимые работы.",
+      "uk": "Так. Якщо вам потрібен тільки транспорт, завантаження чи розвантаження — можемо виконати лише необхідні роботи."
+    }
+  },
+  {
+    "order": 4,
+    "question": {
+      "pt": "Posso pedir uma mudança chave na mão?",
+      "en": "Can I book a full-service move?",
+      "ru": "Можно заказать полный переезд под ключ?",
+      "uk": "Можна замовити повний переїзд під ключ?"
+    },
+    "answer": {
+      "pt": "Sim. Podemos assumir a responsabilidade por todo o processo: embalagem, desmontagem de móveis, carga, transporte, descarga e montagem.",
+      "en": "Yes. We can take responsibility for the whole process: packing, dismantling furniture, loading, transport, unloading and assembly.",
+      "ru": "Да. Можем взять на себя ответственность за весь процесс: упаковку, разборку мебели, погрузку, перевозку, разгрузку и сборку.",
+      "uk": "Так. Можемо взяти на себе відповідальність за весь процес: пакування, розбирання меблів, завантаження, перевезення, розвантаження та збирання."
+    }
+  },
+  {
+    "order": 5,
+    "question": {
+      "pt": "Fazem desmontagem e montagem de móveis?",
+      "en": "Do you dismantle and assemble furniture?",
+      "ru": "Вы разбираете и собираете мебель?",
+      "uk": "Ви розбираєте та збираєте меблі?"
+    },
+    "answer": {
+      "pt": "Sim. Se for preciso, desmontamos os móveis antes do transporte e voltamos a montá-los no novo espaço.",
+      "en": "Yes. Where needed, we take furniture apart before transport and put it back together at the new place.",
+      "ru": "Да. При необходимости разбираем мебель перед перевозкой и собираем её на новом месте.",
+      "uk": "Так. За потреби розбираємо меблі перед перевезенням і збираємо їх на новому місці."
+    }
+  },
+  {
+    "order": 6,
+    "question": {
+      "pt": "Fazem embalagem?",
+      "en": "Do you pack belongings?",
+      "ru": "Вы пакуете вещи?",
+      "uk": "Ви пакуєте речі?"
+    },
+    "answer": {
+      "pt": "Sim. Podemos embalar a casa toda ou só algumas categorias de bens, por exemplo os objetos frágeis.",
+      "en": "Yes. We can pack the whole apartment or just certain categories of items, such as fragile things.",
+      "ru": "Да. Можем полностью упаковать квартиру или только отдельные категории вещей, например хрупкие предметы.",
+      "uk": "Так. Можемо повністю запакувати квартиру або лише окремі категорії речей, наприклад крихкі предмети."
+    }
+  },
+  {
+    "order": 7,
+    "question": {
+      "pt": "Quantas pessoas vêm?",
+      "en": "How many people will come?",
+      "ru": "Сколько человек приедет?",
+      "uk": "Скільки людей приїде?"
+    },
+    "answer": {
+      "pt": "O número de trabalhadores depende do volume de trabalho e do ritmo pretendido para a mudança. Escolhemos a equipa para cada trabalho.",
+      "en": "The number of workers depends on the scope of work and the pace you want for the move. We put the team together for the specific job.",
+      "ru": "Количество работников зависит от объёма работ и желаемого темпа переезда. Мы подбираем команду под конкретную задачу.",
+      "uk": "Кількість працівників залежить від обсягу робіт і бажаного темпу переїзду. Ми підбираємо команду під конкретне завдання."
+    }
+  },
+  {
+    "order": 8,
+    "question": {
+      "pt": "Que carrinha usam?",
+      "en": "What van do you use?",
+      "ru": "Какой фургон вы используете?",
+      "uk": "Який фургон ви використовуєте?"
+    },
+    "answer": {
+      "pt": "Temos carrinhas de várias capacidades. Escolhemos o transporte conforme a quantidade de bens e as condições da mudança.",
+      "en": "We have vans of different sizes. We choose the vehicle to match the amount of belongings and the conditions of the move.",
+      "ru": "У нас есть фургоны разного объёма. Подбираем транспорт под количество вещей и условия переезда.",
+      "uk": "У нас є фургони різного об'єму. Підбираємо транспорт під кількість речей і умови переїзду."
+    }
+  },
+  {
+    "order": 9,
+    "question": {
+      "pt": "Trabalham fora de Lisboa?",
+      "en": "Do you work outside Lisbon?",
+      "ru": "Работаете ли вы за пределами Лиссабона?",
+      "uk": "Чи працюєте ви за межами Лісабона?"
+    },
+    "answer": {
+      "pt": "Sim. Trabalhamos em todo o Portugal, incluindo mudanças entre cidades. Temos duas equipas ativas, sediadas em Lisboa e nas Caldas da Rainha.",
+      "en": "Yes. We work throughout Portugal, including moves between cities. We have two active teams, based in Lisbon and Caldas da Rainha.",
+      "ru": "Да. Работаем по всей Португалии, включая переезды между городами. Есть две активные команды, которые базируются в Лиссабоне и Калдаш-да-Раинья.",
+      "uk": "Так. Працюємо по всій Португалії, зокрема переїзди між містами. Є дві активні команди, які базуються в Лісабоні та Калдаш-да-Раїнья."
+    }
+  },
+  {
+    "order": 10,
+    "question": {
+      "pt": "É possível fazer a mudança ao fim de semana ou num feriado?",
+      "en": "Can I move on a weekend or public holiday?",
+      "ru": "Можно ли переехать в выходной или праздник?",
+      "uk": "Чи можна переїхати у вихідний або святковий день?"
+    },
+    "answer": {
+      "pt": "Sim, trabalhamos aos fins de semana e feriados.",
+      "en": "Yes, we work on weekends and public holidays.",
+      "ru": "Да, работаем в выходные и праздники.",
+      "uk": "Так, працюємо у вихідні та свята."
+    }
+  },
+  {
+    "order": 11,
+    "question": {
+      "pt": "Transportam objetos pesados ou frágeis?",
+      "en": "Can you move heavy or fragile items?",
+      "ru": "Можно ли перевезти тяжёлые или хрупкие вещи?",
+      "uk": "Чи можна перевезти важкі або крихкі речі?"
+    },
+    "answer": {
+      "pt": "Sim. A equipa tem experiência com móveis volumosos e com objetos pesados, frágeis e fora do comum.",
+      "en": "Yes. The team has experience with bulky furniture and with heavy, fragile and non-standard items.",
+      "ru": "Да. У команды есть опыт работы с крупногабаритной мебелью, тяжёлыми, хрупкими и нестандартными предметами.",
+      "uk": "Так. Команда має досвід роботи з великогабаритними меблями, важкими, крихкими та нестандартними предметами."
+    }
+  },
+  {
+    "order": 12,
+    "question": {
+      "pt": "É possível pedir uma mudança urgente?",
+      "en": "Can I book an urgent move?",
+      "ru": "Можно ли заказать срочный переезд?",
+      "uk": "Чи можна замовити терміновий переїзд?"
+    },
+    "answer": {
+      "pt": "Sim. Aceitamos pedidos urgentes sempre que haja uma equipa disponível.",
+      "en": "Yes. We take urgent jobs whenever a team is available.",
+      "ru": "Да. Срочные заказы принимаем при наличии свободной команды.",
+      "uk": "Так. Термінові замовлення приймаємо за наявності вільної команди."
+    }
+  }
+]

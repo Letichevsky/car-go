@@ -3,11 +3,11 @@
 import { useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
-import { photos as allPhotos, srcSet } from "@/lib/photos";
-import { captionOf } from "@/data/photoCaptions";
 import { ChevronRightIcon, CloseIcon } from "@/components/ui/icons";
+import type { GalleryPhoto } from "@/lib/content";
 
 type LightboxProps = {
+  photos: GalleryPhoto[];
   /** Индекс кадра в общем наборе */
   index: number;
   onClose: () => void;
@@ -20,17 +20,15 @@ type LightboxProps = {
  * Рисуется порталом в body: у ленты есть маска по краям, а маска обрезает
  * потомков — даже с position: fixed окно оказалось бы подрезанным.
  */
-export function PhotoLightbox({ index, onClose, onChange }: LightboxProps) {
+export function PhotoLightbox({ photos, index, onClose, onChange }: LightboxProps) {
   const t = useTranslations("gallery");
   const dialog = useRef<HTMLDivElement>(null);
 
-  const photo = allPhotos[index];
-  const webp = photo.variants.filter((variant) => variant.format === "webp");
-  const caption = captionOf(photo.slug);
+  const photo = photos[index];
 
   const go = useCallback(
-    (step: number) => onChange((index + step + allPhotos.length) % allPhotos.length),
-    [index, onChange],
+    (step: number) => onChange((index + step + photos.length) % photos.length),
+    [index, onChange, photos.length],
   );
 
   useEffect(() => {
@@ -52,12 +50,14 @@ export function PhotoLightbox({ index, onClose, onChange }: LightboxProps) {
     };
   }, [go, onClose]);
 
+  if (!photo) return null;
+
   return createPortal(
     <div
       ref={dialog}
       role="dialog"
       aria-modal="true"
-      aria-label={t("title")}
+      aria-label={t("all")}
       tabIndex={-1}
       // клик мимо снимка закрывает: слушаем сам фон, а не всплытие с кнопок
       onClick={(event) => {
@@ -85,28 +85,26 @@ export function PhotoLightbox({ index, onClose, onChange }: LightboxProps) {
 
       <figure className="flex max-h-full flex-col items-center gap-3">
         <picture>
-          <source
-            type="image/avif"
-            srcSet={srcSet(photo, "avif")}
-            sizes="(max-width: 1024px) 92vw, 80vw"
-          />
+          {photo.avif ? (
+            <source type="image/avif" srcSet={photo.avif} sizes="(max-width: 1024px) 92vw, 80vw" />
+          ) : null}
           <img
-            src={webp[webp.length - 1]?.src}
-            srcSet={srcSet(photo, "webp")}
+            src={photo.src}
+            srcSet={photo.webp}
             sizes="(max-width: 1024px) 92vw, 80vw"
-            alt={t(`alt.${photo.category}`)}
+            alt={photo.alt || t(`alt.${photo.category}`)}
             className="max-h-[78vh] w-auto max-w-full object-contain"
           />
         </picture>
         {/*
           Подпись — этап переезда на кадре. В едущей ленте подписей нет, только здесь.
-          Командным снимкам ни один этап не подходит: у них остаётся один счётчик.
+          Кадрам, которым этап не подходит (команда на объекте), его в админке не ставят.
         */}
         <figcaption className="flex items-center gap-3 rounded-full bg-white/10 px-4 py-1.5 backdrop-blur">
-          {caption ? (
+          {photo.stage ? (
             <>
               <span className="text-sm font-semibold text-white lg:text-base">
-                {t(`captions.${caption}`)}
+                {t(`captions.${photo.stage}`)}
               </span>
               <span aria-hidden className="h-4 w-px bg-white/25" />
             </>
@@ -116,7 +114,7 @@ export function PhotoLightbox({ index, onClose, onChange }: LightboxProps) {
               {index + 1}
             </span>
             <span className="text-sm font-semibold text-white/55 tabular-nums lg:text-base">
-              / {allPhotos.length}
+              / {photos.length}
             </span>
           </span>
         </figcaption>

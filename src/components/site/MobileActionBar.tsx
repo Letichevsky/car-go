@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useContacts } from "@/components/site/ContactsProvider";
 import { ChatIcon, PhoneIcon } from "@/components/ui/icons";
-import { contacts } from "@/lib/contacts";
 
 /**
  * Липкая панель на телефоне: WhatsApp, звонок и главное действие под большим пальцем.
@@ -17,6 +17,7 @@ import { contacts } from "@/lib/contacts";
  */
 export function MobileActionBar({ revealFrom }: { revealFrom?: string }) {
   const t = useTranslations();
+  const contacts = useContacts();
   const [visible, setVisible] = useState(!revealFrom);
 
   useEffect(() => {

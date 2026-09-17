@@ -1,4 +1,6 @@
-import { useTranslations } from "next-intl";
+import { getLocale } from "next-intl/server";
+import type { Locale } from "@/i18n/routing";
+import { getHome } from "@/lib/content";
 import {
   AwardIcon,
   BoxIcon,
@@ -32,9 +34,10 @@ const icons = [
 ];
 const ACCENT = icons.length - 1;
 
-export function WhyUs() {
-  const t = useTranslations("why");
-  const items = t.raw("items") as { title: string; text: string }[];
+export async function WhyUs() {
+  const locale = await getLocale();
+  const { why } = await getHome(locale as Locale);
+  const items = why.items;
 
   return (
     <section
@@ -44,9 +47,9 @@ export function WhyUs() {
     >
       <Reveal from="up">
         <div className="mb-8 flex flex-col gap-2">
-          <h2 className="text-[1.75rem] font-bold tracking-[-0.035em] lg:text-4xl">{t("title")}</h2>
+          <h2 className="text-[1.75rem] font-bold tracking-[-0.035em] lg:text-4xl">{why.title}</h2>
           <p className="text-text-muted max-w-[38rem] text-[0.9375rem] leading-relaxed">
-            {t("subtitle")}
+            {why.subtitle}
           </p>
         </div>
       </Reveal>

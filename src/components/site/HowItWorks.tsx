@@ -1,4 +1,6 @@
-import { useTranslations } from "next-intl";
+import { getLocale } from "next-intl/server";
+import type { Locale } from "@/i18n/routing";
+import { getHome } from "@/lib/content";
 import { Reveal } from "@/components/ui/Reveal";
 
 /**
@@ -10,9 +12,10 @@ import { Reveal } from "@/components/ui/Reveal";
  * могут быть только `li`, да и переход цвета не пережил бы инлайновый transition
  * появления.
  */
-export function HowItWorks() {
-  const t = useTranslations("how");
-  const steps = t.raw("steps") as { title: string; text: string }[];
+export async function HowItWorks() {
+  const locale = await getLocale();
+  const { how } = await getHome(locale as Locale);
+  const steps = how.steps;
 
   return (
     <section id="how" data-analytics-zone="how" className="bg-surface border-border border-y">
@@ -20,10 +23,10 @@ export function HowItWorks() {
         <Reveal from="up">
           <div className="mb-8 flex flex-col gap-2">
             <h2 className="text-[1.75rem] font-bold tracking-[-0.035em] lg:text-4xl">
-              {t("title")}
+              {how.title}
             </h2>
             <p className="text-text-muted max-w-[38rem] text-[0.9375rem] leading-relaxed">
-              {t("subtitle")}
+              {how.subtitle}
             </p>
           </div>
         </Reveal>

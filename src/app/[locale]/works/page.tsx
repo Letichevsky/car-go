@@ -7,7 +7,7 @@ import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { Link } from "@/i18n/navigation";
 import { ArrowRightIcon } from "@/components/ui/icons";
-import { photos } from "@/lib/photos";
+import { getGalleryPhotos } from "@/lib/content";
 import { routing, type Locale } from "@/i18n/routing";
 
 export function generateStaticParams() {
@@ -35,6 +35,7 @@ export default async function WorksPage({ params }: { params: Promise<{ locale: 
   setRequestLocale(locale as Locale);
 
   const t = await getTranslations({ locale });
+  const photos = await getGalleryPhotos(locale as Locale);
 
   return (
     <>
@@ -51,11 +52,11 @@ export default async function WorksPage({ params }: { params: Promise<{ locale: 
 
         <div className="columns-2 gap-2 sm:columns-3 lg:columns-4 [&>*]:mb-2">
           {photos.map((photo, index) => (
-            <Reveal key={photo.slug} from="up" delay={(index % 6) * 60}>
+            <Reveal key={photo.id} from="up" delay={(index % 6) * 60}>
               <figure className="bg-surface-strong overflow-hidden">
                 <Photo
-                  slug={photo.slug}
-                  alt={t(`gallery.alt.${photo.category}`)}
+                  photo={photo}
+                  alt={photo.alt || t(`gallery.alt.${photo.category}`)}
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 22rem"
                   className="w-full object-cover"
                   priority={index < 4}

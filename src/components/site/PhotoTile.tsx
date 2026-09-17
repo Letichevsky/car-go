@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { getPhoto, srcSet } from "@/lib/photos";
+import type { GalleryPhoto } from "@/lib/content";
 
 /**
  * Смена кадра без вздрагивания: новый снимок сначала грузится в память,
@@ -9,7 +9,7 @@ import { getPhoto, srcSet } from "@/lib/photos";
  * поэтому ни пустого места, ни мыла из заглушки в кадре не появляется.
  */
 export function Tile({
-  slug,
+  photo,
   span,
   sizes,
   alt,
@@ -17,7 +17,7 @@ export function Tile({
   onHover,
   onSelect,
 }: {
-  slug: string;
+  photo: GalleryPhoto;
   span: string;
   sizes: string;
   alt: string;
@@ -27,22 +27,21 @@ export function Tile({
   onSelect?: () => void;
 }) {
   const frame = useRef<HTMLElement>(null);
-  const [base, setBase] = useState(slug);
-  const [incoming, setIncoming] = useState<string | null>(null);
+  const [base, setBase] = useState(photo);
+  const [incoming, setIncoming] = useState<GalleryPhoto | null>(null);
   const [axis, setAxis] = useState<"x" | "y">("x");
 
   useEffect(() => {
-    if (slug === base) return;
+    if (photo.id === base.id) return;
 
     let cancelled = false;
-    const photo = getPhoto(slug);
 
     const reveal = () => {
       if (cancelled) return;
       // длинная сторона именно у того прямоугольника, который видит человек
       const box = frame.current?.getBoundingClientRect();
       setAxis(box && box.height > box.width ? "y" : "x");
-      setIncoming(slug);
+      setIncoming(photo);
     };
 
     const loader = new Image();
@@ -54,14 +53,14 @@ export function Tile({
       fallback.sizes = sizes;
       fallback.onload = reveal;
       fallback.onerror = reveal;
-      fallback.srcset = srcSet(photo, "webp");
+      fallback.srcset = photo.webp;
     };
-    loader.srcset = srcSet(photo, "avif");
+    loader.srcset = photo.avif || photo.webp;
 
     return () => {
       cancelled = true;
     };
-  }, [slug, base, sizes]);
+  }, [photo, base.id, sizes]);
 
   const settle = useCallback(() => {
     setIncoming((current) => {
@@ -113,9 +112,15 @@ export function Tile({
         }}
         onAnimationEnd={settle}
       >
-        <TileFace slug={base} alt={incoming ? "" : alt} sizes={sizes} />
+        <TileFace photo={base} alt={incoming ? "" : alt} sizes={sizes} />
         {incoming && (
-          <TileFace key={incoming} slug={incoming} alt={alt} sizes={sizes} transform={backface} />
+          <TileFace
+            key={incoming.id}
+            photo={incoming}
+            alt={alt}
+            sizes={sizes}
+            transform={backface}
+          />
         )}
       </div>
     </figure>
@@ -128,19 +133,16 @@ export function Tile({
  * и вместо обратной стороны будет видно зеркальную переднюю.
  */
 function TileFace({
-  slug,
+  photo,
   alt,
   sizes,
   transform,
 }: {
-  slug: string;
+  photo: GalleryPhoto;
   alt: string;
   sizes: string;
   transform?: string;
 }) {
-  const photo = getPhoto(slug);
-  const webp = photo.variants.filter((variant) => variant.format === "webp");
-
   return (
     <picture
       className="absolute inset-0 block size-full"
@@ -150,10 +152,10 @@ function TileFace({
         transform,
       }}
     >
-      <source type="image/avif" srcSet={srcSet(photo, "avif")} sizes={sizes} />
+      {photo.avif ? <source type="image/avif" srcSet={photo.avif} sizes={sizes} /> : null}
       <img
-        src={webp[webp.length - 1]?.src}
-        srcSet={srcSet(photo, "webp")}
+        src={photo.src}
+        srcSet={photo.webp}
         sizes={sizes}
         alt={alt}
         loading="lazy"

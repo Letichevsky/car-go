@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Lisboa",
+    "order": 1
+  },
+  {
+    "name": "Caldas da Rainha",
+    "order": 2
+  },
+  {
+    "name": "Leiria",
+    "order": 3
+  },
+  {
+    "name": "Santarém",
+    "order": 4
+  },
+  {
+    "name": "Setúbal",
+    "order": 5
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "value": 5,
+      "suffix": "+",
+      "countFrom": 0,
+      "accent": false,
+      "label": {
+        "pt": "anos de experiência da equipa",
+        "en": "years of crew experience",
+        "ru": "лет опыта у команды",
+        "uk": "років досвіду в команди"
+      }
+    },
+    {
+      "value": 3000,
+      "suffix": "+",
+      "countFrom": 0,
+      "accent": false,
+      "label": {
+        "pt": "mudanças realizadas",
+        "en": "completed moves",
+        "ru": "выполненных переездов",
+        "uk": "виконаних переїздів"
+      }
+    },
+    {
+      "value": 0,
+      "suffix": " €",
+      "countFrom": 10000,
+      "accent": true,
+      "label": {
+        "pt": "de custos extra por escadas, fins de semana ou feriados",
+        "en": "in surcharges for stairs, weekends or holidays",
+        "ru": "доплат за лестницу, выходные и праздники",
+        "uk": "доплат за сходи, вихідні та свята"
+      }
+    },
+    {
+      "value": 400,
+      "suffix": "+",
+      "countFrom": 0,
+      "accent": false,
+      "label": {
+        "pt": "clientes satisfeitos",
+        "en": "happy customers",
+        "ru": "довольных клиентов",
+        "uk": "задоволених клієнтів"
+      }
+    }
+  ]
+}

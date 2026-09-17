@@ -1,7 +1,7 @@
-import { fallbackSrc, getPhoto, srcSet } from "@/lib/photos";
+import type { GalleryPhoto } from "@/lib/content";
 
 type PhotoProps = {
-  slug: string;
+  photo: GalleryPhoto;
   alt: string;
   /** Значение атрибута sizes — сколько места кадр занимает на каждом брейкпоинте */
   sizes: string;
@@ -11,18 +11,16 @@ type PhotoProps = {
 };
 
 /**
- * Кадр отдаётся готовыми вариантами AVIF/WebP из public/photos — без рантайм-оптимизации
+ * Кадр отдаётся готовыми вариантами AVIF/WebP из медиатеки — без рантайм-оптимизации
  * хостинга. Пока файл летит, место занимает размытая заглушка, поэтому вёрстка не прыгает.
  */
-export function Photo({ slug, alt, sizes, className, priority = false }: PhotoProps) {
-  const photo = getPhoto(slug);
-
+export function Photo({ photo, alt, sizes, className, priority = false }: PhotoProps) {
   return (
     <picture>
-      <source type="image/avif" srcSet={srcSet(photo, "avif")} sizes={sizes} />
-      <source type="image/webp" srcSet={srcSet(photo, "webp")} sizes={sizes} />
+      {photo.avif ? <source type="image/avif" srcSet={photo.avif} sizes={sizes} /> : null}
+      <source type="image/webp" srcSet={photo.webp} sizes={sizes} />
       <img
-        src={fallbackSrc(photo)}
+        src={photo.src}
         alt={alt}
         width={photo.width}
         height={photo.height}
@@ -30,11 +28,15 @@ export function Photo({ slug, alt, sizes, className, priority = false }: PhotoPr
         fetchPriority={priority ? "high" : "auto"}
         decoding="async"
         className={className}
-        style={{
-          backgroundImage: `url(${photo.lqip})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
+        style={
+          photo.lqip
+            ? {
+                backgroundImage: `url(${photo.lqip})`,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+              }
+            : undefined
+        }
       />
     </picture>
   );

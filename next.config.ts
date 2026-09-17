@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { withPayload } from "@payloadcms/next/withPayload";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin();
@@ -11,4 +12,6 @@ const nextConfig: NextConfig = {
   devIndicators: false,
 };
 
-export default withNextIntl(nextConfig);
+// Payload оборачивает конфиг снаружи: ему нужно добавить свои серверные пакеты
+// и правила сборки поверх того, что настроил next-intl
+export default withPayload(withNextIntl(nextConfig), { devBundleServerPackages: false });

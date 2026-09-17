@@ -107,12 +107,27 @@ async function processVideo(src) {
   if (!(await isFresh(src, dest))) {
     // scale: ширина максимум 1280, высота кратна 2 (иначе H.264 ругается на нечётный размер)
     await run("ffmpeg", [
-      "-y", "-i", src,
-      "-vf", "scale='min(1280,iw)':-2",
-      "-c:v", "libx264", "-preset", "slow", "-crf", "26",
-      "-profile:v", "high", "-pix_fmt", "yuv420p",
-      "-c:a", "aac", "-b:a", "96k",
-      "-movflags", "+faststart",
+      "-y",
+      "-i",
+      src,
+      "-vf",
+      "scale='min(1280,iw)':-2",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "slow",
+      "-crf",
+      "26",
+      "-profile:v",
+      "high",
+      "-pix_fmt",
+      "yuv420p",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "96k",
+      "-movflags",
+      "+faststart",
       dest,
     ]);
   }
@@ -172,7 +187,8 @@ if (withVideo && videos.length) {
 await mkdir(OUT, { recursive: true });
 await writeFile(
   join(OUT, "manifest.json"),
-  JSON.stringify({ generatedFrom: RAW, images: photoManifest, videos: videoManifest }, null, 2) + "\n",
+  JSON.stringify({ generatedFrom: RAW, images: photoManifest, videos: videoManifest }, null, 2) +
+    "\n",
 );
 
 console.log(`Готово. Описание в ${join(OUT, "manifest.json")}`);

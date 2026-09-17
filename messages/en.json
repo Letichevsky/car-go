@@ -1,8 +1,4 @@
 {
-  "meta": {
-    "title": "Car-Go! — moving and transport services in Lisbon",
-    "description": "Full-service home and office moves in Lisbon and throughout Portugal: packing, furniture assembly, delivery help. Transparent pricing, free estimate."
-  },
   "nav": {
     "services": "Services",
     "works": "Our work",
@@ -16,11 +12,6 @@
     "menu": "Menu",
     "toTop": "Back to top"
   },
-  "hero": {
-    "eyebrow": "Your calm move starts with us",
-    "title": "From your old home to your new one. No headaches.",
-    "subtitle": "We pack, dismantle, transport, unload and reassemble everything at your new place. One team, from start to finish."
-  },
   "actions": {
     "estimate": "Free estimate",
     "whatsapp": "Message on WhatsApp",
@@ -31,58 +22,11 @@
     "toContacts": "Contacts",
     "calculate": "Calculate your move"
   },
-  "price": {
-    "title": "Here's what you pay for",
-    "rowNoLift": "Building without a lift",
-    "rowWeekend": "Weekends and public holidays",
-    "zero": "€0",
-    "note": "The type of van does not affect the price: small or large, the rate is the same. Before work begins, we agree on the hourly rate and the make-up of the team.",
-    "rowEstimate": "Cost estimate",
-    "estimateFree": "free",
-    "text": "The cost depends on the number of specialists involved and the time actually worked. Before the work starts, we agree on the hourly rate and the team.",
-    "includes": [
-      "The crew's work",
-      "Equipment",
-      "Loading and transport",
-      "Dismantling, packing and assembly"
-    ]
-  },
   "services": {
     "title": "Services",
-    "homeTitle": "House and apartment moves",
-    "homeText": "We organise an apartment or office move from start to finish: packing and dismantling furniture and other interior items, loading, transport, unloading, furniture assembly, installing household appliances and fitting interior items.",
-    "officeTitle": "Offices and commercial premises",
-    "officeText": "We organise the move of an office, shop, café or restaurant around your working hours.",
-    "deliveryTitle": "Shopping and delivery",
-    "deliveryText": "We collect purchases from IKEA, Leroy Merlin, Conforama, Makro, OLX and elsewhere, deliver them, carry them in and, if needed, assemble the new furniture.",
-    "loadingTitle": "Loading and unloading",
-    "loadingText": "If you already have transport, we can provide just the crew and the equipment needed for loading and unloading.",
-    "assemblyTitle": "Furniture assembly and dismantling",
-    "assemblyText": "We take apart furniture and any appliances that need it before the move and put everything back together at the new place.",
-    "customTitle": "Something else in mind?",
-    "customText": "Describe it — we will calculate and name the price before we start.",
-    "customAction": "Message on WhatsApp",
-    "more": "Learn more",
-    "subtitle": "Don't want to organise the whole move yourself? Hand it over to us. If you only need part of the work, we'll step in wherever it's needed.",
-    "turnkeyTitle": "Full-service move",
-    "turnkeyText": "We take on the whole process. You don't have to coordinate several people and contractors — one team handles the entire move.",
-    "packingTitle": "Packing and preparation",
-    "packingText": "We pack your belongings and prepare furniture and appliances for safe transport. Fragile items get special attention.",
-    "equipmentTitle": "Equipment transport",
-    "equipmentText": "We move large and heavy furniture, as well as equipment for restaurants, cafés, offices and shops.",
-    "heading": "A full-service move — or just what you need",
-    "tagline": "Moves of any complexity: from a single appliance or piece of furniture to full-service moves of apartments, offices and other commercial premises."
-  },
-  "cta": {
-    "title": "Ready to hand your move over to us?",
-    "paragraphs": [
-      "Tell us where you're moving from and to, and what needs doing.",
-      "We'll define the scope of work, put the team together and explain how hourly payment works."
-    ],
-    "hint": "We'll get back to you shortly."
+    "more": "Learn more"
   },
   "footer": {
-    "tagline": "Moves, transport and moving crews in Lisbon and throughout Portugal.",
     "language": "Language",
     "rights": "All rights reserved."
   },
@@ -98,8 +42,6 @@
     "waPrefix": "Hello! I would like a free moving estimate. My number:"
   },
   "gallery": {
-    "title": "This is what a move looks like when we handle it",
-    "subtitle": "Packing, furniture, loading, transport and assembly — real jobs done by our team.",
     "all": "See all our work",
     "alt": {
       "team": "The Car-Go! crew on site",
@@ -121,32 +63,11 @@
     }
   },
   "about": {
-    "title": "Who will handle your move",
-    "text": "Your job is done by a trained team that knows how to handle furniture, packing, loading and difficult loads.",
     "photosTitle": "Photos of our work",
     "photosText": "Browse the full gallery",
     "videoTitle": "Videos from the job",
     "videoText": "We are picking the clips — they will appear here.",
-    "videoSoon": "Coming soon",
-    "subtitle": "Not random people from classified ads.",
-    "facts": [
-      {
-        "title": "About 7 years of experience",
-        "text": "We have been working in moving and transport for about 7 years."
-      },
-      {
-        "title": "Our own team",
-        "text": "We match the number of workers to the volume and timing of your move."
-      },
-      {
-        "title": "Our own vans",
-        "text": "We have vans of different sizes and professional equipment at our disposal."
-      },
-      {
-        "title": "4 languages",
-        "text": "Português · English · Русский · Українська"
-      }
-    ]
+    "videoSoon": "Coming soon"
   },
   "works": {
     "metaTitle": "Car-Go! work — photos of moves in Lisbon",
@@ -160,360 +81,11 @@
       "includesTitle": "What the service includes",
       "stepsTitle": "How it works",
       "faqTitle": "Frequent questions",
-      "otherTitle": "Other services",
-      "steps": [
-        {
-          "title": "Estimate",
-          "text": "We come at a time that suits you, or sort out the details on WhatsApp. We look at the volume and name the price before any work starts."
-        },
-        {
-          "title": "The job",
-          "text": "Our permanent crew arrives with its own equipment and materials. You can stay around or get on with your day."
-        },
-        {
-          "title": "Handover",
-          "text": "We go through it together: everything in place and assembled. The packaging leaves with us."
-        }
-      ]
-    },
-    "items": {
-      "home": {
-        "title": "House and apartment moves",
-        "lead": "We bring our own materials, dismantle the furniture, move everything and put it back together at the new address.",
-        "metaTitle": "House and apartment moving in Lisbon — Car-Go!",
-        "metaDescription": "Full-service home moves in Lisbon and across Portugal: packing, furniture disassembly and assembly, loading, transport and arranging. Free estimate.",
-        "includes": [
-          "Packing of belongings, dishes and appliances, stretch wrap and corner guards",
-          "Taking apart and reassembling wardrobes, beds and tables",
-          "Carrying out and loading, including buildings without a lift",
-          "Arranging everything at the new place to your plan"
-        ],
-        "faq": [
-          {
-            "q": "How far ahead should I book?",
-            "a": "Two or three days is usually enough, though end-of-month dates fill up faster. If the move is urgent, write to us and we will see what can be shifted."
-          },
-          {
-            "q": "Do I need to buy boxes and wrap?",
-            "a": "No, we bring the materials and include them in the estimate. If you already have boxes at home, we use yours."
-          }
-        ]
-      },
-      "office": {
-        "title": "Office, shop and commercial moves",
-        "lead": "We work evenings, nights and weekends so the business keeps running. Equipment, documents and furniture travel with an inventory.",
-        "metaTitle": "Office and shop moves in Lisbon — Car-Go!",
-        "metaDescription": "Moving offices, shops and commercial spaces in Lisbon: work outside business hours, inventory, packing of equipment, assembly at the new address.",
-        "includes": [
-          "Moving in the evening, at night or on weekends — no surcharge",
-          "Inventory of the assets and boxes labelled per room",
-          "Separate packing for equipment and documents",
-          "Furniture assembly and layout to the new floor plan"
-        ],
-        "faq": [
-          {
-            "q": "Can the move happen in one night?",
-            "a": "Usually yes: we measure the volume during the free estimate and put in as many people and vans as it takes for you to open as usual in the morning."
-          },
-          {
-            "q": "Do you work with companies?",
-            "a": "Yes. We agree the paperwork during the estimate — tell us what your accounting needs."
-          }
-        ]
-      },
-      "delivery": {
-        "title": "Shopping and delivery: IKEA, AKI, Conforama, Makro, OLX",
-        "lead": "We collect the order from the shop or from a private seller, bring it over, carry it into the flat and assemble it if you want.",
-        "metaTitle": "IKEA and AKI delivery in Lisbon — Car-Go!",
-        "metaDescription": "We collect and deliver purchases from IKEA, AKI, Conforama, Makro and OLX across Lisbon and Portugal: carrying upstairs, assembly, packaging taken away.",
-        "includes": [
-          "Collecting the order with your authorisation or receipt",
-          "Delivery from IKEA, AKI, Conforama, Makro and OLX",
-          "Carrying up to your floor, lift or no lift",
-          "Assembling the purchase and taking the packaging away"
-        ],
-        "faq": [
-          {
-            "q": "How much does delivery cost?",
-            "a": "It depends on the volume, the area and the floor. Tell us what we are carrying and from where — we name the price before we set off."
-          },
-          {
-            "q": "Can you pick something up from a private seller?",
-            "a": "Yes, we bring plenty of OLX purchases: we agree a time, collect the item and deliver it to you."
-          }
-        ]
-      },
-      "loading": {
-        "title": "Loading and unloading",
-        "lead": "When the transport is already yours, only the crew comes — with trolleys, straps and stretch wrap of their own.",
-        "metaTitle": "Loading and unloading in Lisbon — Car-Go!",
-        "metaDescription": "A crew with its own equipment in Lisbon: loading and unloading vans, trucks and containers, handling heavy and oversized items.",
-        "includes": [
-          "Loading and unloading vans, trucks and containers",
-          "Handling heavy and oversized items",
-          "Straps, trolleys, protection for doorways and furniture",
-          "Stacking and arranging in storage"
-        ],
-        "faq": [
-          {
-            "q": "How many people will come?",
-            "a": "Usually two; for bigger volumes we add more — we settle that during the free estimate."
-          },
-          {
-            "q": "Is there a minimum booking?",
-            "a": "Yes, we agree the minimum working time during the estimate: it depends on the area and the time of day."
-          }
-        ]
-      },
-      "assembly": {
-        "title": "Furniture assembly and minor repairs",
-        "lead": "We assemble a kitchen, wardrobe, bed or shelving unit — with the manual or without it. While we are there, we hang shelves and help with small fixes.",
-        "metaTitle": "Furniture assembly in Lisbon — Car-Go!",
-        "metaDescription": "Furniture assembly of any complexity in Lisbon: kitchens, wardrobes, beds, shelving. Hanging shelves and televisions, minor repairs, packaging removed.",
-        "includes": [
-          "Assembling and dismantling furniture of any complexity",
-          "Hanging shelves, mirrors, televisions and curtain rails",
-          "Minor repairs: touch up, tighten, replace fittings",
-          "Clearing and taking away the packaging afterwards"
-        ],
-        "faq": [
-          {
-            "q": "Will you assemble furniture I bought myself?",
-            "a": "Of course. Tell us what the furniture is and how many pieces — we will work out the time."
-          },
-          {
-            "q": "What if parts are missing from the box?",
-            "a": "We check the contents before starting. If something is missing, we help sort it with the shop and come back once the part arrives."
-          }
-        ]
-      },
-      "turnkey": {
-        "title": "Full-service move",
-        "lead": "Hand over the responsibility and do nothing at all: we bring the materials, pack, dismantle, transport, assemble and put everything in its place.",
-        "metaTitle": "Full-service moving in Lisbon — Car-Go!",
-        "metaDescription": "A complete turnkey move in Lisbon and across Portugal: packing, dismantling, transport, assembly and unpacking. Free survey.",
-        "includes": [
-          "Packing materials included: boxes, stretch film, paper, blankets and straps",
-          "Dismantling and assembly of furniture at both addresses",
-          "Loading, transport and unloading with our own crew and equipment",
-          "Setting everything up in the new place and taking the packaging away"
-        ],
-        "faq": [
-          {
-            "q": "Do I need to be there during the move?",
-            "a": "Just open the door at the start and check at the end. The rest is on us, with one contact person available throughout."
-          },
-          {
-            "q": "How far in advance should I book?",
-            "a": "The earlier the better, especially for weekends and the end of the month. The date is fixed during the free survey."
-          }
-        ]
-      },
-      "packing": {
-        "title": "Packing and move preparation",
-        "lead": "We bring the materials and pack item by item: dishes, clothes, pictures, electronics and everything that needs extra care.",
-        "metaTitle": "Packing service for moves in Lisbon — Car-Go!",
-        "metaDescription": "Packing service for moves in Lisbon: boxes, stretch film, paper and protection for furniture and appliances. Everything, or just the fragile part.",
-        "includes": [
-          "Boxes, stretch film, paper and tape — materials included",
-          "Protection for furniture, mattresses and appliances",
-          "Separate packing for dishes, glass and pictures",
-          "Boxes labelled by room, so you unpack in the right order"
-        ],
-        "faq": [
-          {
-            "q": "Can I ask for packing of just part of it?",
-            "a": "Yes. Many clients handle clothes and books themselves and leave us the dishes, pictures and electronics."
-          },
-          {
-            "q": "Are the materials charged separately?",
-            "a": "No. Materials are part of the price agreed before we start."
-          }
-        ]
-      },
-      "equipment": {
-        "title": "Equipment and machinery transport",
-        "lead": "Equipment for restaurants, cafés, shops and offices: ovens, freezers, coffee machines, servers and technical furniture.",
-        "metaTitle": "Equipment transport in Lisbon — Car-Go!",
-        "metaDescription": "Transport of heavy equipment for restaurants, cafés, shops and offices in Lisbon: dismantling, loading with proper gear and placement on site.",
-        "includes": [
-          "Dollies, straps and blankets for heavy pieces",
-          "Dismantling first when the equipment will not fit through the doors",
-          "Secured load in our own van",
-          "Placement in its final spot at the destination"
-        ],
-        "faq": [
-          {
-            "q": "Do you work outside business hours?",
-            "a": "Yes. We agree on a night or a weekend so the business keeps running, at the same price."
-          },
-          {
-            "q": "Do you connect the equipment?",
-            "a": "We place it and assemble the mechanical part. Gas, water and electrical connections are for a certified technician."
-          }
-        ]
-      }
+      "otherTitle": "Other services"
     }
   },
-  "stats": {
-    "yearsLabel": "years of crew experience",
-    "movesLabel": "completed moves",
-    "extrasLabel": "in surcharges for stairs, weekends or holidays",
-    "clientsLabel": "happy customers"
-  },
-  "why": {
-    "title": "Why people trust us with their move",
-    "subtitle": "What you get when the move is ours to run.",
-    "items": [
-      {
-        "title": "An experienced team",
-        "text": "About 7 years of working with moves, transport, furniture and difficult loads."
-      },
-      {
-        "title": "Careful packing",
-        "text": "We use the right materials and pay special attention to fragile and valuable items."
-      },
-      {
-        "title": "Safe transport",
-        "text": "We distribute and secure the load properly inside the vehicle."
-      },
-      {
-        "title": "Difficult jobs are our job too",
-        "text": "Bulky furniture, safes, pianos, aquariums, restaurant equipment and other heavy or awkward items."
-      },
-      {
-        "title": "A team sized to your move",
-        "text": "The number of workers depends on the volume and the pace you want."
-      },
-      {
-        "title": "Our own transport",
-        "text": "We have vans of different sizes and can pick the right one."
-      },
-      {
-        "title": "Moves all over Portugal",
-        "text": "We don't only work in Lisbon."
-      },
-      {
-        "title": "One contractor",
-        "text": "Packing, furniture, loading, transport, unloading and assembly can all be done by one team."
-      }
-    ]
-  },
-  "how": {
-    "title": "From the first message to your new home",
-    "subtitle": "You don't have to organise everything yourself. We take the work on, step by step.",
-    "steps": [
-      {
-        "title": "You tell us about the move",
-        "text": "Send us the addresses and tell us what needs moving and what extra work is needed."
-      },
-      {
-        "title": "We define the scope",
-        "text": "We check the volume of belongings, the furniture, floors, lifts, distance and any extra tasks."
-      },
-      {
-        "title": "We agree on the team and rate",
-        "text": "We pick the number of workers and the transport needed. Before work starts, we agree on the hourly rate."
-      },
-      {
-        "title": "We prepare",
-        "text": "Where needed, we pack your belongings, dismantle furniture and get everything ready for transport."
-      },
-      {
-        "title": "We transport",
-        "text": "We load, secure the cargo firmly, drive it over and unload at the new address."
-      },
-      {
-        "title": "We assemble",
-        "text": "We put the furniture together and complete the work to the agreed scope."
-      }
-    ]
-  },
-  "promise": {
-    "title": "You hand over the responsibility. We take care of the rest.",
-    "points": [
-      "One team from start to finish",
-      "Our own vans and equipment",
-      "Furniture dismantling and packing, loading, unloading and assembly, as needed",
-      "Hourly payment for the work actually done"
-    ],
-    "paragraphs": [
-      "No need to look for packers, movers, transport and assemblers separately.",
-      "Tell us what needs moving — we'll put together the team, the transport and the work required.",
-      "Before work starts, we agree on the hourly rate and the make-up of the team."
-    ],
-    "hint": "We'll reply as soon as possible."
-  },
-  "reviews": {
-    "title": "Clients trust us with their moves",
-    "subtitle": "For us, a good move is one where the client doesn't have to worry about every box and every detail.",
-    "items": []
-  },
-  "areas": {
-    "title": "Where we work",
-    "all": "and all of Portugal",
-    "note": "Outside the Lisbon area the terms are agreed during the free survey.",
-    "heading": "Lisbon and all of Portugal",
-    "lead": [
-      "There are two active teams: Lisbon and Caldas da Rainha.",
-      "We work in Lisbon, Caldas da Rainha and other cities across Portugal.",
-      "We can organise moves between cities and long-distance transport."
-    ],
-    "otherCityTitle": "Moving to another city?",
-    "otherCityText": "Tell us the addresses and the scope of work — we'll find the right team and transport."
-  },
   "faq": {
-    "title": "Frequently asked questions",
-    "items": [
-      {
-        "q": "How much does a move cost?",
-        "a": "We work by the hour. The cost depends on the number of specialists involved, the hourly rate and the hours actually worked."
-      },
-      {
-        "q": "How do you calculate the cost?",
-        "a": "Before work starts, we agree on the hourly rate and the make-up of the team. The scope of work helps us work out how many people and what transport will be needed."
-      },
-      {
-        "q": "Can I book transport only?",
-        "a": "Yes. If you only need transport, loading or unloading, we can do just the work you need."
-      },
-      {
-        "q": "Can I book a full-service move?",
-        "a": "Yes. We can take responsibility for the whole process: packing, dismantling furniture, loading, transport, unloading and assembly."
-      },
-      {
-        "q": "Do you dismantle and assemble furniture?",
-        "a": "Yes. Where needed, we take furniture apart before transport and put it back together at the new place."
-      },
-      {
-        "q": "Do you pack belongings?",
-        "a": "Yes. We can pack the whole apartment or just certain categories of items, such as fragile things."
-      },
-      {
-        "q": "How many people will come?",
-        "a": "The number of workers depends on the scope of work and the pace you want for the move. We put the team together for the specific job."
-      },
-      {
-        "q": "What van do you use?",
-        "a": "We have vans of different sizes. We choose the vehicle to match the amount of belongings and the conditions of the move."
-      },
-      {
-        "q": "Do you work outside Lisbon?",
-        "a": "Yes. We work throughout Portugal, including moves between cities. We have two active teams, based in Lisbon and Caldas da Rainha."
-      },
-      {
-        "q": "Can I move on a weekend or public holiday?",
-        "a": "Yes, we work on weekends and public holidays."
-      },
-      {
-        "q": "Can you move heavy or fragile items?",
-        "a": "Yes. The team has experience with bulky furniture and with heavy, fragile and non-standard items."
-      },
-      {
-        "q": "Can I book an urgent move?",
-        "a": "Yes. We take urgent jobs whenever a team is available."
-      }
-    ]
+    "title": "Frequently asked questions"
   },
   "consent": {
     "title": "Cookies",
@@ -532,5 +104,12 @@
     "scheduleText": "We agree the day and time with you. Weekends and public holidays included, at the same price.",
     "languagesTitle": "Languages",
     "languagesText": "Português · English · Русский · Українська"
+  },
+  "notFound": {
+    "title": "This page doesn't exist",
+    "text": "The address may have a typo, or the page has moved. Here is where to go next.",
+    "home": "Go to the homepage",
+    "contacts": "Get in touch",
+    "services": "Maybe you need one of these"
   }
 }
