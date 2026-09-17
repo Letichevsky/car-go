@@ -84,6 +84,11 @@
       "otherTitle": "Outros serviços"
     }
   },
+  "cityPages": {
+    "featuresTitle": "O que temos em conta aqui",
+    "districtsTitle": "Bairros e arredores",
+    "otherTitle": "Outras cidades"
+  },
   "faq": {
     "title": "Perguntas frequentes"
   },

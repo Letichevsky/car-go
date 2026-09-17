@@ -13,15 +13,21 @@ import { pushEvent, zoneOf, type PageType } from "@/lib/analytics";
  * на каждой ссылке. Секции остаются серверными, в бандл не уезжает ничего лишнего,
  * а ссылки, которые заказчик когда-нибудь вставит из админки, отследятся сами.
  *
- * Адреса услуг приходят пропсом: они ведутся в админке, а компонент клиентский,
- * и тянуть в браузер конфиг Payload ради типа страницы незачем.
+ * Адреса услуг и городов приходят пропсом: они ведутся в админке, а компонент
+ * клиентский, и тянуть в браузер конфиг Payload ради типа страницы незачем.
  */
-export function AnalyticsClient({ serviceSlugs }: { serviceSlugs: string[] }) {
+export function AnalyticsClient({
+  serviceSlugs,
+  citySlugs,
+}: {
+  serviceSlugs: string[];
+  citySlugs: string[];
+}) {
   const pathname = usePathname();
   const lastPath = useRef<string | null>(null);
   // считаем при отрисовке: в зависимостях эффекта тогда две строки, а не массив,
   // который у каждого рендера новый
-  const { locale, type } = describe(pathname, serviceSlugs);
+  const { locale, type } = describe(pathname, serviceSlugs, citySlugs);
 
   // Переходы в App Router клиентские: обычного page_view у GTM не будет, шлём свой
   useEffect(() => {
@@ -74,7 +80,11 @@ export function AnalyticsClient({ serviceSlugs }: { serviceSlugs: string[] }) {
   return null;
 }
 
-function describe(pathname: string, serviceSlugs: string[]): { locale: Locale; type: PageType } {
+function describe(
+  pathname: string,
+  serviceSlugs: string[],
+  citySlugs: string[],
+): { locale: Locale; type: PageType } {
   const [first = "", second = ""] = pathname.replace(/^\//, "").split("/");
   const locale = (routing.locales as readonly string[]).includes(first)
     ? (first as Locale)
@@ -84,5 +94,6 @@ function describe(pathname: string, serviceSlugs: string[]): { locale: Locale; t
   if (second === worksSlug) return { locale, type: "works" };
   if (second === contactsSlugs[locale]) return { locale, type: "contacts" };
   if (serviceSlugs.includes(second)) return { locale, type: "service" };
+  if (citySlugs.includes(second)) return { locale, type: "city" };
   return { locale, type: "other" };
 }

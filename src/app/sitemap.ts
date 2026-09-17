@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { routing, type Locale } from "@/i18n/routing";
 import { contactsSlugs, worksSlug } from "@/data/routes";
-import { getServiceRoutes } from "@/lib/content";
+import { getCityRoutes, getServiceRoutes } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
 
 /**
@@ -12,7 +12,7 @@ import { siteUrl } from "@/lib/site";
 type Entry = { path: (locale: Locale) => string; priority: number };
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const services = await getServiceRoutes();
+  const [services, cities] = await Promise.all([getServiceRoutes(), getCityRoutes()]);
 
   const pages: Entry[] = [
     { path: () => "", priority: 1 },
@@ -20,6 +20,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: () => `/${worksSlug}`, priority: 0.6 },
     ...services.map((service) => ({
       path: (locale: Locale) => `/${service.slugs[locale]}`,
+      priority: 0.8,
+    })),
+    // страницы городов — под локальный поиск, вес как у услуг
+    ...cities.map((city) => ({
+      path: (locale: Locale) => `/${city.slugs[locale]}`,
       priority: 0.8,
     })),
   ];

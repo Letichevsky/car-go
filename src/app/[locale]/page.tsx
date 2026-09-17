@@ -24,7 +24,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   const [faq, cities, home, settings] = await Promise.all([
     getFaq(locale as Locale),
-    getCities(),
+    getCities(locale as Locale),
     getHome(locale as Locale),
     getSettings(locale as Locale),
   ]);
@@ -54,7 +54,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         : {}),
       url: `${siteUrl}/${locale}`,
       areaServed: [
-        ...cities.map((city) => ({ "@type": "City", name: city })),
+        ...cities.map((city) => ({ "@type": "City", name: city.name })),
         { "@type": "Country", name: "Portugal" },
       ],
       availableLanguage: ["pt", "en", "ru", "uk"],

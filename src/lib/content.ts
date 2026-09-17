@@ -31,16 +31,99 @@ export async function getFaq(locale: Locale): Promise<FaqItem[]> {
   return docs.map((doc) => ({ question: doc.question, answer: doc.answer }));
 }
 
-export async function getCities(): Promise<string[]> {
+/** Плашка города: у части городов есть своя страница, тогда плашка ведёт на неё */
+export type CityChip = { name: string; slug: string | null };
+
+export async function getCities(locale: Locale): Promise<CityChip[]> {
   const payload = await cms();
   const { docs } = await payload.find({
     collection: "cities",
+    locale,
     sort: "order",
     limit: 50,
     depth: 0,
   });
 
-  return docs.map((doc) => doc.name);
+  return docs.map((doc) => ({ name: doc.name, slug: doc.slug || null }));
+}
+
+/** Всё, что нужно странице города */
+export type CityDetails = {
+  id: string;
+  name: string;
+  slug: string;
+  pageTitle: string;
+  lead: string;
+  paragraphs: string[];
+  /** Районы и окрестности — названия одни на всех языках */
+  districts: string[];
+  features: { title: string; text: string }[];
+  metaTitle: string;
+  metaDescription: string;
+};
+
+export async function getCity(locale: Locale, slug: string): Promise<CityDetails | undefined> {
+  const payload = await cms();
+  const { docs } = await payload.find({
+    collection: "cities",
+    locale,
+    where: { slug: { equals: slug } },
+    limit: 1,
+    depth: 0,
+  });
+
+  const doc = docs[0];
+  if (!doc?.slug) return undefined;
+
+  // у города со страницей заполнены не все поля сразу: пустые секции страница не рисует
+  return {
+    id: String(doc.id),
+    name: doc.name,
+    slug: doc.slug,
+    pageTitle: doc.pageTitle || doc.name,
+    lead: doc.lead ?? "",
+    paragraphs: (doc.paragraphs ?? []).map((row) => row.text),
+    districts: (doc.districts ?? []).map((row) => row.name),
+    features: (doc.features ?? []).map((row) => ({ title: row.title, text: row.text })),
+    metaTitle: doc.metaTitle || doc.pageTitle || doc.name,
+    metaDescription: doc.metaDescription ?? "",
+  };
+}
+
+/** Адреса страниц городов на всех языках — для маршрутов, hreflang и карты сайта */
+export type CityRoute = { id: string; slugs: Record<Locale, string> };
+
+export async function getCityRoutes(): Promise<CityRoute[]> {
+  const payload = await cms();
+
+  // те же четыре запроса вместо `locale: "all"`, что и у услуг, и по той же причине
+  const perLocale = await Promise.all(
+    routing.locales.map(async (locale) => {
+      const { docs } = await payload.find({
+        collection: "cities",
+        locale,
+        sort: "order",
+        limit: 50,
+        depth: 0,
+      });
+      return { locale, docs };
+    }),
+  );
+
+  const base = perLocale.find((entry) => entry.locale === routing.defaultLocale)?.docs ?? [];
+
+  // без адреса город остаётся плашкой: страницы у него нет
+  return base
+    .filter((doc) => Boolean(doc.slug))
+    .map((doc) => ({
+      id: String(doc.id),
+      slugs: Object.fromEntries(
+        perLocale.map(({ locale, docs }) => [
+          locale,
+          docs.find((item) => item.id === doc.id)?.slug || doc.slug,
+        ]),
+      ) as Record<Locale, string>,
+    }));
 }
 
 export type StatItem = {

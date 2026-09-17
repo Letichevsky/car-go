@@ -10,7 +10,7 @@ import { AnchorScroll } from "@/components/site/AnchorScroll";
 import { ContactsProvider } from "@/components/site/ContactsProvider";
 import { BackToTop } from "@/components/site/BackToTop";
 import { gtmId } from "@/lib/analytics";
-import { getHome, getServiceRoutes, getSettings } from "@/lib/content";
+import { getCityRoutes, getHome, getServiceRoutes, getSettings } from "@/lib/content";
 import { routing, type Locale } from "@/i18n/routing";
 import { siteUrl } from "@/lib/site";
 import "../globals.css";
@@ -66,12 +66,14 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale as Locale);
 
-  // трекеру нужен список адресов услуг, чтобы отличать страницу услуги от чужого адреса
-  const [serviceRoutes, settings] = await Promise.all([
+  // трекеру нужны адреса услуг и городов: по ним он отличает эти страницы от чужих адресов
+  const [serviceRoutes, cityRoutes, settings] = await Promise.all([
     getServiceRoutes(),
+    getCityRoutes(),
     getSettings(locale as Locale),
   ]);
   const serviceSlugs = serviceRoutes.map((route) => route.slugs[locale as Locale]);
+  const citySlugs = cityRoutes.map((route) => route.slugs[locale as Locale]);
 
   return (
     // data-scroll-behavior: у нас scroll-behavior: smooth, и без этого атрибута
@@ -95,7 +97,7 @@ export default async function LocaleLayout({
           <BackToTop />
           {gtmId ? <ConsentBanner /> : null}
         </NextIntlClientProvider>
-        <AnalyticsClient serviceSlugs={serviceSlugs} />
+        <AnalyticsClient serviceSlugs={serviceSlugs} citySlugs={citySlugs} />
         <AnchorScroll />
       </body>
     </html>

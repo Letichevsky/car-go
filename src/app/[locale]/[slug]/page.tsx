@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { CityPage } from "@/components/pages/CityPage";
 import { ContactsPage } from "@/components/pages/ContactsPage";
 import { ServicePage } from "@/components/pages/ServicePage";
 import type { Locale } from "@/i18n/routing";
-import { getService } from "@/lib/content";
-import { allRouteParams, alternatesFor, resolveRoute } from "@/lib/routes";
+import { getCity, getService } from "@/lib/content";
+import { allRouteParams, alternatesFor, resolveRoute, type PageRoute } from "@/lib/routes";
 
 /**
  * Один маршрут на все локализованные страницы верхнего уровня.
@@ -31,10 +32,7 @@ export async function generateMetadata({
 
   const languages = await alternatesFor(route);
 
-  const meta =
-    route.kind === "contacts"
-      ? await contactsMeta(locale)
-      : await serviceMeta(locale as Locale, slug);
+  const meta = await metaFor(route.kind, locale as Locale, slug);
   if (!meta) return {};
 
   return {
@@ -45,14 +43,14 @@ export async function generateMetadata({
   };
 }
 
-async function contactsMeta(locale: string) {
-  const t = await getTranslations({ locale, namespace: "contactsPage" });
-  return { title: t("metaTitle"), description: t("metaDescription") };
-}
+async function metaFor(kind: PageRoute["kind"], locale: Locale, slug: string) {
+  if (kind === "contacts") {
+    const t = await getTranslations({ locale, namespace: "contactsPage" });
+    return { title: t("metaTitle"), description: t("metaDescription") };
+  }
 
-async function serviceMeta(locale: Locale, slug: string) {
-  const service = await getService(locale, slug);
-  return service ? { title: service.metaTitle, description: service.metaDescription } : undefined;
+  const page = kind === "service" ? await getService(locale, slug) : await getCity(locale, slug);
+  return page ? { title: page.metaTitle, description: page.metaDescription } : undefined;
 }
 
 export default async function LocalizedPage({ params }: { params: Promise<PageParams> }) {
@@ -64,9 +62,8 @@ export default async function LocalizedPage({ params }: { params: Promise<PagePa
   const route = await resolveRoute(locale as Locale, slug);
   if (!route) notFound();
 
-  return route.kind === "contacts" ? (
-    <ContactsPage locale={locale as Locale} />
-  ) : (
-    <ServicePage locale={locale as Locale} slug={slug} />
-  );
+  if (route.kind === "contacts") return <ContactsPage locale={locale as Locale} />;
+  if (route.kind === "city") return <CityPage locale={locale as Locale} slug={slug} />;
+
+  return <ServicePage locale={locale as Locale} slug={slug} />;
 }

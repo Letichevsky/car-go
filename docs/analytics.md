@@ -48,7 +48,7 @@ NEXT_PUBLIC_GTM_ID=GTM-XXXXXXX
 `services`, `service-page`, `contacts-page`, `areas`, `faq`. Значение берётся из атрибута
 `data-analytics-zone` ближайшей секции, так что новые блоки размечаются одной строкой.
 
-**`page_type`** — `home`, `service`, `contacts`, `works`, `other`.
+**`page_type`** — `home`, `service`, `city` (страница города под локальный поиск), `contacts`, `works`, `other`.
 
 Клики отслеживаются делегированием: один слушатель на весь документ. Это значит, что
 любая ссылка на телефон или WhatsApp — включая те, что заказчик когда-нибудь вставит

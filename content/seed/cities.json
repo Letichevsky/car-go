@@ -1,22 +1,597 @@
 [
   {
     "name": "Lisboa",
-    "order": 1
+    "order": 1,
+    "slug": {
+      "pt": "mudancas-lisboa",
+      "en": "moving-lisbon",
+      "ru": "moving-lisbon",
+      "uk": "moving-lisbon"
+    },
+    "districts": [
+      "Alfama",
+      "Baixa",
+      "Chiado",
+      "Bairro Alto",
+      "Graça",
+      "Príncipe Real",
+      "Campo de Ourique",
+      "Alvalade",
+      "Areeiro",
+      "Benfica",
+      "Belém",
+      "Parque das Nações",
+      "Lumiar",
+      "Olivais"
+    ],
+    "pageTitle": {
+      "pt": "Mudanças em Lisboa",
+      "en": "Moving services in Lisbon",
+      "ru": "Переезды в Лиссабоне",
+      "uk": "Переїзди в Лісабоні"
+    },
+    "lead": {
+      "pt": "Mudanças de casas, apartamentos e escritórios em toda a Lisboa: equipa, carrinha, embalagem e montagem. A avaliação é gratuita e marcamos à hora que lhe der jeito.",
+      "en": "House, apartment and office moves across Lisbon: crew, van, packing and assembly. The estimate is free and we come at a time that suits you.",
+      "ru": "Квартирные, домашние и офисные переезды по всему Лиссабону: бригада, фургон, упаковка и сборка. Оценка бесплатная, приезжаем в удобное вам время.",
+      "uk": "Квартирні, домашні та офісні переїзди по всьому Лісабону: бригада, фургон, пакування і збирання. Оцінка безкоштовна, приїжджаємо в зручний для вас час."
+    },
+    "paragraphs": {
+      "pt": [
+        "Lisboa é a nossa cidade: é aqui que está a equipa principal, por isso encontramos data depressa e conhecemos os prédios, as ruas e as horas em que vale a pena carregar.",
+        "Trabalhamos à hora — o valor e a composição da equipa ficam combinados antes de começar. Prédio sem elevador, fim de semana ou feriado não acrescentam nada ao preço, e o tamanho da carrinha também não."
+      ],
+      "en": [
+        "Lisbon is our home city — the main crew is based here, so we usually find a date quickly and we know the buildings, the streets and the hours worth loading in.",
+        "We work by the hour: the rate and the size of the crew are agreed before we start. A building with no lift, a weekend or a public holiday adds nothing to the price, and neither does the size of the van."
+      ],
+      "ru": [
+        "Лиссабон — наш домашний город: здесь работает основная бригада, поэтому дату находим быстро, а дома, улицы и часы, когда стоит грузить, знаем наизусть.",
+        "Работаем по часам: ставку и состав бригады согласуем до начала работ. Дом без лифта, выходной или праздник ничего не добавляют к цене, размер фургона — тоже."
+      ],
+      "uk": [
+        "Лісабон — наше домашнє місто: тут працює основна бригада, тому дату знаходимо швидко, а будинки, вулиці й години, коли варто вантажити, знаємо напам'ять.",
+        "Працюємо погодинно: ставку і склад бригади узгоджуємо до початку робіт. Будинок без ліфта, вихідний чи свято нічого не додають до ціни, розмір фургона — теж."
+      ]
+    },
+    "features": {
+      "pt": [
+        {
+          "title": "Ruas estreitas do centro histórico",
+          "text": "Em Alfama, no Bairro Alto ou na Graça deixamos a carrinha onde ela passa mesmo e fazemos percursos curtos a pé. O caminho fica decidido na avaliação, muito antes do dia da mudança."
+        },
+        {
+          "title": "Prédios sem elevador",
+          "text": "Um quinto andar por escadas antigas é trabalho do dia a dia: conta pelas mesmas horas e não leva suplemento por andares."
+        },
+        {
+          "title": "Estacionamento e hora de saída",
+          "text": "O lugar para a carrinha fica combinado à partida e escolhemos a hora de maneira a não apanhar as pontes e as avenidas no pico da manhã."
+        }
+      ],
+      "en": [
+        {
+          "title": "Narrow streets in the old town",
+          "text": "In Alfama, Bairro Alto or Graça we park where the van actually fits and carry in short runs. The route is worked out during the estimate, long before moving day."
+        },
+        {
+          "title": "Buildings without a lift",
+          "text": "A fifth floor up an old staircase is everyday work for us: it counts as the same hours, with no surcharge for floors."
+        },
+        {
+          "title": "Parking and the hour we start",
+          "text": "We agree the spot for the van in advance and pick a time that keeps us off the bridges and main avenues at the morning peak."
+        }
+      ],
+      "ru": [
+        {
+          "title": "Узкие улицы старого города",
+          "text": "В Алфаме, Байру-Алту и Граса ставим фургон там, где он действительно проедет, и носим короткими плечами. Маршрут продумываем на оценке, задолго до дня переезда."
+        },
+        {
+          "title": "Дома без лифта",
+          "text": "Пятый этаж по старой лестнице — обычная для нас работа: считается теми же часами, надбавки за этажи нет."
+        },
+        {
+          "title": "Парковка и время выезда",
+          "text": "Место под фургон согласуем заранее, а время подбираем так, чтобы не стоять на мостах и проспектах в утренний час пик."
+        }
+      ],
+      "uk": [
+        {
+          "title": "Вузькі вулиці старого міста",
+          "text": "В Алфамі, Байру-Алту та Грасі ставимо фургон там, де він справді проїде, і носимо короткими плечима. Маршрут продумуємо на оцінці, задовго до дня переїзду."
+        },
+        {
+          "title": "Будинки без ліфта",
+          "text": "П'ятий поверх старими сходами — звична для нас робота: рахується тими самими годинами, надбавки за поверхи немає."
+        },
+        {
+          "title": "Паркування та час виїзду",
+          "text": "Місце для фургона узгоджуємо заздалегідь, а час підбираємо так, щоб не стояти на мостах і проспектах у ранкову годину пік."
+        }
+      ]
+    },
+    "metaTitle": {
+      "pt": "Mudanças em Lisboa — Car-Go!",
+      "en": "Moving services in Lisbon — Car-Go!",
+      "ru": "Переезды в Лиссабоне — Car-Go!",
+      "uk": "Переїзди в Лісабоні — Car-Go!"
+    },
+    "metaDescription": {
+      "pt": "Mudanças de casa e de escritório em Lisboa: equipa, carrinha, embalagem, desmontagem e montagem de móveis. Avaliação gratuita, trabalho à hora combinada.",
+      "en": "House and office moves in Lisbon: crew, van, packing, furniture dismantling and assembly. Free estimate, hourly rate agreed before we start.",
+      "ru": "Квартирные и офисные переезды в Лиссабоне: бригада, фургон, упаковка, разборка и сборка мебели. Бесплатная оценка, почасовая ставка по договорённости.",
+      "uk": "Квартирні та офісні переїзди в Лісабоні: бригада, фургон, пакування, розбирання та збирання меблів. Безкоштовна оцінка, погодинна ставка за домовленістю."
+    }
   },
   {
     "name": "Caldas da Rainha",
-    "order": 2
+    "order": 2,
+    "slug": {
+      "pt": "mudancas-caldas-da-rainha",
+      "en": "moving-caldas-da-rainha",
+      "ru": "moving-caldas-da-rainha",
+      "uk": "moving-caldas-da-rainha"
+    },
+    "districts": [
+      "Óbidos",
+      "Foz do Arelho",
+      "São Martinho do Porto",
+      "Nadadouro",
+      "Salir do Porto",
+      "Alfeizerão",
+      "Bombarral",
+      "Peniche"
+    ],
+    "pageTitle": {
+      "pt": "Mudanças nas Caldas da Rainha",
+      "en": "Moving services in Caldas da Rainha",
+      "ru": "Переезды в Калдаш-да-Раинья",
+      "uk": "Переїзди в Калдаш-да-Раїнья"
+    },
+    "lead": {
+      "pt": "Mudanças de casas e apartamentos nas Caldas da Rainha e à volta: equipa própria na cidade, carrinha, embalagem e montagem. Avaliação gratuita.",
+      "en": "House and apartment moves in Caldas da Rainha and the surrounding area: our own crew in town, van, packing and assembly. Free estimate.",
+      "ru": "Квартирные и домашние переезды в Калдаш-да-Раинья и окрестностях: своя бригада в городе, фургон, упаковка и сборка. Оценка бесплатная.",
+      "uk": "Квартирні та домашні переїзди в Калдаш-да-Раїнья й околицях: власна бригада в місті, фургон, пакування і збирання. Оцінка безкоштовна."
+    },
+    "paragraphs": {
+      "pt": [
+        "Temos uma segunda equipa a viver nas Caldas, por isso não vem ninguém de longe: chegamos à hora combinada e a deslocação não pesa no orçamento.",
+        "Fazemos mudanças dentro da cidade, para as aldeias e praias à volta e também para Lisboa. O valor à hora e a equipa ficam combinados antes de começar."
+      ],
+      "en": [
+        "Our second crew lives in Caldas, so nobody has to drive down from Lisbon: we arrive at the agreed time and travel doesn't weigh on the quote.",
+        "We move homes within the town, out to the villages and beaches nearby, and to Lisbon as well. The hourly rate and the crew are agreed before we start."
+      ],
+      "ru": [
+        "В Калдаш живёт наша вторая бригада, поэтому никто не едет сюда из Лиссабона: приезжаем к согласованному часу, и дорога не ложится в счёт.",
+        "Возим внутри города, по деревням и пляжам вокруг, а также в Лиссабон. Почасовую ставку и состав бригады согласуем до начала работ."
+      ],
+      "uk": [
+        "У Калдаш живе наша друга бригада, тому ніхто не їде сюди з Лісабона: приїжджаємо на узгоджену годину, і дорога не лягає в рахунок.",
+        "Возимо в межах міста, по селах і пляжах навколо, а також до Лісабона. Погодинну ставку і склад бригади узгоджуємо до початку робіт."
+      ]
+    },
+    "features": {
+      "pt": [
+        {
+          "title": "Equipa que vive aqui",
+          "text": "Não há espera por uma carrinha vinda de Lisboa: a equipa das Caldas conhece a cidade e as estradas à volta."
+        },
+        {
+          "title": "Moradias, quintas e garagens",
+          "text": "Aqui as mudanças são muitas vezes de moradia: escadas próprias, garagem, arrecadação e jardim. Levamos material para embalar tudo isso."
+        },
+        {
+          "title": "Caminho para Lisboa e Leiria",
+          "text": "Mudanças entre cidades são rotina nossa — a carga vai fixa e o percurso fica planeado na avaliação."
+        }
+      ],
+      "en": [
+        {
+          "title": "A crew that lives here",
+          "text": "No waiting for a van coming from Lisbon: the Caldas crew knows the town and the roads around it."
+        },
+        {
+          "title": "Houses, plots and garages",
+          "text": "Moves here are often from a house: private stairs, a garage, a storeroom and a garden. We bring materials to pack all of it."
+        },
+        {
+          "title": "The road to Lisbon and Leiria",
+          "text": "Moves between towns are routine for us — the load is strapped down and the route is planned during the estimate."
+        }
+      ],
+      "ru": [
+        {
+          "title": "Бригада живёт здесь",
+          "text": "Не нужно ждать фургон из Лиссабона: команда в Калдаш знает город и дороги вокруг."
+        },
+        {
+          "title": "Дома, участки и гаражи",
+          "text": "Здесь чаще переезжают из дома: своя лестница, гараж, кладовая и сад. Материал, чтобы упаковать всё это, привозим с собой."
+        },
+        {
+          "title": "Дорога на Лиссабон и Лейрию",
+          "text": "Переезды между городами — наша обычная работа: груз идёт закреплённым, маршрут планируем на оценке."
+        }
+      ],
+      "uk": [
+        {
+          "title": "Бригада живе тут",
+          "text": "Не потрібно чекати фургон із Лісабона: команда в Калдаш знає місто й дороги навколо."
+        },
+        {
+          "title": "Будинки, ділянки та гаражі",
+          "text": "Тут частіше переїжджають із будинку: власні сходи, гараж, комора і сад. Матеріал, щоб спакувати все це, привозимо із собою."
+        },
+        {
+          "title": "Дорога на Лісабон і Лейрію",
+          "text": "Переїзди між містами — наша звична робота: вантаж іде закріпленим, маршрут плануємо на оцінці."
+        }
+      ]
+    },
+    "metaTitle": {
+      "pt": "Mudanças nas Caldas da Rainha — Car-Go!",
+      "en": "Moving services in Caldas da Rainha — Car-Go!",
+      "ru": "Переезды в Калдаш-да-Раинья — Car-Go!",
+      "uk": "Переїзди в Калдаш-да-Раїнья — Car-Go!"
+    },
+    "metaDescription": {
+      "pt": "Mudanças nas Caldas da Rainha e arredores: equipa própria na cidade, carrinha, embalagem e montagem de móveis. Avaliação gratuita.",
+      "en": "Moves in Caldas da Rainha and nearby: our own local crew, van, packing and furniture assembly. Free estimate, hourly rate agreed up front.",
+      "ru": "Переезды в Калдаш-да-Раинья и окрестностях: своя бригада в городе, фургон, упаковка и сборка мебели. Бесплатная оценка.",
+      "uk": "Переїзди в Калдаш-да-Раїнья й околицях: власна бригада в місті, фургон, пакування і збирання меблів. Безкоштовна оцінка."
+    }
   },
   {
     "name": "Leiria",
-    "order": 3
+    "order": 3,
+    "slug": {
+      "pt": "mudancas-leiria",
+      "en": "moving-leiria",
+      "ru": "moving-leiria",
+      "uk": "moving-leiria"
+    },
+    "districts": [
+      "Marinha Grande",
+      "Batalha",
+      "Porto de Mós",
+      "Pombal",
+      "Maceira",
+      "Monte Real",
+      "Vieira de Leiria"
+    ],
+    "pageTitle": {
+      "pt": "Mudanças em Leiria",
+      "en": "Moving services in Leiria",
+      "ru": "Переезды в Лейрии",
+      "uk": "Переїзди в Лейрії"
+    },
+    "lead": {
+      "pt": "Mudanças de casa, quartos de estudante e escritórios em Leiria e à volta. Avaliação gratuita e data combinada com antecedência.",
+      "en": "Home moves, student rooms and office moves in Leiria and the surrounding area. Free estimate, with the date agreed in advance.",
+      "ru": "Переезды квартир, студенческих комнат и офисов в Лейрии и окрестностях. Оценка бесплатная, дату согласуем заранее.",
+      "uk": "Переїзди квартир, студентських кімнат та офісів у Лейрії й околицях. Оцінка безкоштовна, дату узгоджуємо заздалегідь."
+    },
+    "paragraphs": {
+      "pt": [
+        "A equipa mais próxima está nas Caldas da Rainha, por isso em Leiria marcamos a data com alguns dias de antecedência e começamos de manhã — assim a mudança fica fechada no mesmo dia.",
+        "Levamos casas inteiras, quartos de estudante e material de escritório. O valor à hora e a equipa ficam combinados antes de começar; prédio sem elevador e fim de semana não acrescentam nada."
+      ],
+      "en": [
+        "Our nearest crew is in Caldas da Rainha, so in Leiria we set the date a few days ahead and start in the morning — that way the move is finished within the day.",
+        "We move whole homes, student rooms and office equipment. The hourly rate and the crew are agreed before we start; a building with no lift and weekends add nothing."
+      ],
+      "ru": [
+        "Ближайшая бригада — в Калдаш-да-Раинья, поэтому в Лейрии дату назначаем за несколько дней и начинаем с утра: так переезд закрывается в один день.",
+        "Возим квартиры целиком, студенческие комнаты и офисное имущество. Почасовую ставку и состав бригады согласуем до начала; дом без лифта и выходные ничего не добавляют."
+      ],
+      "uk": [
+        "Найближча бригада — у Калдаш-да-Раїнья, тому в Лейрії дату призначаємо за кілька днів і починаємо зранку: так переїзд закривається за один день.",
+        "Возимо квартири цілком, студентські кімнати й офісне майно. Погодинну ставку і склад бригади узгоджуємо до початку; будинок без ліфта і вихідні нічого не додають."
+      ]
+    },
+    "features": {
+      "pt": [
+        {
+          "title": "Começamos de manhã",
+          "text": "Chegamos cedo para carregar com calma e terminar dentro do dia, mesmo quando há duas moradas."
+        },
+        {
+          "title": "Quartos de estudante",
+          "text": "Mudanças pequenas perto do Politécnico: poucas caixas, uma secretária, uma cama — vamos na mesma."
+        },
+        {
+          "title": "Moradias e arrumos",
+          "text": "Garagem, arrecadação, oficina em casa: embalamos ferramenta e coisas frágeis com material próprio."
+        }
+      ],
+      "en": [
+        {
+          "title": "We start in the morning",
+          "text": "We arrive early so loading is unhurried and the job finishes within the day, even with two addresses."
+        },
+        {
+          "title": "Student rooms",
+          "text": "Small moves near the Polytechnic: a few boxes, a desk, a bed — we come out for those too."
+        },
+        {
+          "title": "Houses and outbuildings",
+          "text": "Garage, storeroom, a workshop at home: we pack tools and fragile things with our own materials."
+        }
+      ],
+      "ru": [
+        {
+          "title": "Начинаем с утра",
+          "text": "Приезжаем рано, чтобы грузить без спешки и закончить в тот же день, даже если адресов два."
+        },
+        {
+          "title": "Студенческие комнаты",
+          "text": "Небольшой переезд рядом с политехом: несколько коробок, стол, кровать — едем и ради этого."
+        },
+        {
+          "title": "Дома и хозяйственные постройки",
+          "text": "Гараж, кладовая, мастерская: инструмент и хрупкое пакуем своим материалом."
+        }
+      ],
+      "uk": [
+        {
+          "title": "Починаємо зранку",
+          "text": "Приїжджаємо рано, щоб вантажити без поспіху й закінчити того самого дня, навіть якщо адрес дві."
+        },
+        {
+          "title": "Студентські кімнати",
+          "text": "Невеликий переїзд поруч із політехом: кілька коробок, стіл, ліжко — їдемо й заради цього."
+        },
+        {
+          "title": "Будинки та господарські будівлі",
+          "text": "Гараж, комора, майстерня: інструмент і крихке пакуємо своїм матеріалом."
+        }
+      ]
+    },
+    "metaTitle": {
+      "pt": "Mudanças em Leiria — Car-Go!",
+      "en": "Moving services in Leiria — Car-Go!",
+      "ru": "Переезды в Лейрии — Car-Go!",
+      "uk": "Переїзди в Лейрії — Car-Go!"
+    },
+    "metaDescription": {
+      "pt": "Mudanças em Leiria e arredores: casas, quartos de estudante e escritórios. Equipa, carrinha, embalagem e montagem. Avaliação gratuita.",
+      "en": "Moves in Leiria and nearby: homes, student rooms and offices. Crew, van, packing and assembly. Free estimate, hourly rate agreed up front.",
+      "ru": "Переезды в Лейрии и окрестностях: квартиры, студенческие комнаты и офисы. Бригада, фургон, упаковка и сборка. Бесплатная оценка.",
+      "uk": "Переїзди в Лейрії й околицях: квартири, студентські кімнати та офіси. Бригада, фургон, пакування і збирання. Безкоштовна оцінка."
+    }
   },
   {
     "name": "Santarém",
-    "order": 4
+    "order": 4,
+    "slug": {
+      "pt": "mudancas-santarem",
+      "en": "moving-santarem",
+      "ru": "moving-santarem",
+      "uk": "moving-santarem"
+    },
+    "districts": [
+      "Almeirim",
+      "Cartaxo",
+      "Rio Maior",
+      "Alpiarça",
+      "Golegã",
+      "Torres Novas",
+      "Entroncamento"
+    ],
+    "pageTitle": {
+      "pt": "Mudanças em Santarém",
+      "en": "Moving services in Santarém",
+      "ru": "Переезды в Сантарене",
+      "uk": "Переїзди в Сантарені"
+    },
+    "lead": {
+      "pt": "Mudanças de casas, apartamentos e pequenos negócios em Santarém e no Ribatejo. Avaliação gratuita e dia combinado com antecedência.",
+      "en": "House, apartment and small business moves in Santarém and the Ribatejo. Free estimate, with the day agreed in advance.",
+      "ru": "Переезды домов, квартир и небольших производств в Сантарене и Рибатежу. Бесплатная оценка и заранее согласованный день.",
+      "uk": "Переїзди будинків, квартир і невеликих виробництв у Сантарені та Рібатежу. Безкоштовна оцінка і заздалегідь узгоджений день."
+    },
+    "paragraphs": {
+      "pt": [
+        "Chegamos a Santarém a partir de Lisboa — é cerca de uma hora de caminho, por isso o dia fica planeado com antecedência e começamos cedo.",
+        "Aqui as mudanças são muitas vezes de moradia grande: mobília, electrodomésticos, ferramenta e o que está nos anexos. Embalamos tudo isso e levamos com a carga bem fixa."
+      ],
+      "en": [
+        "We reach Santarém from Lisbon — about an hour on the road, so the day is planned in advance and we start early.",
+        "Moves here are often from a large house: furniture, appliances, tools and whatever is kept in the outbuildings. We pack all of it and travel with the load strapped down."
+      ],
+      "ru": [
+        "В Сантарен выезжаем из Лиссабона — это около часа пути, поэтому день планируем заранее и стартуем рано.",
+        "Здесь чаще всего переезжают из большого дома: мебель, техника, инструмент и то, что стоит в хозяйственных пристройках. Всё это пакуем и везём надёжно закреплённым."
+      ],
+      "uk": [
+        "До Сантарена виїжджаємо з Лісабона — це близько години дороги, тому день плануємо заздалегідь і стартуємо рано.",
+        "Тут найчастіше переїжджають із великого будинку: меблі, техніка, інструмент і те, що стоїть у господарських прибудовах. Усе це пакуємо й веземо надійно закріпленим."
+      ]
+    },
+    "features": {
+      "pt": [
+        {
+          "title": "O dia fica planeado à frente",
+          "text": "A data e a hora ficam confirmadas com alguns dias: a carrinha e a equipa vêm à medida do volume."
+        },
+        {
+          "title": "Moradias e anexos",
+          "text": "Celeiro, oficina, garagem: desmontamos, embalamos e carregamos aquilo que costuma mudar em último."
+        },
+        {
+          "title": "Equipamento e volumes grandes",
+          "text": "Máquinas, arcas frigoríficas, mesas pesadas — vão fixas à parte e seguem sempre direitas."
+        }
+      ],
+      "en": [
+        {
+          "title": "The day is planned ahead",
+          "text": "Date and time are confirmed a few days out: the van and the crew are matched to the volume."
+        },
+        {
+          "title": "Houses and outbuildings",
+          "text": "Barn, workshop, garage: we dismantle, pack and load the things that usually move last."
+        },
+        {
+          "title": "Equipment and bulky items",
+          "text": "Machines, freezers, heavy tables — strapped separately and carried upright all the way."
+        }
+      ],
+      "ru": [
+        {
+          "title": "День планируем заранее",
+          "text": "Дату и время подтверждаем за несколько дней: фургон и бригада приезжают под конкретный объём."
+        },
+        {
+          "title": "Большие дома и постройки",
+          "text": "Амбар, мастерская, гараж: разбираем, пакуем и грузим то, что обычно переезжает последним."
+        },
+        {
+          "title": "Оборудование и негабарит",
+          "text": "Станки, морозильные лари, тяжёлые столы — крепим отдельно и везём ровно."
+        }
+      ],
+      "uk": [
+        {
+          "title": "День плануємо заздалегідь",
+          "text": "Дату і час підтверджуємо за кілька днів: фургон і бригада приїжджають під конкретний обсяг."
+        },
+        {
+          "title": "Великі будинки та прибудови",
+          "text": "Комора, майстерня, гараж: розбираємо, пакуємо і вантажимо те, що зазвичай переїжджає останнім."
+        },
+        {
+          "title": "Обладнання та негабарит",
+          "text": "Верстати, морозильні лари, важкі столи — кріпимо окремо й веземо рівно."
+        }
+      ]
+    },
+    "metaTitle": {
+      "pt": "Mudanças em Santarém — Car-Go!",
+      "en": "Moving services in Santarém — Car-Go!",
+      "ru": "Переезды в Сантарене — Car-Go!",
+      "uk": "Переїзди в Сантарені — Car-Go!"
+    },
+    "metaDescription": {
+      "pt": "Mudanças em Santarém e no Ribatejo: moradias, apartamentos e equipamento. Embalagem, desmontagem e montagem. Avaliação gratuita.",
+      "en": "Moves in Santarém and the Ribatejo: houses, apartments and equipment. Packing, dismantling and assembly. Free estimate.",
+      "ru": "Переезды в Сантарене и Рибатежу: дома, квартиры и оборудование. Упаковка, разборка и сборка мебели. Бесплатная оценка.",
+      "uk": "Переїзди в Сантарені та Рібатежу: будинки, квартири й обладнання. Пакування, розбирання та збирання меблів. Безкоштовна оцінка."
+    }
   },
   {
     "name": "Setúbal",
-    "order": 5
+    "order": 5,
+    "slug": {
+      "pt": "mudancas-setubal",
+      "en": "moving-setubal",
+      "ru": "moving-setubal",
+      "uk": "moving-setubal"
+    },
+    "districts": ["Palmela", "Azeitão", "Sesimbra", "Almada", "Seixal", "Barreiro", "Montijo"],
+    "pageTitle": {
+      "pt": "Mudanças em Setúbal",
+      "en": "Moving services in Setúbal",
+      "ru": "Переезды в Сетубале",
+      "uk": "Переїзди в Сетубалі"
+    },
+    "lead": {
+      "pt": "Mudanças de apartamentos, casas junto ao mar e escritórios em Setúbal e na margem sul. Avaliação gratuita, valor à hora combinado à partida.",
+      "en": "Apartment, seaside home and office moves in Setúbal and across the south bank. Free estimate, hourly rate agreed up front.",
+      "ru": "Переезды квартир, домов у моря и офисов в Сетубале и на южном берегу. Бесплатная оценка, ставка по часам согласуется заранее.",
+      "uk": "Переїзди квартир, будинків біля моря та офісів у Сетубалі й на південному березі. Безкоштовна оцінка, погодинна ставка узгоджується заздалегідь."
+    },
+    "paragraphs": {
+      "pt": [
+        "Atravessamos para a margem sul muitas vezes: de Lisboa para Setúbal, Almada e Sesimbra e de volta. A hora de saída é escolhida para as pontes não levarem meio dia.",
+        "Levamos apartamentos, casas junto à água e escritórios pequenos. Prédio sem elevador, fim de semana e feriados não mudam o preço, e o tamanho da carrinha também não."
+      ],
+      "en": [
+        "We cross to the south bank often: from Lisbon to Setúbal, Almada and Sesimbra and back. We pick the departure time so the bridges don't eat half the day.",
+        "We move apartments, homes by the water and small offices. A building with no lift, weekends and public holidays don't change the price, and neither does the size of the van."
+      ],
+      "ru": [
+        "На южный берег ездим постоянно: из Лиссабона в Сетубал, Алмаду и Сезимбру и обратно. Время выезда выбираем так, чтобы мосты не съели половину дня.",
+        "Возим квартиры, дома у воды и небольшие офисы. Дом без лифта, выходные и праздники цену не меняют, размер фургона — тоже."
+      ],
+      "uk": [
+        "На південний берег їздимо постійно: з Лісабона до Сетубала, Алмади й Сезімбри та назад. Час виїзду добираємо так, щоб мости не з'їли пів дня.",
+        "Возимо квартири, будинки біля води та невеликі офіси. Будинок без ліфта, вихідні та свята ціну не змінюють, розмір фургона — теж."
+      ]
+    },
+    "features": {
+      "pt": [
+        {
+          "title": "Pontes e hora de saída",
+          "text": "A 25 de Abril e a Vasco da Gama param na hora de ponta. Planeamos a saída à volta disso e a mudança não se arrasta."
+        },
+        {
+          "title": "Casas junto ao mar",
+          "text": "Em Azeitão e Sesimbra muda-se de casas com jardim e terraço: mobília de exterior, bicicletas, pranchas — também vai embalado."
+        },
+        {
+          "title": "Entre as duas margens",
+          "text": "Mudança de Lisboa para a margem sul é percurso nosso de sempre: uma equipa, uma carrinha, sem transbordos pelo caminho."
+        }
+      ],
+      "en": [
+        {
+          "title": "Bridges and the hour we leave",
+          "text": "The 25 de Abril and Vasco da Gama stand still at peak hour. We plan the departure around that and the move doesn't drag on."
+        },
+        {
+          "title": "Homes by the sea",
+          "text": "In Azeitão and Sesimbra people move out of houses with a garden and a terrace: outdoor furniture, bikes, boards — we pack those too."
+        },
+        {
+          "title": "Between the two banks",
+          "text": "A move from Lisbon to the south bank is our everyday route: one crew, one van, no transfers along the way."
+        }
+      ],
+      "ru": [
+        {
+          "title": "Мосты и время выезда",
+          "text": "Мост 25 апреля и Вашку да Гама в час пик стоят. Мы планируем выезд вокруг этого, и переезд не растягивается."
+        },
+        {
+          "title": "Дома у моря",
+          "text": "В Азейтане и Сезимбре переезжают из домов с садом и террасой: садовая мебель, велосипеды, доски — пакуем и это."
+        },
+        {
+          "title": "Между двумя берегами",
+          "text": "Переезд из Лиссабона на южный берег — наш обычный маршрут: одна бригада, один фургон, без перегрузок по дороге."
+        }
+      ],
+      "uk": [
+        {
+          "title": "Мости й час виїзду",
+          "text": "Міст 25 Квітня і Вашку да Гама в годину пік стоять. Ми плануємо виїзд навколо цього, і переїзд не розтягується."
+        },
+        {
+          "title": "Будинки біля моря",
+          "text": "В Азейтані та Сезімбрі переїжджають із будинків із садом і терасою: садові меблі, велосипеди, дошки — пакуємо і це."
+        },
+        {
+          "title": "Між двома берегами",
+          "text": "Переїзд із Лісабона на південний берег — наш звичний маршрут: одна бригада, один фургон, без перевантажень у дорозі."
+        }
+      ]
+    },
+    "metaTitle": {
+      "pt": "Mudanças em Setúbal — Car-Go!",
+      "en": "Moving services in Setúbal — Car-Go!",
+      "ru": "Переезды в Сетубале — Car-Go!",
+      "uk": "Переїзди в Сетубалі — Car-Go!"
+    },
+    "metaDescription": {
+      "pt": "Mudanças em Setúbal e na margem sul: apartamentos, moradias e escritórios. Equipa, carrinha, embalagem e montagem. Avaliação gratuita.",
+      "en": "Moves in Setúbal and the south bank: apartments, houses and offices. Crew, van, packing and assembly. Free estimate.",
+      "ru": "Переезды в Сетубале и на южном берегу: квартиры, дома и офисы. Бригада, фургон, упаковка и сборка. Бесплатная оценка.",
+      "uk": "Переїзди в Сетубалі й на південному березі: квартири, будинки та офіси. Бригада, фургон, пакування і збирання. Безкоштовна оцінка."
+    }
   }
 ]

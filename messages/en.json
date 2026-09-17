@@ -84,6 +84,11 @@
       "otherTitle": "Other services"
     }
   },
+  "cityPages": {
+    "featuresTitle": "What we plan for here",
+    "districtsTitle": "Districts and nearby towns",
+    "otherTitle": "Other cities"
+  },
   "faq": {
     "title": "Frequently asked questions"
   },

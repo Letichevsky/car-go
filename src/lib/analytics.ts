@@ -32,7 +32,7 @@ export type AnalyticsEvent =
   /** Ответ на баннер согласия — чтобы теги могли ждать именно его */
   | { event: "cookie_consent_update"; consent_state: "granted" | "denied" };
 
-export type PageType = "home" | "works" | "contacts" | "service" | "other";
+export type PageType = "home" | "works" | "contacts" | "service" | "city" | "other";
 
 /** Атрибут-маркер зоны: ближайший предок с ним даёт lead_location событию. */
 export const ANALYTICS_ZONE = "data-analytics-zone";

@@ -335,7 +335,7 @@ export interface Faq {
   createdAt: string;
 }
 /**
- * Плашки городов в блоке «Где мы работаем» и зона обслуживания для поиска.
+ * Плашки городов в блоке «Где мы работаем» и страницы городов.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "cities".
@@ -347,6 +347,39 @@ export interface City {
    * Чем меньше число, тем левее плашка
    */
   order?: number | null;
+  /**
+   * Своя часть адреса на каждом языке: mudancas-lisboa, moving-lisbon
+   */
+  slug?: string | null;
+  /**
+   * Например «Переезды в Лиссабоне»
+   */
+  pageTitle?: string | null;
+  lead?: string | null;
+  paragraphs?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Не переводятся — пишутся по-португальски на всех языках
+   */
+  districts?:
+    | {
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
+  features?:
+    | {
+        title: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -614,6 +647,30 @@ export interface FaqSelect<T extends boolean = true> {
 export interface CitiesSelect<T extends boolean = true> {
   name?: T;
   order?: T;
+  slug?: T;
+  pageTitle?: T;
+  lead?: T;
+  paragraphs?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  districts?:
+    | T
+    | {
+        name?: T;
+        id?: T;
+      };
+  features?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  metaTitle?: T;
+  metaDescription?: T;
   updatedAt?: T;
   createdAt?: T;
 }

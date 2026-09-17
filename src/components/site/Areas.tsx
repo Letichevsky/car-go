@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowRightIcon, PinIcon } from "@/components/ui/icons";
+import { CityChips } from "@/components/site/CityChips";
+import { ArrowRightIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { contactsPath } from "@/data/routes";
 import { Link } from "@/i18n/navigation";
@@ -16,7 +17,10 @@ import { getCities, getHome } from "@/lib/content";
  */
 export async function Areas() {
   const [t, locale] = await Promise.all([getTranslations(), getLocale()]);
-  const [cities, home] = await Promise.all([getCities(), getHome(locale as Locale)]);
+  const [cities, home] = await Promise.all([
+    getCities(locale as Locale),
+    getHome(locale as Locale),
+  ]);
   const { areas } = home;
 
   return (
@@ -37,20 +41,7 @@ export async function Areas() {
 
         <Reveal from="right" delay={100}>
           <div className="flex flex-col gap-4">
-            <ul className="flex flex-wrap gap-2">
-              {cities.map((city) => (
-                <li
-                  key={city}
-                  className="rounded-control border-border-strong bg-bg inline-flex items-center gap-2 border px-3.5 py-2 text-[0.9375rem] font-semibold"
-                >
-                  <PinIcon className="text-info size-4 shrink-0" />
-                  {city}
-                </li>
-              ))}
-              <li className="rounded-control bg-action text-on-action inline-flex items-center px-3.5 py-2 text-[0.9375rem] font-bold">
-                {areas.all}
-              </li>
-            </ul>
+            <CityChips cities={cities} all={areas.all} />
             <p className="text-text-muted text-[0.875rem] leading-relaxed">{areas.note}</p>
 
             <div className="border-border mt-2 flex flex-col gap-2 border-t pt-5">

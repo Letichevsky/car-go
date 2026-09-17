@@ -1,11 +1,12 @@
 import { getTranslations } from "next-intl/server";
+import { CityChips } from "@/components/site/CityChips";
 import { MobileActionBar } from "@/components/site/MobileActionBar";
 import { LeadForm } from "@/components/site/LeadForm";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { PhoneText } from "@/components/ui/PhoneText";
-import { ChatIcon, ChevronRightIcon, PhoneIcon, PinIcon } from "@/components/ui/icons";
+import { ChatIcon, ChevronRightIcon, PhoneIcon } from "@/components/ui/icons";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { getCities, getHome, getSettings } from "@/lib/content";
@@ -18,7 +19,7 @@ import { siteUrl } from "@/lib/site";
 export async function ContactsPage({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale });
   const [cities, home, settings] = await Promise.all([
-    getCities(),
+    getCities(locale),
     getHome(locale),
     getSettings(locale),
   ]);
@@ -44,7 +45,7 @@ export async function ContactsPage({ locale }: { locale: Locale }) {
       : {}),
     url: `${siteUrl}/${locale}`,
     areaServed: [
-      ...cities.map((city) => ({ "@type": "City", name: city })),
+      ...cities.map((city) => ({ "@type": "City", name: city.name })),
       { "@type": "Country", name: "Portugal" },
     ],
     availableLanguage: ["pt", "en", "ru", "uk"],
@@ -179,20 +180,7 @@ export async function ContactsPage({ locale }: { locale: Locale }) {
             <h2 className="mb-4 text-[1.5rem] font-bold tracking-[-0.03em] lg:text-3xl">
               {home.areas.title}
             </h2>
-            <ul className="flex flex-wrap gap-2">
-              {cities.map((city) => (
-                <li
-                  key={city}
-                  className="rounded-control border-border-strong inline-flex items-center gap-2 border px-3.5 py-2 text-[0.9375rem] font-semibold"
-                >
-                  <PinIcon className="text-info size-4 shrink-0" />
-                  {city}
-                </li>
-              ))}
-              <li className="rounded-control bg-action text-on-action inline-flex items-center px-3.5 py-2 text-[0.9375rem] font-bold">
-                {home.areas.all}
-              </li>
-            </ul>
+            <CityChips cities={cities} all={home.areas.all} />
             <p className="text-text-muted mt-3 text-[0.875rem] leading-relaxed">
               {home.areas.note}
             </p>

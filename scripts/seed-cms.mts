@@ -18,7 +18,18 @@ type Extra = (typeof extra)[number];
 type Translated<T = string> = { pt: T } & Record<Extra, T>;
 
 type SeedFaq = { order: number; question: Translated; answer: Translated };
-type SeedCity = { name: string; order: number };
+type SeedCity = {
+  name: string;
+  order: number;
+  slug: Translated;
+  districts: string[];
+  pageTitle: Translated;
+  lead: Translated;
+  paragraphs: Translated<string[]>;
+  features: Translated<Pair[]>;
+  metaTitle: Translated;
+  metaDescription: Translated;
+};
 type SeedStats = {
   items: {
     value: number;
@@ -123,21 +134,74 @@ if (faqCount > 0 && !force) {
   console.log(`вопросы: залито ${faqSeed.length}`);
 }
 
-// ——— города ———
+/*
+ * ——— города ———
+ *
+ * Единственный раздел, который не пропускает непустую коллекцию, а дописывает:
+ * у городов появились свои страницы, и в базу, где города уже заведены, тексты
+ * иначе было бы не занести. Ищем по названию: нашли — обновляем, нет — заводим.
+ */
 const citiesSeed = read<SeedCity[]>("cities");
-const citiesCount = (await payload.count({ collection: "cities" })).totalDocs;
 
-if (citiesCount > 0 && !force) {
-  console.log(`города: пропущено, в базе уже ${citiesCount}`);
-} else {
-  if (force) {
-    await payload.delete({ collection: "cities", where: {} });
-  }
-  for (const city of citiesSeed) {
-    await payload.create({ collection: "cities", data: city });
-  }
-  console.log(`города: залито ${citiesSeed.length}`);
+if (force) {
+  await payload.delete({ collection: "cities", where: {} });
 }
+
+let citiesCreated = 0;
+let citiesUpdated = 0;
+
+for (const city of citiesSeed) {
+  const { docs } = await payload.find({
+    collection: "cities",
+    where: { name: { equals: city.name } },
+    limit: 1,
+    depth: 0,
+  });
+
+  // районы не локализуются, поэтому уходят вместе с основным языком
+  const base = {
+    name: city.name,
+    order: city.order,
+    districts: city.districts.map((name) => ({ name })),
+    slug: city.slug.pt,
+    pageTitle: city.pageTitle.pt,
+    lead: city.lead.pt,
+    paragraphs: city.paragraphs.pt.map((text) => ({ text })),
+    features: city.features.pt,
+    metaTitle: city.metaTitle.pt,
+    metaDescription: city.metaDescription.pt,
+  };
+
+  const existing = docs[0];
+  const doc = existing
+    ? await payload.update({ collection: "cities", id: existing.id, locale: "pt", data: base })
+    : await payload.create({ collection: "cities", locale: "pt", data: base });
+
+  if (existing) {
+    citiesUpdated += 1;
+  } else {
+    citiesCreated += 1;
+  }
+
+  for (const locale of extra) {
+    await payload.update({
+      collection: "cities",
+      id: doc.id,
+      locale,
+      data: {
+        slug: city.slug[locale],
+        pageTitle: city.pageTitle[locale],
+        lead: city.lead[locale],
+        paragraphs: city.paragraphs[locale].map((text) => ({ text })),
+        features: city.features[locale],
+        metaTitle: city.metaTitle[locale],
+        metaDescription: city.metaDescription[locale],
+      },
+    });
+  }
+}
+
+console.log(`города: обновлено ${citiesUpdated}, заведено ${citiesCreated}`);
 
 // ——— услуги ———
 const servicesSeed = read<SeedService[]>("services");

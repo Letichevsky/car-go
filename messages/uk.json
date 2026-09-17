@@ -84,6 +84,11 @@
       "otherTitle": "Інші послуги"
     }
   },
+  "cityPages": {
+    "featuresTitle": "Що враховуємо на місці",
+    "districtsTitle": "Райони та околиці",
+    "otherTitle": "Інші міста"
+  },
   "faq": {
     "title": "Часті питання"
   },
