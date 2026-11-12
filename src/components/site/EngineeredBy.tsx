@@ -1,4 +1,4 @@
-import { VLMark } from "@/components/ui/VLMark";
+import { DrawMark } from "@/components/ui/DrawMark";
 
 /** Знак ведёт на сайт разработчика */
 const SITE = "https://letichevsky.com/";
@@ -12,6 +12,9 @@ const LABEL = "Engineered by";
  * как отдельный этаж страницы, а не как ещё один блок подвала. Размеры и
  * типографика те же, что на letichevsky.com: знак 40 px, подпись моноширинным
  * с широким трекингом, много воздуха сверху и снизу.
+ *
+ * Знак сам «рисуется» раз в цикл (`DrawMark`), по наведению притемняется до 70%,
+ * как на letichevsky.com; начатая обводка при этом не обрывается.
  *
  * Нижний запас берётся из `--action-bar-space`: пока липкая панель на телефоне
  * не выехала, подпись не висит над пустотой.
@@ -32,7 +35,7 @@ export function EngineeredBy() {
           aria-label={`${LABEL} VL`}
           className="group flex flex-col items-center gap-3"
         >
-          <VLMark className="text-text group-hover:text-text-muted h-10 w-auto transition-colors duration-300 ease-out" />
+          <DrawMark className="text-text block h-10 w-auto transition-opacity duration-300 ease-out group-hover:opacity-70" />
           <span className="text-text-muted font-mono text-[10px] tracking-[0.4em] uppercase">
             {LABEL}
           </span>

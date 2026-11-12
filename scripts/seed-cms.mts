@@ -83,8 +83,17 @@ type SeedSettings = {
   taxId: string;
   address: string;
   tagline: Translated;
+  labels: {
+    photosTitle: Translated;
+    videosTitle: Translated;
+    seeAll: Translated;
+    allPhotos: Translated;
+    allVideos: Translated;
+    allWorks: Translated;
+  };
 };
 type Pair = { title: string; text: string };
+type SeedCard = { title: Translated; text: Translated };
 type SeedHome = {
   meta: { title: Translated; description: Translated };
   hero: { eyebrow: Translated; title: Translated; subtitle: Translated };
@@ -97,7 +106,14 @@ type SeedHome = {
   };
   services: { heading: Translated; tagline: Translated; subtitle: Translated };
   works: { title: Translated; subtitle: Translated };
-  about: { title: Translated; subtitle: Translated; text: Translated; facts: Translated<Pair[]> };
+  about: {
+    title: Translated;
+    subtitle: Translated;
+    text: Translated;
+    facts: Translated<Pair[]>;
+    photosCard: SeedCard;
+    videoCard: SeedCard;
+  };
   how: { title: Translated; subtitle: Translated; steps: Translated<Pair[]> };
   why: { title: Translated; subtitle: Translated; items: Translated<Pair[]> };
   reviews: { title: Translated; subtitle: Translated };
@@ -311,6 +327,17 @@ if ((currentSteps.steps?.length ?? 0) > 0 && !force) {
 
 // ——— тексты главной ———
 const homeSeed = read<SeedHome>("home");
+// подписи карточек «Фотографии» и «Видео»; обложки выбирают в админке
+const homeCards = (locale: "pt" | Extra) => ({
+  photosCard: {
+    title: homeSeed.about.photosCard.title[locale],
+    text: homeSeed.about.photosCard.text[locale],
+  },
+  videoCard: {
+    title: homeSeed.about.videoCard.title[locale],
+    text: homeSeed.about.videoCard.text[locale],
+  },
+});
 const currentHome = await payload.findGlobal({ slug: "home" });
 
 if (currentHome.hero?.title && !force) {
@@ -350,6 +377,7 @@ if (currentHome.hero?.title && !force) {
           subtitle: homeSeed.about.subtitle[locale],
           text: homeSeed.about.text[locale],
           facts: homeSeed.about.facts[locale],
+          ...homeCards(locale),
         },
         how: {
           title: homeSeed.how.title[locale],
@@ -390,6 +418,23 @@ if (currentHome.hero?.title && !force) {
     });
   }
   console.log("главная: тексты залиты на четырёх языках");
+}
+
+/*
+ * Подписи карточек появились позже остальных текстов главной: в базе, где тексты
+ * уже есть, дописываем только их. Остальные поля блока Payload не трогает —
+ * незаданное в `data` остаётся как было.
+ */
+const savedHome = await payload.findGlobal({ slug: "home", locale: "pt" });
+if (!savedHome.about?.photosCard?.title) {
+  for (const locale of ["pt", ...extra] as const) {
+    await payload.updateGlobal({
+      slug: "home",
+      locale,
+      data: { about: { ...homeCards(locale) }, ...live },
+    });
+  }
+  console.log("главная: дописаны подписи карточек фото и видео");
 }
 
 // ——— полоса цифр ———
@@ -438,6 +483,18 @@ if ((currentStats.items?.length ?? 0) > 0 && !force) {
 
 // ——— настройки сайта ———
 const settingsSeed = read<SeedSettings>("settings");
+// общие подписи блоков фото и видео на одном языке
+const settingsLabels = (locale: "pt" | Extra) => {
+  const { labels } = settingsSeed;
+  return {
+    photosTitle: labels.photosTitle[locale],
+    videosTitle: labels.videosTitle[locale],
+    seeAll: labels.seeAll[locale],
+    allPhotos: labels.allPhotos[locale],
+    allVideos: labels.allVideos[locale],
+    allWorks: labels.allWorks[locale],
+  };
+};
 const currentSettings = await payload.findGlobal({ slug: "settings" });
 
 if (currentSettings.phone && !force) {
@@ -456,6 +513,7 @@ if (currentSettings.phone && !force) {
       taxId: settingsSeed.taxId,
       address: settingsSeed.address,
       tagline: settingsSeed.tagline.pt,
+      labels: settingsLabels("pt"),
       ...live,
     },
   });
@@ -463,10 +521,23 @@ if (currentSettings.phone && !force) {
     await payload.updateGlobal({
       slug: "settings",
       locale,
-      data: { tagline: settingsSeed.tagline[locale], ...live },
+      data: { tagline: settingsSeed.tagline[locale], labels: settingsLabels(locale), ...live },
     });
   }
   console.log("настройки: залиты контакты и подпись в подвале");
+}
+
+// общие подписи добавились позже контактов — в заполненной базе дописываем только их
+const savedSettings = await payload.findGlobal({ slug: "settings", locale: "pt" });
+if (!savedSettings.labels?.seeAll) {
+  for (const locale of ["pt", ...extra] as const) {
+    await payload.updateGlobal({
+      slug: "settings",
+      locale,
+      data: { labels: settingsLabels(locale), ...live },
+    });
+  }
+  console.log("настройки: дописаны общие подписи");
 }
 
 // ——— страница контактов ———

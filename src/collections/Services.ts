@@ -114,6 +114,17 @@ export const Services: CollectionConfig = {
               ],
             },
             {
+              name: "cover",
+              type: "upload",
+              relationTo: "media",
+              label: "Главное фото",
+              filterOptions: { posterOnly: { not_equals: true } },
+              admin: {
+                description:
+                  "Кадр первого экрана страницы услуги — рядом с заголовком и заявкой. Лучше горизонтальный: красивая квартира или дом, где идёт переезд. Пусто — возьмётся первый кадр, привязанный к услуге",
+              },
+            },
+            {
               name: "photos",
               type: "select",
               required: true,

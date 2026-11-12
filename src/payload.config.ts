@@ -3,6 +3,7 @@ import { fileURLToPath } from "url";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { ru } from "@payloadcms/translations/languages/ru";
+import { s3Storage } from "@payloadcms/storage-s3";
 import { buildConfig } from "payload";
 import sharp from "sharp";
 import { Cities } from "./collections/Cities";
@@ -11,6 +12,7 @@ import { Media } from "./collections/Media";
 import { Reviews } from "./collections/Reviews";
 import { Services } from "./collections/Services";
 import { Users } from "./collections/Users";
+import { Videos } from "./collections/Videos";
 import { AboutPage } from "./globals/AboutPage";
 import { ContactsPage } from "./globals/ContactsPage";
 import { Home } from "./globals/Home";
@@ -26,6 +28,55 @@ import { Stats } from "./globals/Stats";
  * а он про алиасы проекта не знает.
  */
 const dirname = path.dirname(fileURLToPath(import.meta.url));
+
+/**
+ * Хранилище загруженных файлов. Без ключей R2 всё лежит на диске в
+ * `public/uploads` — так работает разработка. На Vercel диск не переживает
+ * деплой, поэтому там файлы уходят в Cloudflare R2, а раздаёт их по-прежнему
+ * Payload: публичный доступ к бакету не нужен.
+ *
+ * Ключи — либо все четыре, либо ни одного. Половина ключей — не повод молча
+ * писать на диск: фотография «загрузится», а после деплоя пропадёт, и искать
+ * причину придётся долго. Поэтому неполный набор — сразу ошибка.
+ *
+ * Сам плагин подключён всегда, а включается по ключам. Он регистрирует в
+ * админке свой компонент, и карта компонентов (`importMap.js`) должна быть
+ * одинаковой с R2 и без: иначе карта, пересобранная на машине без ключей,
+ * сломала бы админку на боевом.
+ */
+function fileStorage() {
+  const bucket = process.env.R2_BUCKET ?? "";
+  const endpoint = process.env.R2_ENDPOINT ?? "";
+  const accessKeyId = process.env.R2_ACCESS_KEY_ID ?? "";
+  const secretAccessKey = process.env.R2_SECRET_ACCESS_KEY ?? "";
+
+  const given = [bucket, endpoint, accessKeyId, secretAccessKey].filter(Boolean).length;
+
+  if (given > 0 && given < 4) {
+    throw new Error(
+      `Ключи R2 заданы не все (${given} из 4). Нужны R2_BUCKET, R2_ENDPOINT, ` +
+        "R2_ACCESS_KEY_ID и R2_SECRET_ACCESS_KEY — или ни одного, тогда файлы лягут на диск.",
+    );
+  }
+
+  return s3Storage({
+    enabled: given === 4,
+    collections: { media: true, videos: true },
+    /*
+     * Файл летит из браузера прямо в R2, минуя сервер. Иначе загрузка упрётся в
+     * предел Vercel на тело запроса — 4,5 МБ: не пройдёт ни ролик, ни снимок с
+     * телефона. Нужна настройка CORS у бакета, см. docs/accounts.md.
+     */
+    clientUploads: true,
+    bucket,
+    config: {
+      endpoint,
+      region: "auto",
+      forcePathStyle: true,
+      credentials: { accessKeyId, secretAccessKey },
+    },
+  });
+}
 
 export default buildConfig({
   admin: {
@@ -51,7 +102,7 @@ export default buildConfig({
       },
     },
   },
-  collections: [Services, Cities, Media, Reviews, Faq, Users],
+  collections: [Services, Cities, Media, Videos, Reviews, Faq, Users],
   globals: [Home, AboutPage, ContactsPage, Stats, ServiceSteps, Settings],
   /**
    * Те же четыре языка, что и на сайте, с тем же основным.
@@ -136,10 +187,20 @@ export default buildConfig({
     },
   },
   editor: lexicalEditor(),
-  db: postgresAdapter({ pool: { connectionString: process.env.DATABASE_URI ?? "" } }),
+  /*
+   * Схему базы в разработке Payload подгоняет сам (`push`), и это удобно, пока
+   * база своя. На боевой так нельзя: один неудачный автопатч — и данные
+   * заказчика поехали. Там схему меняют только миграции из `src/migrations`.
+   */
+  db: postgresAdapter({
+    pool: { connectionString: process.env.DATABASE_URI ?? "" },
+    push: process.env.NODE_ENV !== "production",
+    migrationDir: path.resolve(dirname, "migrations"),
+  }),
   secret: process.env.PAYLOAD_SECRET ?? "",
   // ресайз и сжатие загруженных картинок — тем же sharp, что и в медиа-конвейере
   sharp,
+  plugins: [fileStorage()],
   // сайт ходит в контент локальным API, отдельный GraphQL-слой только увеличил бы поверхность
   graphQL: { disable: true },
   typescript: { outputFile: path.resolve(dirname, "payload-types.ts") },

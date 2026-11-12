@@ -42,7 +42,6 @@
     "waPrefix": "Hello! I would like a free moving estimate. My number:"
   },
   "gallery": {
-    "all": "See all our work",
     "alt": {
       "team": "The Car-Go! crew on site",
       "process": "Loading belongings into the van",
@@ -63,9 +62,6 @@
     }
   },
   "about": {
-    "photosTitle": "Photos of our work",
-    "photosText": "Browse the full gallery",
-    "videoTitle": "Videos from the job",
     "videoText": "We are picking the clips — they will appear here.",
     "videoSoon": "Coming soon"
   },
@@ -74,7 +70,18 @@
     "metaDescription": "Photos of real moves, packing and furniture assembly carried out by the Car-Go! crew in Lisbon and across Portugal.",
     "title": "Our work",
     "subtitle": "Every frame is from a real job: how we pack, how we load and how we leave the place behind.",
-    "back": "Back to the homepage"
+    "back": "Back to the homepage",
+    "toVideos": "See it in motion — clips from our moves"
+  },
+  "videos": {
+    "metaTitle": "Videos from our jobs — Car-Go! in Lisbon",
+    "metaDescription": "Real videos of our moves, packing and furniture assembly in Lisbon and across Portugal.",
+    "title": "Videos from our jobs",
+    "subtitle": "Every clip is from a real job: how we pack, load and assemble.",
+    "toPhotos": "Every photo from our jobs",
+    "sections": "Sections",
+    "other": "More from our jobs",
+    "aboutService": "About the service"
   },
   "servicePages": {
     "common": {
@@ -104,5 +111,8 @@
     "home": "Go to the homepage",
     "contacts": "Get in touch",
     "services": "Maybe you need one of these"
+  },
+  "video": {
+    "play": "Watch video"
   }
 }

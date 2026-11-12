@@ -42,13 +42,14 @@ NEXT_PUBLIC_GTM_ID=GTM-XXXXXXX
 | `whatsapp_click`        | Клик по любой ссылке WhatsApp                  | `lead_location`                                       |
 | `phone_click`           | Клик по номеру телефона (`tel:`)               | `lead_location`                                       |
 | `telegram_click`        | Клик по Telegram                               | `lead_location`                                       |
+| `video_play`            | Запуск ролика с объекта                        | `lead_location`, `video_title`                        |
 | `cookie_consent_update` | Ответ на баннер согласия                       | `consent_state: "granted" \| "denied"`                |
 
 **`lead_location`** — где на странице нажали: `hero`, `cta`, `header`, `footer`, `mobile-bar`,
 `services`, `service-page`, `contacts-page`, `areas`, `faq`. Значение берётся из атрибута
 `data-analytics-zone` ближайшей секции, так что новые блоки размечаются одной строкой.
 
-**`page_type`** — `home`, `service`, `city` (страница города под локальный поиск), `contacts`, `works`, `not_found` (битая ссылка — видно, по каким адресам приходят), `other`.
+**`page_type`** — `home`, `service`, `city` (страница города под локальный поиск), `contacts`, `works` (фотографии), `videos` (ролики), `not_found` (битая ссылка — видно, по каким адресам приходят), `other`.
 
 Клики отслеживаются делегированием: один слушатель на весь документ. Это значит, что
 любая ссылка на телефон или WhatsApp — включая те, что заказчик когда-нибудь вставит

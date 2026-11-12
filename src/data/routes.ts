@@ -24,8 +24,9 @@ export const aboutSlugs: Record<Locale, string> = {
   uk: "about-us",
 };
 
-/** Страница работ пока одна на все языки */
+/** Страницы работ пока одни на все языки: фотографии и отдельно ролики */
 export const worksSlug = "works";
+export const videosSlug = "videos";
 
 export function contactsPath(locale: Locale): string {
   return `/${contactsSlugs[locale]}`;

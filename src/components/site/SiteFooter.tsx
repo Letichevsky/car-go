@@ -17,7 +17,9 @@ export async function SiteFooter() {
     getContactsPage(locale as Locale),
   ]);
   const { contacts, company } = settings;
-  const year = new Date().getFullYear();
+  // Сайт запускается под Новый год — с 2027-го, чтобы через пару недель год в подвале
+  // не устарел. Страницы статические: год берётся при сборке, дальше растёт сам
+  const year = Math.max(new Date().getFullYear(), 2027);
 
   // реквизитов может ещё не быть — пустые поля в подвал не выходят
   const details = [

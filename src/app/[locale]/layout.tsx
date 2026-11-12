@@ -9,6 +9,7 @@ import { ConsentBanner } from "@/components/analytics/ConsentBanner";
 import { AnchorScroll } from "@/components/site/AnchorScroll";
 import { ContactsProvider } from "@/components/site/ContactsProvider";
 import { BackToTop } from "@/components/site/BackToTop";
+import { NavigationSkeleton } from "@/components/site/NavigationSkeleton";
 import { gtmId } from "@/lib/analytics";
 import { getCityRoutes, getHome, getServiceRoutes, getSettings } from "@/lib/content";
 import { routing, type Locale } from "@/i18n/routing";
@@ -95,6 +96,7 @@ export default async function LocaleLayout({
           {/* контакты ведутся в админке, а нужны в том числе клиентским блокам */}
           <ContactsProvider value={settings.contacts}>{children}</ContactsProvider>
           <BackToTop />
+          <NavigationSkeleton />
           {gtmId ? <ConsentBanner /> : null}
         </NextIntlClientProvider>
         <AnalyticsClient serviceSlugs={serviceSlugs} citySlugs={citySlugs} />

@@ -42,7 +42,6 @@
     "waPrefix": "Olá! Gostaria de uma avaliação gratuita da mudança. O meu número:"
   },
   "gallery": {
-    "all": "Ver todos os trabalhos",
     "alt": {
       "team": "Equipa Car-Go! no local",
       "process": "Carga de bens na carrinha",
@@ -63,9 +62,6 @@
     }
   },
   "about": {
-    "photosTitle": "Fotografias dos trabalhos",
-    "photosText": "Ver a galeria completa",
-    "videoTitle": "Vídeos dos trabalhos",
     "videoText": "Estamos a selecionar os vídeos — aparecem aqui em breve.",
     "videoSoon": "Em breve"
   },
@@ -74,7 +70,18 @@
     "metaDescription": "Fotografias de mudanças reais, embalagem e montagem de móveis realizadas pela equipa Car-Go! em Lisboa e em Portugal.",
     "title": "Os nossos trabalhos",
     "subtitle": "Cada fotografia é de um trabalho real: como embalamos, como carregamos e como deixamos a casa.",
-    "back": "Voltar à página inicial"
+    "back": "Voltar à página inicial",
+    "toVideos": "Como fica em movimento — vídeos das nossas mudanças"
+  },
+  "videos": {
+    "metaTitle": "Vídeos dos nossos trabalhos — Car-Go! em Lisboa",
+    "metaDescription": "Vídeos reais das nossas mudanças, embalagem e montagem de móveis em Lisboa e em todo o Portugal.",
+    "title": "Vídeos dos nossos trabalhos",
+    "subtitle": "Cada vídeo é de uma obra real: como embalamos, carregamos e montamos.",
+    "toPhotos": "Todas as fotografias das nossas obras",
+    "sections": "Secções",
+    "other": "Outros vídeos das nossas obras",
+    "aboutService": "Sobre o serviço"
   },
   "servicePages": {
     "common": {
@@ -104,5 +111,8 @@
     "home": "Ir para a página inicial",
     "contacts": "Falar connosco",
     "services": "Talvez precise de um destes serviços"
+  },
+  "video": {
+    "play": "Ver vídeo"
   }
 }

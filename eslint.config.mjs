@@ -13,6 +13,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // миграции генерирует Payload (`npx payload migrate:create`), руками их не правят
+    "src/migrations/**",
   ]),
 ]);
 

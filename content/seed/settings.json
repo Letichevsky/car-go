@@ -11,5 +11,43 @@
     "en": "Moves, transport and moving crews in Lisbon and throughout Portugal.",
     "ru": "Переезды, перевозки и услуги грузчиков в Лиссабоне и по всей Португалии.",
     "uk": "Переїзди, перевезення та послуги вантажників у Лісабоні й по всій Португалії."
+  },
+  "labels": {
+    "photosTitle": {
+      "pt": "Fotografias dos trabalhos",
+      "en": "Photos of our work",
+      "ru": "Фотографии работ",
+      "uk": "Фотографії робіт"
+    },
+    "videosTitle": {
+      "pt": "Vídeos dos trabalhos",
+      "en": "Videos from the job",
+      "ru": "Видео с объектов",
+      "uk": "Відео з об'єктів"
+    },
+    "seeAll": {
+      "pt": "Ver tudo",
+      "en": "See all",
+      "ru": "Смотреть все",
+      "uk": "Дивитися всі"
+    },
+    "allPhotos": {
+      "pt": "Todas as fotografias",
+      "en": "All photos",
+      "ru": "Все фотографии",
+      "uk": "Усі фотографії"
+    },
+    "allVideos": {
+      "pt": "Todos os vídeos",
+      "en": "All videos",
+      "ru": "Все видео",
+      "uk": "Усі відео"
+    },
+    "allWorks": {
+      "pt": "Ver todos os trabalhos",
+      "en": "See all our work",
+      "ru": "Смотреть все работы",
+      "uk": "Дивитися всі роботи"
+    }
   }
 }

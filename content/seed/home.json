@@ -275,6 +275,34 @@
           "text": "Português · English · Русский · Українська"
         }
       ]
+    },
+    "photosCard": {
+      "title": {
+        "pt": "Fotografias dos trabalhos",
+        "en": "Photos of our work",
+        "ru": "Фотографии работ",
+        "uk": "Фотографії робіт"
+      },
+      "text": {
+        "pt": "Ver a galeria completa",
+        "en": "Browse the full gallery",
+        "ru": "Смотреть всю галерею",
+        "uk": "Переглянути всю галерею"
+      }
+    },
+    "videoCard": {
+      "title": {
+        "pt": "Vídeos dos trabalhos",
+        "en": "Videos from the job",
+        "ru": "Видео с объектов",
+        "uk": "Відео з об'єктів"
+      },
+      "text": {
+        "pt": "Todos os vídeos dos nossos trabalhos",
+        "en": "All videos from our jobs",
+        "ru": "Все ролики с наших объектов",
+        "uk": "Усі ролики з наших об'єктів"
+      }
     }
   },
   "how": {

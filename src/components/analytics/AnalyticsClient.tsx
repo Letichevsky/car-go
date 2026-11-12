@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { routing, type Locale } from "@/i18n/routing";
-import { contactsSlugs, worksSlug } from "@/data/routes";
+import { contactsSlugs, videosSlug, worksSlug } from "@/data/routes";
 import { pushEvent, zoneOf, type PageType } from "@/lib/analytics";
 
 /**
@@ -94,6 +94,7 @@ function describe(
 
   if (!second) return { locale, type: "home" };
   if (second === worksSlug) return { locale, type: "works" };
+  if (second === videosSlug) return { locale, type: "videos" };
   if (second === contactsSlugs[locale]) return { locale, type: "contacts" };
   if (serviceSlugs.includes(second)) return { locale, type: "service" };
   if (citySlugs.includes(second)) return { locale, type: "city" };

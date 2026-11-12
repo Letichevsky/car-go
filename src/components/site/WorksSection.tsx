@@ -1,16 +1,17 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
 import { GalleryFlow } from "@/components/site/GalleryFlow";
 import { Link } from "@/i18n/navigation";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 import type { Locale } from "@/i18n/routing";
-import { getGalleryPhotos, getHome } from "@/lib/content";
+import { getGalleryPhotos, getHome, getSettings } from "@/lib/content";
 
 export async function WorksSection() {
-  const [t, locale] = await Promise.all([getTranslations(), getLocale()]);
-  const [home, photos] = await Promise.all([
-    getHome(locale as Locale),
-    getGalleryPhotos(locale as Locale),
+  const locale = (await getLocale()) as Locale;
+  const [home, photos, { labels }] = await Promise.all([
+    getHome(locale),
+    getGalleryPhotos(locale),
+    getSettings(locale),
   ]);
 
   return (
@@ -29,7 +30,7 @@ export async function WorksSection() {
             href="/works"
             className="text-info hover:text-info-hover inline-flex items-center gap-2 text-[0.9375rem] font-semibold transition-colors duration-200"
           >
-            {t("gallery.all")}
+            {labels.allWorks}
             <ArrowRightIcon className="size-[1.0625rem]" />
           </Link>
         </div>

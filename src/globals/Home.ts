@@ -37,6 +37,27 @@ const lines = (name: string, label: string, itemLabel: string): Field => ({
   fields: [{ name: "text", type: "textarea", required: true, label: itemLabel }],
 });
 
+/**
+ * Карточка-переход рядом с текстом «Кто приедет»: обложка и две строки подписи.
+ * Обложка не обязательна — без неё сайт берёт кадр сам (`fallback` — какой).
+ */
+const card = (name: string, label: string, fallback: string): Field => ({
+  name,
+  type: "group",
+  label,
+  fields: [
+    {
+      name: "cover",
+      type: "upload",
+      relationTo: "media",
+      label: "Обложка",
+      admin: { description: `Пусто — ${fallback}` },
+    },
+    text("title", "Заголовок"),
+    text("text", "Строка под заголовком"),
+  ],
+});
+
 /** Массив «заголовок + текст»: факты, шаги, причины */
 const pairs = (name: string, label: string, itemLabel: string): Field => ({
   name,
@@ -123,6 +144,16 @@ export const Home: GlobalConfig = {
             text("subtitle", "Строка под заголовком"),
             paragraph("text", "Абзац"),
             pairs("facts", "Факты о команде", "Факт"),
+            card(
+              "photosCard",
+              "Карточка «Фотографии»",
+              "первое фото команды по порядку в медиатеке",
+            ),
+            card(
+              "videoCard",
+              "Карточка «Видео»",
+              "обложка ролика с галочкой «На главной» (или первого ролика галереи)",
+            ),
           ],
         },
         {

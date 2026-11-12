@@ -27,7 +27,7 @@ export const Media: CollectionConfig = {
   access: { read: () => true },
   upload: {
     staticDir: path.resolve(dirname, "../../public/uploads"),
-    mimeTypes: ["image/*", "video/*"],
+    mimeTypes: ["image/*"],
     focalPoint: true,
     imageSizes: [
       { name: "thumb", width: 480, formatOptions: { format: "webp", options: { quality: 72 } } },
@@ -84,12 +84,33 @@ export const Media: CollectionConfig = {
       ],
     },
     {
+      name: "services",
+      type: "relationship",
+      relationTo: "services",
+      hasMany: true,
+      label: "Для каких услуг",
+      admin: {
+        description:
+          "Кадр встанет на страницы этих услуг. Пусто — страница сама возьмёт кадры по категории",
+      },
+    },
+    {
       name: "inGallery",
       type: "checkbox",
       defaultValue: true,
       label: "Показывать в галерее работ",
     },
     { name: "order", type: "number", label: "Порядок" },
+    {
+      name: "posterOnly",
+      type: "checkbox",
+      defaultValue: false,
+      label: "Только обложка видео",
+      admin: {
+        description:
+          "Кадр нужен только как обложка ролика: в галерею, на страницы услуг и в карточки он не попадёт",
+      },
+    },
     {
       name: "lqip",
       type: "text",
@@ -102,6 +123,8 @@ export const Media: CollectionConfig = {
       async ({ data, req }) => {
         const file = req.file;
         if (!file?.data) return data;
+        // подстраховка: sharp умеет только картинки
+        if (!file.mimetype?.startsWith("image/")) return data;
 
         /*
          * Крошечная размытая копия кадра: она занимает его место, пока сам файл

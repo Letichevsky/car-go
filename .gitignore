@@ -48,6 +48,10 @@ yarn-error.log*
 .claude/skills/
 .claude/settings.local.json
 
+# разбор кадров по категориям: в git только инструкция, сами файлы нет
+assets/sorted/*
+!assets/sorted/README.md
+
 # генерёнка медиа-конвейера (пересоздаётся из assets/raw)
 assets/optimized/
 assets/*.zip

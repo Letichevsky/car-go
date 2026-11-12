@@ -268,3 +268,12 @@ export function MoversIcon(props: IconProps) {
     </svg>
   );
 }
+
+/** Треугольник «смотреть»: залитый, чтобы читался поверх любого кадра */
+export function PlayIcon(props: IconProps) {
+  return (
+    <svg {...base} strokeWidth={1.6} {...props}>
+      <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
+    </svg>
+  );
+}

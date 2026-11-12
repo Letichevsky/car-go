@@ -1,8 +1,8 @@
 import { cache } from "react";
-import { getPayload } from "payload";
+import { getPayload, type Where } from "payload";
 import config from "@payload-config";
 import { routing, type Locale } from "@/i18n/routing";
-import type { Media } from "@/payload-types";
+import type { Media, Video } from "@/payload-types";
 
 /**
  * Единственная дверь в контент админки для страниц сайта.
@@ -220,7 +220,7 @@ export const getGalleryPhotos = cache(async (locale: Locale): Promise<GalleryPho
   const { docs } = await payload.find({
     collection: "media",
     locale,
-    where: { inGallery: { equals: true } },
+    where: { inGallery: { equals: true }, posterOnly: { not_equals: true } },
     sort: "order",
     limit: 300,
     depth: 0,
@@ -236,7 +236,7 @@ export const getPhotosByCategory = cache(
     const { docs } = await payload.find({
       collection: "media",
       locale,
-      where: { category: { equals: category } },
+      where: { category: { equals: category }, posterOnly: { not_equals: true } },
       sort: "order",
       limit,
       depth: 0,
@@ -245,6 +245,165 @@ export const getPhotosByCategory = cache(
     return docs.map(toPhoto);
   },
 );
+
+/**
+ * Кадры для страницы услуги.
+ *
+ * Сначала те, что привязаны к ней в медиатеке: заказчик отобрал снимки именно
+ * этой работы. Если не привязан ни один — страница берёт кадры по категории,
+ * как было раньше, и не остаётся пустой.
+ */
+export const getServicePhotos = cache(
+  async (
+    locale: Locale,
+    serviceId: string,
+    fallbackCategory: string,
+    limit = 4,
+  ): Promise<GalleryPhoto[]> => {
+    const payload = await cms();
+    const id = Number(serviceId);
+
+    const { docs } = await payload.find({
+      collection: "media",
+      locale,
+      where: {
+        services: { in: [Number.isFinite(id) ? id : serviceId] },
+        posterOnly: { not_equals: true },
+      },
+      sort: "order",
+      limit,
+      depth: 0,
+    });
+
+    if (docs.length > 0) return docs.map(toPhoto);
+
+    return getPhotosByCategory(locale, fallbackCategory, limit);
+  },
+);
+
+/**
+ * Ролик, готовый к разметке. Пропорции берутся у обложки: место под ролик
+ * зарезервировано заранее, и страница не прыгает, когда он подгрузится. Без
+ * обложки считаем ролик вертикальным — так снимают с телефона.
+ */
+export type SiteVideo = {
+  id: string;
+  src: string;
+  type: string;
+  title: string;
+  width: number;
+  height: number;
+  poster: GalleryPhoto | null;
+  /** Услуги, к которым привязан ролик, — по ним страница видео делит его на разделы */
+  services: string[];
+};
+
+function toVideo(doc: Video): SiteVideo {
+  const poster = typeof doc.poster === "object" && doc.poster ? toPhoto(doc.poster) : null;
+
+  return {
+    id: String(doc.id),
+    src: doc.url ?? "",
+    type: doc.mimeType === "video/quicktime" ? "video/mp4" : (doc.mimeType ?? "video/mp4"),
+    title: doc.title ?? "",
+    width: poster?.width || 9,
+    height: poster?.height || 16,
+    poster,
+    services: (doc.services ?? []).map((item) => String(typeof item === "object" ? item.id : item)),
+  };
+}
+
+type VideoFilter = "gallery" | "home" | "team" | { service: string };
+
+/**
+ * Ролики для страницы работ, карточки на главной, страницы услуги или блока
+ * команды на странице «О компании».
+ * Обложка подтягивается вместе с роликом (`depth: 1`) — второго запроса не нужно.
+ */
+export const getVideos = cache(
+  async (locale: Locale, filter: VideoFilter, limit = 60): Promise<SiteVideo[]> => {
+    const payload = await cms();
+
+    const where: Where =
+      filter === "gallery"
+        ? { inGallery: { equals: true } }
+        : filter === "home"
+          ? { showOnHome: { equals: true } }
+          : filter === "team"
+            ? { team: { equals: true } }
+            : {
+                services: {
+                  in: [
+                    Number.isFinite(Number(filter.service))
+                      ? Number(filter.service)
+                      : filter.service,
+                  ],
+                },
+              };
+
+    const { docs } = await payload.find({
+      collection: "videos",
+      locale,
+      where,
+      sort: "order",
+      limit,
+      depth: 1,
+    });
+
+    return docs.map(toVideo).filter((video) => video.src);
+  },
+);
+
+/** Раздел страницы видео: услуга с её роликами; `service: null` — ролики без услуги */
+export type VideoSection = { service: ServiceCard | null; videos: SiteVideo[] };
+
+/**
+ * Ролики по разделам-услугам для страницы видео.
+ *
+ * Ролик привязан сразу к нескольким услугам — сборка шкафа это и «монтаж», и
+ * «под ключ», и «квартирный переезд». Показать его в каждом разделе — значит
+ * трижды повторить один и тот же ролик на одной странице. Поэтому ролик встаёт
+ * один раз, в самый узкий из своих разделов: туда, где роликов меньше всего,
+ * — там он нужнее и точнее описывает работу. При равенстве решает порядок услуг.
+ * Разделы идут в порядке услуг на сайте, пустые не показываются.
+ */
+export const getVideoSections = cache(async (locale: Locale): Promise<VideoSection[]> => {
+  const [videos, services] = await Promise.all([getVideos(locale, "gallery"), getServices(locale)]);
+
+  const size = new Map<string, number>();
+  for (const video of videos) {
+    for (const id of video.services) size.set(id, (size.get(id) ?? 0) + 1);
+  }
+  const rank = new Map(services.map((service, index) => [service.id, index]));
+
+  const byService = new Map<string, SiteVideo[]>();
+  const loose: SiteVideo[] = [];
+
+  for (const video of videos) {
+    const home = video.services
+      .filter((id) => rank.has(id))
+      .sort(
+        (a, b) =>
+          (size.get(a) ?? 0) - (size.get(b) ?? 0) || (rank.get(a) ?? 0) - (rank.get(b) ?? 0),
+      )[0];
+
+    if (!home) {
+      loose.push(video);
+      continue;
+    }
+    byService.set(home, [...(byService.get(home) ?? []), video]);
+  }
+
+  const sections: VideoSection[] = services
+    .filter((service) => byService.has(service.id))
+    .map((service) => ({ service, videos: byService.get(service.id) ?? [] }));
+
+  if (loose.length > 0) sections.push({ service: null, videos: loose });
+  return sections;
+});
+
+/** Карточка-переход в блоке «Кто приедет»; без обложки кадр подбирает сайт */
+export type HomeCard = { cover: GalleryPhoto | null; title: string; text: string };
 
 /** Тексты всех секций главной — один блок в админке, одна выборка на отрисовку */
 export type HomeContent = {
@@ -264,6 +423,8 @@ export type HomeContent = {
     subtitle: string;
     text: string;
     facts: { title: string; text: string }[];
+    photosCard: HomeCard;
+    videoCard: HomeCard;
   };
   how: { title: string; subtitle: string; steps: { title: string; text: string }[] };
   why: { title: string; subtitle: string; items: { title: string; text: string }[] };
@@ -287,11 +448,17 @@ export type HomeContent = {
  */
 export const getHome = cache(async (locale: Locale): Promise<HomeContent> => {
   const payload = await cms();
-  const home = await payload.findGlobal({ slug: "home", locale, depth: 0 });
+  // depth 1 — ради обложек карточек: других связей у блока нет
+  const home = await payload.findGlobal({ slug: "home", locale, depth: 1 });
 
   const texts = (rows?: { text: string }[] | null) => (rows ?? []).map((row) => row.text);
   const pairs = (rows?: { title: string; text: string }[] | null) =>
     (rows ?? []).map((row) => ({ title: row.title, text: row.text }));
+  const card = (value: { cover?: number | Media | null; title: string; text: string }) => ({
+    cover: typeof value.cover === "object" && value.cover ? toPhoto(value.cover) : null,
+    title: value.title,
+    text: value.text,
+  });
 
   return {
     meta: { title: home.meta.title, description: home.meta.description },
@@ -309,7 +476,14 @@ export const getHome = cache(async (locale: Locale): Promise<HomeContent> => {
     },
     services: home.services,
     works: home.works,
-    about: { ...home.about, facts: pairs(home.about.facts) },
+    about: {
+      title: home.about.title,
+      subtitle: home.about.subtitle,
+      text: home.about.text,
+      facts: pairs(home.about.facts),
+      photosCard: card(home.about.photosCard),
+      videoCard: card(home.about.videoCard),
+    },
     how: { ...home.how, steps: pairs(home.how.steps) },
     why: { ...home.why, items: pairs(home.why.items) },
     reviews: home.reviews,
@@ -364,6 +538,8 @@ export type ServiceDetails = ServiceCard & {
   pageTitle: string;
   lead: string;
   photos: string;
+  /** Главное фото, выбранное в админке; `null` — первый кадр услуги */
+  cover: GalleryPhoto | null;
   includes: string[];
   faq: FaqItem[];
   metaTitle: string;
@@ -380,7 +556,8 @@ export async function getService(
     locale,
     where: { slug: { equals: slug } },
     limit: 1,
-    depth: 0,
+    // глубина 1 — ради главного фото: оно приходит готовой записью медиатеки
+    depth: 1,
   });
 
   const doc = docs[0];
@@ -395,6 +572,7 @@ export async function getService(
     pageTitle: doc.pageTitle || doc.title,
     lead: doc.lead,
     photos: doc.photos,
+    cover: typeof doc.cover === "object" && doc.cover ? toPhoto(doc.cover) : null,
     includes: (doc.includes ?? []).map((row) => row.line),
     faq: (doc.faq ?? []).map((row) => ({ question: row.question, answer: row.answer })),
     metaTitle: doc.metaTitle,
@@ -464,6 +642,17 @@ export type SiteSettings = {
   company: { name: string; legalName: string; taxId: string; address: string };
   /** Строка под логотипом в подвале */
   tagline: string;
+  labels: SiteLabels;
+};
+
+/** Подписи, общие для многих страниц: заголовки блоков фото и видео, плитки «Смотреть все» */
+export type SiteLabels = {
+  photosTitle: string;
+  videosTitle: string;
+  seeAll: string;
+  allPhotos: string;
+  allVideos: string;
+  allWorks: string;
 };
 
 /** Оставляет только цифры и «+»: из «+351 969 255 579» получается «+351969255579» */
@@ -512,6 +701,7 @@ export const getSettings = cache(async (locale: Locale): Promise<SiteSettings> =
       address: settings.address ?? "",
     },
     tagline: settings.tagline,
+    labels: settings.labels,
   };
 });
 
@@ -570,4 +760,13 @@ export async function getAboutPage(locale: Locale): Promise<AboutContent> {
     teamTitle: page.teamTitle,
     teamText: page.teamText,
   };
+}
+
+/**
+ * Добирает список до `count` из запасного: у услуги своих кадров или роликов может
+ * быть меньше, чем мест в превью, — тогда ряд дополняют общие, без повторов.
+ */
+export function topUp<T extends { id: string }>(own: T[], spare: T[], count: number): T[] {
+  const seen = new Set(own.map((item) => item.id));
+  return [...own, ...spare.filter((item) => !seen.has(item.id))].slice(0, count);
 }

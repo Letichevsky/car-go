@@ -16,7 +16,9 @@ export function VLMark({ className }: { className?: string }) {
       xmlns="http://www.w3.org/2000/svg"
     >
       <path d="M6 6l95 260" stroke="currentColor" strokeWidth={12} strokeLinecap="round" />
-      <path d="M201 6l-55 145" stroke="currentColor" strokeWidth={12} strokeLinecap="round" />
+      {/* Правая палочка «V» идёт снизу вверх намеренно: в анимации (`DrawMark`)
+          линии рисуются навстречу друг другу. На статичную форму не влияет. */}
+      <path d="M146 151l55-145" stroke="currentColor" strokeWidth={12} strokeLinecap="round" />
       <path d="M246 6v260" stroke="currentColor" strokeWidth={12} strokeLinecap="round" />
       <path d="M286 266h80" stroke="currentColor" strokeWidth={12} strokeLinecap="round" />
     </svg>

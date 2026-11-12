@@ -70,6 +70,7 @@ export interface Config {
     services: Service;
     cities: City;
     media: Media;
+    videos: Video;
     reviews: Review;
     faq: Faq;
     users: User;
@@ -83,6 +84,7 @@ export interface Config {
     services: ServicesSelect<false> | ServicesSelect<true>;
     cities: CitiesSelect<false> | CitiesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    videos: VideosSelect<false> | VideosSelect<true>;
     reviews: ReviewsSelect<false> | ReviewsSelect<true>;
     faq: FaqSelect<false> | FaqSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -178,61 +180,15 @@ export interface Service {
       }[]
     | null;
   /**
+   * Кадр первого экрана страницы услуги — рядом с заголовком и заявкой. Лучше горизонтальный: красивая квартира или дом, где идёт переезд. Пусто — возьмётся первый кадр, привязанный к услуге
+   */
+  cover?: (number | null) | Media;
+  /**
    * Пока кадры берутся из общей галереи по категориям; когда медиатека наполнится, здесь будут сами фотографии
    */
   photos: 'team' | 'process' | 'packing' | 'assembly' | 'result';
   metaTitle: string;
   metaDescription: string;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * Плашки городов в блоке «Где мы работаем» и страницы городов.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "cities".
- */
-export interface City {
-  id: number;
-  name: string;
-  /**
-   * Чем меньше число, тем левее плашка
-   */
-  order?: number | null;
-  /**
-   * Своя часть адреса на каждом языке: mudancas-lisboa, moving-lisbon
-   */
-  slug?: string | null;
-  /**
-   * Например «Переезды в Лиссабоне»
-   */
-  pageTitle?: string | null;
-  lead?: string | null;
-  paragraphs?:
-    | {
-        text: string;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Не переводятся — пишутся по-португальски на всех языках
-   */
-  districts?:
-    | {
-        name: string;
-        id?: string | null;
-      }[]
-    | null;
-  features?:
-    | {
-        title: string;
-        text: string;
-        id?: string | null;
-      }[]
-    | null;
-  metaTitle?: string | null;
-  metaDescription?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -257,8 +213,16 @@ export interface Media {
    * Этап переезда. Пусто — кадр покажется без подписи
    */
   stage?: ('packing' | 'dismantling' | 'loading' | 'securing' | 'unloading' | 'assembly') | null;
+  /**
+   * Кадр встанет на страницы этих услуг. Пусто — страница сама возьмёт кадры по категории
+   */
+  services?: (number | Service)[] | null;
   inGallery?: boolean | null;
   order?: number | null;
+  /**
+   * Кадр нужен только как обложка ролика: в галерею, на страницы услуг и в карточки он не попадёт
+   */
+  posterOnly?: boolean | null;
   lqip?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -321,6 +285,101 @@ export interface Media {
       filename?: string | null;
     };
   };
+}
+/**
+ * Плашки городов в блоке «Где мы работаем» и страницы городов.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cities".
+ */
+export interface City {
+  id: number;
+  name: string;
+  /**
+   * Чем меньше число, тем левее плашка
+   */
+  order?: number | null;
+  /**
+   * Своя часть адреса на каждом языке: mudancas-lisboa, moving-lisbon
+   */
+  slug?: string | null;
+  /**
+   * Например «Переезды в Лиссабоне»
+   */
+  pageTitle?: string | null;
+  lead?: string | null;
+  paragraphs?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Не переводятся — пишутся по-португальски на всех языках
+   */
+  districts?:
+    | {
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
+  features?:
+    | {
+        title: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Ролики с объектов: страница работ, страницы услуг, карточка на главной. Лучше MP4 — например, присланный через WhatsApp.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "videos".
+ */
+export interface Video {
+  id: number;
+  /**
+   * Что происходит в ролике. Видна под ним и нужна для поиска
+   */
+  title?: string | null;
+  /**
+   * Кадр, который виден до нажатия «смотреть». Пусто — покажем первый кадр ролика
+   */
+  poster?: (number | null) | Media;
+  /**
+   * Ролик встанет на страницы этих услуг
+   */
+  services?: (number | Service)[] | null;
+  /**
+   * В карточке «Видео с объектов». Отмеченных несколько — покажется первый по порядку
+   */
+  showOnHome?: boolean | null;
+  /**
+   * Такие ролики идут первыми на странице «О компании», в блоке с командой
+   */
+  team?: boolean | null;
+  inGallery?: boolean | null;
+  /**
+   * Чем меньше число, тем раньше ролик
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * Только настоящие отзывы. Пока ни один не опубликован, блок отзывов на главной не появляется.
@@ -427,6 +486,10 @@ export interface PayloadLockedDocument {
         value: number | Media;
       } | null)
     | ({
+        relationTo: 'videos';
+        value: number | Video;
+      } | null)
+    | ({
         relationTo: 'reviews';
         value: number | Review;
       } | null)
@@ -505,6 +568,7 @@ export interface ServicesSelect<T extends boolean = true> {
         answer?: T;
         id?: T;
       };
+  cover?: T;
   photos?: T;
   metaTitle?: T;
   metaDescription?: T;
@@ -555,8 +619,10 @@ export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   category?: T;
   stage?: T;
+  services?: T;
   inGallery?: T;
   order?: T;
+  posterOnly?: T;
   lqip?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -633,6 +699,30 @@ export interface MediaSelect<T extends boolean = true> {
               filename?: T;
             };
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "videos_select".
+ */
+export interface VideosSelect<T extends boolean = true> {
+  title?: T;
+  poster?: T;
+  services?: T;
+  showOnHome?: T;
+  team?: T;
+  inGallery?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -783,6 +873,22 @@ export interface Home {
           id?: string | null;
         }[]
       | null;
+    photosCard: {
+      /**
+       * Пусто — первое фото команды по порядку в медиатеке
+       */
+      cover?: (number | null) | Media;
+      title: string;
+      text: string;
+    };
+    videoCard: {
+      /**
+       * Пусто — обложка ролика с галочкой «На главной» (или первого ролика галереи)
+       */
+      cover?: (number | null) | Media;
+      title: string;
+      text: string;
+    };
   };
   how: {
     title: string;
@@ -959,7 +1065,7 @@ export interface ServiceStep {
   createdAt?: string | null;
 }
 /**
- * Телефон, мессенджеры, реквизиты компании и строка под логотипом в подвале.
+ * Телефон, мессенджеры, реквизиты, строка в подвале и общие подписи блоков фото и видео.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "settings".
@@ -998,6 +1104,32 @@ export interface Setting {
    * Одно предложение о том, чем занимается компания
    */
   tagline: string;
+  labels: {
+    /**
+     * На страницах услуг, городов и «О компании»
+     */
+    photosTitle: string;
+    /**
+     * Там же, под фотографиями
+     */
+    videosTitle: string;
+    /**
+     * Последняя плитка после фото и после видео
+     */
+    seeAll: string;
+    /**
+     * Под надписью плитки
+     */
+    allPhotos: string;
+    /**
+     * Под надписью плитки
+     */
+    allVideos: string;
+    /**
+     * Справа от заголовка «Наши работы»
+     */
+    allWorks: string;
+  };
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1066,6 +1198,20 @@ export interface HomeSelect<T extends boolean = true> {
               title?: T;
               text?: T;
               id?: T;
+            };
+        photosCard?:
+          | T
+          | {
+              cover?: T;
+              title?: T;
+              text?: T;
+            };
+        videoCard?:
+          | T
+          | {
+              cover?: T;
+              title?: T;
+              text?: T;
             };
       };
   how?:
@@ -1258,6 +1404,16 @@ export interface SettingsSelect<T extends boolean = true> {
   taxId?: T;
   address?: T;
   tagline?: T;
+  labels?:
+    | T
+    | {
+        photosTitle?: T;
+        videosTitle?: T;
+        seeAll?: T;
+        allPhotos?: T;
+        allVideos?: T;
+        allWorks?: T;
+      };
   _status?: T;
   updatedAt?: T;
   createdAt?: T;

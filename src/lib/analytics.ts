@@ -29,10 +29,13 @@ export type AnalyticsEvent =
       page_locale: string;
       page_type: PageType;
     }
+  /** Запуск ролика с объекта: смотрят ли видео и где */
+  | { event: "video_play"; lead_location: LeadZone; video_title: string }
   /** Ответ на баннер согласия — чтобы теги могли ждать именно его */
   | { event: "cookie_consent_update"; consent_state: "granted" | "denied" };
 
-export type PageType = "home" | "works" | "contacts" | "service" | "city" | "not_found" | "other";
+export type PageType =
+  "home" | "works" | "videos" | "contacts" | "service" | "city" | "not_found" | "other";
 
 /** Атрибут-маркер зоны: ближайший предок с ним даёт lead_location событию. */
 export const ANALYTICS_ZONE = "data-analytics-zone";
