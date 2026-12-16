@@ -352,6 +352,7 @@ export interface Video {
    * Кадр, который виден до нажатия «смотреть». Пусто — покажем первый кадр ролика
    */
   poster?: (number | null) | Media;
+  posterThumb?: string | null;
   /**
    * Ролик встанет на страницы этих услуг
    */
@@ -707,6 +708,7 @@ export interface MediaSelect<T extends boolean = true> {
 export interface VideosSelect<T extends boolean = true> {
   title?: T;
   poster?: T;
+  posterThumb?: T;
   services?: T;
   showOnHome?: T;
   team?: T;
@@ -822,10 +824,6 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface Home {
   id: number;
-  meta: {
-    title: string;
-    description: string;
-  };
   hero: {
     eyebrow: string;
     title: string;
@@ -955,6 +953,10 @@ export interface Home {
     otherCityTitle: string;
     otherCityText: string;
     title: string;
+  };
+  meta: {
+    title: string;
+    description: string;
   };
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
@@ -1139,12 +1141,6 @@ export interface Setting {
  * via the `definition` "home_select".
  */
 export interface HomeSelect<T extends boolean = true> {
-  meta?:
-    | T
-    | {
-        title?: T;
-        description?: T;
-      };
   hero?:
     | T
     | {
@@ -1291,6 +1287,12 @@ export interface HomeSelect<T extends boolean = true> {
         otherCityTitle?: T;
         otherCityText?: T;
         title?: T;
+      };
+  meta?:
+    | T
+    | {
+        title?: T;
+        description?: T;
       };
   _status?: T;
   updatedAt?: T;

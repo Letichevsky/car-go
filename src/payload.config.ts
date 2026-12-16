@@ -4,7 +4,7 @@ import { postgresAdapter } from "@payloadcms/db-postgres";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { ru } from "@payloadcms/translations/languages/ru";
 import { s3Storage } from "@payloadcms/storage-s3";
-import { buildConfig } from "payload";
+import { buildConfig, type CollectionConfig, type GlobalConfig } from "payload";
 import sharp from "sharp";
 import { Cities } from "./collections/Cities";
 import { Faq } from "./collections/Faq";
@@ -78,6 +78,38 @@ function fileStorage() {
   });
 }
 
+/**
+ * Общие правила админки для всех разделов — чтобы не повторять их в каждом.
+ *
+ * — Без вкладки «API»: это адрес для программистов, заказчику он ни к чему,
+ *   а нажать на него случайно можно.
+ * — Галочки в таблицах — «Да» и «Нет» на цветной плашке вместо «правда» и «ложь».
+ */
+function friendlyCollection(collection: CollectionConfig): CollectionConfig {
+  return {
+    ...collection,
+    admin: { ...collection.admin, hideAPIURL: true },
+    fields: collection.fields.map((field) =>
+      field.type === "checkbox"
+        ? {
+            ...field,
+            admin: {
+              ...field.admin,
+              components: {
+                ...field.admin?.components,
+                Cell: "/components/admin/BoolCell#BoolCell",
+              },
+            },
+          }
+        : field,
+    ),
+  };
+}
+
+function friendlyGlobal(global: GlobalConfig): GlobalConfig {
+  return { ...global, admin: { ...global.admin, hideAPIURL: true } };
+}
+
 export default buildConfig({
   admin: {
     user: Users.slug,
@@ -102,8 +134,8 @@ export default buildConfig({
       },
     },
   },
-  collections: [Services, Cities, Media, Videos, Reviews, Faq, Users],
-  globals: [Home, AboutPage, ContactsPage, Stats, ServiceSteps, Settings],
+  collections: [Services, Cities, Media, Videos, Reviews, Faq, Users].map(friendlyCollection),
+  globals: [Home, AboutPage, ContactsPage, Stats, ServiceSteps, Settings].map(friendlyGlobal),
   /**
    * Те же четыре языка, что и на сайте, с тем же основным.
    * `fallback` — чтобы пустое поле в ru не оставляло дыру: подставится португальский.
@@ -157,6 +189,11 @@ export default buildConfig({
           moreOptions: "Ещё",
           document: "Запись",
           documents: "Записи",
+          // галочка в фильтрах и таблицах: по умолчанию «правда» и «ложь»
+          true: "Да",
+          false: "Нет",
+          // пустая ячейка таблицы: вместо «Без метки» — просто прочерк
+          noLabel: "—",
         },
         version: {
           currentDraft: "Текущий черновик",

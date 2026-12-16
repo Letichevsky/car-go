@@ -78,7 +78,7 @@ export const AboutPage: GlobalConfig = {
         },
         {
           name: "meta",
-          label: "Поиск",
+          label: "Поиск в Google",
           fields: [
             {
               name: "title",

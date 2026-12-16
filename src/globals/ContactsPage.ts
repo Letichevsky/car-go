@@ -83,7 +83,7 @@ export const ContactsPage: GlobalConfig = {
         },
         {
           name: "meta",
-          label: "Поиск",
+          label: "Поиск в Google",
           fields: [
             {
               name: "title",

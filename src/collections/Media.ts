@@ -23,12 +23,24 @@ export const Media: CollectionConfig = {
     group: "Материалы",
     defaultColumns: ["filename", "category", "stage", "inGallery"],
     description: "Фотографии работ: лента на главной, страница работ, кадры на страницах услуг.",
+    pagination: { defaultLimit: 50 },
+    components: {
+      // плитка с кадрами: фото узнают в лицо, а не по имени файла
+      beforeListTable: ["/components/admin/ListGrid#ListGrid"],
+    },
+    /*
+     * Обложки роликов живут при своих роликах (раздел «Видео») и в списке
+     * фотографий только мешают: их почти столько же, сколько самих фото.
+     */
+    baseFilter: () => ({ posterOnly: { not_equals: true } }),
   },
   access: { read: () => true },
   upload: {
     staticDir: path.resolve(dirname, "../../public/uploads"),
     mimeTypes: ["image/*"],
     focalPoint: true,
+    // превью в админке — маленькая копия, а не исходник на несколько мегабайт
+    adminThumbnail: "thumb",
     imageSizes: [
       { name: "thumb", width: 480, formatOptions: { format: "webp", options: { quality: 72 } } },
       {

@@ -145,7 +145,7 @@ export const Services: CollectionConfig = {
           ],
         },
         {
-          label: "Поиск",
+          label: "Поиск в Google",
           fields: [
             {
               name: "metaTitle",

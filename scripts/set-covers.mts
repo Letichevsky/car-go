@@ -48,13 +48,15 @@ for (const service of services) {
     continue;
   }
 
+  // Payload дописывает «-1», если такое имя уже занято (например, файлом в локальной папке)
   const { docs } = await payload.find({
     collection: "media",
-    where: { filename: { like: `${file}.` }, posterOnly: { not_equals: true } },
-    limit: 1,
+    where: { filename: { like: file }, posterOnly: { not_equals: true } },
+    limit: 10,
     depth: 0,
   });
-  const photo = docs[0];
+  const exact = new RegExp(`^${file}(-\\d+)?\\.`, "i");
+  const photo = docs.find((doc) => exact.test(doc.filename ?? ""));
   if (!photo) {
     console.log(`  ${service.slug}: в медиатеке нет ${file}`);
     missing += 1;

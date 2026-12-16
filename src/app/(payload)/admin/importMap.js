@@ -1,3 +1,6 @@
+import { BoolCell as BoolCell_938863260fd5b13f39d20ec7636128f2 } from '../../../components/admin/BoolCell'
+import { ListGrid as ListGrid_c0d98aed89f58c245a3e9f8ea8e51133 } from '../../../components/admin/ListGrid'
+import { VideoPreview as VideoPreview_dc4474b73d805e12edd54b71e384e64c } from '../../../components/admin/VideoPreview'
 import { Icon as Icon_dfe4008080d895d460898c3a6155e9ba } from '../../../components/admin/Icon'
 import { Logo as Logo_91a09b539d3c86b0aebf520e7564ce08 } from '../../../components/admin/Logo'
 import { ThemeSwitch as ThemeSwitch_13aba7d6eb931840188ad57a8e3a0b09 } from '../../../components/admin/ThemeSwitch'
@@ -9,6 +12,9 @@ import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } f
 
 /** @type import('payload').ImportMap */
 export const importMap = {
+  "/components/admin/BoolCell#BoolCell": BoolCell_938863260fd5b13f39d20ec7636128f2,
+  "/components/admin/ListGrid#ListGrid": ListGrid_c0d98aed89f58c245a3e9f8ea8e51133,
+  "/components/admin/VideoPreview#VideoPreview": VideoPreview_dc4474b73d805e12edd54b71e384e64c,
   "/components/admin/Icon#Icon": Icon_dfe4008080d895d460898c3a6155e9ba,
   "/components/admin/Logo#Logo": Logo_91a09b539d3c86b0aebf520e7564ce08,
   "/components/admin/ThemeSwitch#ThemeSwitch": ThemeSwitch_13aba7d6eb931840188ad57a8e3a0b09,

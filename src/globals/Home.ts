@@ -83,14 +83,6 @@ export const Home: GlobalConfig = {
       type: "tabs",
       tabs: [
         {
-          name: "meta",
-          label: "Поиск",
-          fields: [
-            text("title", "Заголовок в выдаче"),
-            paragraph("description", "Описание в выдаче"),
-          ],
-        },
-        {
           name: "hero",
           label: "Первый экран",
           fields: [
@@ -212,6 +204,16 @@ export const Home: GlobalConfig = {
             text("otherCityTitle", "Заголовок «переезжаете в другой город»"),
             paragraph("otherCityText", "Текст под ним"),
             text("title", "Заголовок на странице контактов"),
+          ],
+        },
+        {
+          // последней: заказчик ищет тексты по порядку секций, а выдачу правит редко
+          name: "meta",
+          label: "Поиск в Google",
+          description: "Так главная выглядит в результатах поиска Google.",
+          fields: [
+            text("title", "Заголовок в выдаче"),
+            paragraph("description", "Описание в выдаче"),
           ],
         },
       ],
