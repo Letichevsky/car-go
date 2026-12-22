@@ -39,6 +39,7 @@
     "placeholder": "Your phone or WhatsApp",
     "hint": "We'll reply as soon as possible. Assessing the scope of work puts you under no obligation.",
     "error": "Please leave a number we can reach you on.",
+    "demoSent": "This is a demo copy: the request is not sent.",
     "waPrefix": "Hello! I would like a free moving estimate. My number:"
   },
   "gallery": {

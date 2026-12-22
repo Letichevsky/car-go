@@ -49,6 +49,8 @@ export function LeadForm({
   const fieldId = useId();
   const [phone, setPhone] = useState("");
   const [invalid, setInvalid] = useState(false);
+  // демо-копия для портфолио: заявка не уходит заказчику в WhatsApp
+  const [demoSent, setDemoSent] = useState(false);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -68,6 +70,11 @@ export function LeadForm({
       lead_location: zoneOf(form),
       lead_method: "whatsapp",
     });
+
+    if (process.env.NEXT_PUBLIC_DEMO_MODE === "1") {
+      setDemoSent(true);
+      return;
+    }
 
     const text = `${t("waPrefix")} ${value}`;
     window.open(`${whatsappHref}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
@@ -96,7 +103,7 @@ export function LeadForm({
         </button>
       </div>
       <p className={invalid ? styles.error : styles.hint}>
-        {invalid ? t("error") : (hint ?? t("hint"))}
+        {invalid ? t("error") : demoSent ? t("demoSent") : (hint ?? t("hint"))}
       </p>
     </form>
   );

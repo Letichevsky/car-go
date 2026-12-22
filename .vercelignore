@@ -1,0 +1,10 @@
+# Демо-деплой (ветка demo) уходит через `vercel deploy` из рабочей папки.
+# public/uploads в .gitignore, но в демо нужен: это файлы медиатеки.
+node_modules
+.next
+.git
+.env*
+assets
+docs
+public/photos
+*.tsbuildinfo

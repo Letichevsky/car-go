@@ -39,6 +39,7 @@
     "placeholder": "O seu telefone ou WhatsApp",
     "hint": "Respondemos com a maior brevidade. A avaliação do volume de trabalho não tem compromisso.",
     "error": "Deixe um número onde possamos contactá-lo.",
+    "demoSent": "Isto é uma versão demo: o pedido não é enviado.",
     "waPrefix": "Olá! Gostaria de uma avaliação gratuita da mudança. O meu número:"
   },
   "gallery": {

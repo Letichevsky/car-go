@@ -53,7 +53,8 @@ export async function generateMetadata({
 }
 
 /** Ставит выбранную ранее тему до первой отрисовки — иначе страница мигает светлым. */
-const themeScript = `try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t}}catch(e){}`;
+// `?theme=dark|light` в адресе — для демо в рамке портфолио: тему задаёт сайт снаружи.
+const themeScript = `try{var q=new URLSearchParams(location.search).get("theme");if(q==="dark"||q==="light"){localStorage.setItem("theme",q)}var t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t}}catch(e){}`;
 
 export default async function LocaleLayout({
   children,

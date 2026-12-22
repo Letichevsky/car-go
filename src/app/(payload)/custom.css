@@ -241,6 +241,18 @@ html[data-theme="dark"] .cargo-logo__dark {
   background: var(--theme-elevation-50);
 }
 
+/* демо-копия для портфолио: плашка над памяткой */
+.cargo-hints--demo {
+  border-color: var(--theme-success-250);
+  background: var(--theme-success-50);
+}
+
+.cargo-hints__lead {
+  margin: 0;
+  max-width: 46rem;
+  line-height: 1.5;
+}
+
 .cargo-hints__title {
   margin: 0 0 1.25rem;
   font-size: 1.75rem;

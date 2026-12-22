@@ -1,6 +1,7 @@
 import path from "path";
 import { fileURLToPath } from "url";
 import { postgresAdapter } from "@payloadcms/db-postgres";
+import { sqliteAdapter } from "@payloadcms/db-sqlite";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { ru } from "@payloadcms/translations/languages/ru";
 import { s3Storage } from "@payloadcms/storage-s3";
@@ -19,6 +20,7 @@ import { Home } from "./globals/Home";
 import { ServiceSteps } from "./globals/ServiceSteps";
 import { Settings } from "./globals/Settings";
 import { Stats } from "./globals/Stats";
+import { DEMO_MODE, demoCollection, demoDbUrl, demoGlobal } from "./demo";
 
 /**
  * Админка Payload живёт внутри этого же приложения, на `/admin`.
@@ -126,7 +128,7 @@ export default buildConfig({
       // выход — последним пунктом меню, под настройками
       afterNavLinks: ["/components/admin/NavLogout#NavLogout"],
       // памятка на входе: где что лежит и почему правка не сразу на сайте
-      beforeDashboard: ["/components/admin/Hints#Hints"],
+      beforeDashboard: ["/components/admin/DemoNote#DemoNote", "/components/admin/Hints#Hints"],
       // знак заказчика вместо логотипа Payload: на экране входа и в боковой панели
       graphics: {
         Logo: "/components/admin/Logo#Logo",
@@ -134,8 +136,12 @@ export default buildConfig({
       },
     },
   },
-  collections: [Services, Cities, Media, Videos, Reviews, Faq, Users].map(friendlyCollection),
-  globals: [Home, AboutPage, ContactsPage, Stats, ServiceSteps, Settings].map(friendlyGlobal),
+  collections: [Services, Cities, Media, Videos, Reviews, Faq, Users]
+    .map(friendlyCollection)
+    .map(demoCollection),
+  globals: [Home, AboutPage, ContactsPage, Stats, ServiceSteps, Settings]
+    .map(friendlyGlobal)
+    .map(demoGlobal),
   /**
    * Те же четыре языка, что и на сайте, с тем же основным.
    * `fallback` — чтобы пустое поле в ru не оставляло дыру: подставится португальский.
@@ -229,11 +235,17 @@ export default buildConfig({
    * база своя. На боевой так нельзя: один неудачный автопатч — и данные
    * заказчика поехали. Там схему меняют только миграции из `src/migrations`.
    */
-  db: postgresAdapter({
-    pool: { connectionString: process.env.DATABASE_URI ?? "" },
-    push: process.env.NODE_ENV !== "production",
-    migrationDir: path.resolve(dirname, "migrations"),
-  }),
+  // демо: своя база-файл внутри деплоя, боевая база заказчика не используется
+  db: DEMO_MODE
+    ? sqliteAdapter({
+        client: { url: demoDbUrl() },
+        push: process.env.DEMO_SEEDING === "1",
+      })
+    : postgresAdapter({
+        pool: { connectionString: process.env.DATABASE_URI ?? "" },
+        push: process.env.NODE_ENV !== "production",
+        migrationDir: path.resolve(dirname, "migrations"),
+      }),
   secret: process.env.PAYLOAD_SECRET ?? "",
   // ресайз и сжатие загруженных картинок — тем же sharp, что и в медиа-конвейере
   sharp,
